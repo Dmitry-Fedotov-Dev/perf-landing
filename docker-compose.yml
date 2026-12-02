@@ -1,0 +1,19 @@
+services:
+  landing:
+    build: .
+    image: perf-landing:latest
+    restart: unless-stopped
+    environment:
+      # Вариант А: Caddy сам выпускает TLS — укажите домен
+      SITE_ADDRESS: ${SITE_ADDRESS:-:3000}
+    ports:
+      # Вариант А (свой TLS): "80:80", "443:443", "443:443/udp"
+      # Вариант Б (за внешним прокси): только "127.0.0.1:8080:3000"
+      - "${HTTP_BIND:-127.0.0.1:8080}:3000"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
