@@ -59,7 +59,7 @@ FAQ = [
      "я называю стоимость и сроки. Цена фиксируется в договоре до старта."),
 ]
 
-build(sys.argv[1], slug="/nagruzochnoe-testirovanie-k6/", crumb="Нагрузочное тестирование на k6",
+build(sys.argv[1], lang="ru", key="k6", crumb="Нагрузочное тестирование на k6",
       title=TITLE, desc=DESC, h1=H1, lead=LEAD,
       secondary=("Документация k6", "https://grafana.com/docs/k6/latest/"),
       checks_title="Что делаю", checks=CHECKS, results=RESULTS,

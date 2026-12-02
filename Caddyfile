@@ -13,6 +13,34 @@
 	redir @index {re.idx.1} 301
 	encode zstd gzip
 
+	# Язык. Выбор запоминается в cookie lang по последней открытой версии (ru или en).
+	# Корень / отправляет на /en/: если выбран английский, или если выбора ещё нет, а в
+	# Accept-Language нет русского и близких языков СНГ. Роботы без Accept-Language остаются
+	# на русской версии, английскую находят по hreflang. ?lang=ru у ссылки «Русский» отменяет переход.
+	@pick_en path /en/*
+	header @pick_en +Set-Cookie "lang=en; Path=/; Max-Age=31536000; SameSite=Lax; Secure"
+	@pick_ru {
+		path / */ *.html
+		not path /en/*
+	}
+	header @pick_ru +Set-Cookie "lang=ru; Path=/; Max-Age=31536000; SameSite=Lax; Secure"
+	@to_en_cookie {
+		path /
+		header Cookie *lang=en*
+		not query lang=ru
+	}
+	redir @to_en_cookie /en/ 302
+	@to_en_browser {
+		path /
+		header Accept-Language *
+		not header_regexp Accept-Language (?i)(^|[\s,])(ru|be|kk|ky|uz|tg|hy|az)([-_;,]|$)
+		not header Cookie *lang=*
+		not query lang=ru
+	}
+	redir @to_en_browser /en/ 302
+	header / Vary "Accept-Language, Cookie"
+
+
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options "nosniff"
@@ -36,7 +64,9 @@
 	file_server
 
 	handle_errors {
-		@404 expression {err.status_code} == 404
+		@404en expression `{err.status_code} == 404 && {path}.startsWith("/en/")`
+		rewrite @404en /en/404.html
+		@404 expression `{err.status_code} == 404 && !{path}.startsWith("/en/")`
 		rewrite @404 /404.html
 		file_server
 	}

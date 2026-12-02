@@ -1,11 +1,7 @@
-"""Собирает site/index.html: FAQ берётся из одного списка и для видимого текста, и для JSON-LD."""
-import html, json, sys
-
-OUT = sys.argv[1]
-U = "__SITE_URL__"
-TG = "https://t.me/__TELEGRAM__"
-HABR = "https://habr.com/ru/users/__HABR__/"
-GH = "https://github.com/Dmitry-Fedotov-Dev"
+"""Русская главная (site/index.html). Аргумент: путь к папке site/."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pagelib import GH, HABR, TG, U, UI, build_home
 
 TITLE = "Нагрузочное тестирование и аудит производительности | Дмитрий Федотов"
 DESC = ("Нагрузочное тестирование на Grafana k6 в CI/CD, включая SIP/VoIP, аудит производительности "
@@ -14,8 +10,6 @@ LEAD = ("Помогаю инженерным командам находить �
         "выстраивать мониторинг и внедрять нагрузочные тесты на Grafana k6 в CI/CD. "
         "Работаю напрямую с бизнесом по договору: как самозанятый в России или через ИП, "
         "с закрывающими документами.")
-
-SERVICE_LINKS = ["/audit-proizvoditelnosti/", "/nagruzochnoe-testirovanie-k6/", "/monitoring-prometheus-grafana/"]
 
 SERVICES = [
     ("Аудит производительности и поиск узких мест",
@@ -76,239 +70,65 @@ FAQ = [
      "стоит каждое улучшение."),
 ]
 
-e = html.escape
+SERVICE_KEYS = ["audit", "k6", "mon"]
 
-ld = {
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "Person", "@id": f"{U}/#person",
-            "name": "Дмитрий Федотов", "alternateName": "Dmitry Fedotov",
-            "jobTitle": "Performance Engineer / SRE",
-            "description": "Аудит производительности, нагрузочное тестирование на Grafana k6 в CI/CD и observability. "
-                           "Автор расширения xk6-sip для Grafana k6 и утилиты деплоя cd.",
-            "url": f"{U}/", "image": f"{U}/og-image.png",
-            "email": "mailto:dmitry.fedotov.dev@gmail.com",
-            "knowsLanguage": ["ru", "en"],
-            "knowsAbout": ["Аудит производительности", "Нагрузочное тестирование", "Observability",
-                           "Grafana k6", "Go", "Python", "PostgreSQL", "ClickHouse", "Apache Kafka",
-                           "Prometheus", "Grafana", "Linux", "SIP", "VoIP"],
-            "sameAs": [GH, HABR, TG],
-        },
-        {
-            "@type": "ProfessionalService", "@id": f"{U}/#service",
-            "name": "Дмитрий Федотов: аудит производительности и нагрузочное тестирование",
-            "url": f"{U}/", "image": f"{U}/og-image.png",
-            "description": LEAD,
-            "founder": {"@id": f"{U}/#person"},
-            "address": {"@type": "PostalAddress", "addressCountry": "KG"},
-            "areaServed": [{"@type": "Country", "name": n} for n in
-                           ["Россия", "Кыргызстан", "Казахстан", "Беларусь", "Узбекистан", "Армения"]],
-            "availableLanguage": ["ru", "en"],
-            "hasOfferCatalog": {
-                "@type": "OfferCatalog", "name": "Услуги",
-                "itemListElement": [
-                    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "serviceType": t, "provider": {"@id": f"{U}/#person"},
-                                                       "description": f"{d} Результат: {r}"}}
-                    for t, d, r in SERVICES] + [
-                    {"@type": "Offer", "price": "100", "priceCurrency": "USD",
-                     "itemOffered": {"@type": "Service", "name": "Первичная консультация",
-                                     "description": "Разбор архитектуры и задачи, план работ, оценка стоимости и сроков."}}],
-            },
-        },
-        {
-            "@type": "WebSite", "@id": f"{U}/#website", "url": f"{U}/",
-            "name": "Дмитрий Федотов, Performance Engineer", "inLanguage": "ru",
-            "publisher": {"@id": f"{U}/#person"},
-        },
-        {
-            "@type": "FAQPage", "@id": f"{U}/#faq",
-            "mainEntity": [{"@type": "Question", "name": q,
-                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ],
-        },
-    ],
+person_ld = {
+    "@type": "Person", "@id": f"{U}/#person",
+    "name": "Дмитрий Федотов", "alternateName": "Dmitry Fedotov",
+    "jobTitle": "Performance Engineer / SRE",
+    "description": "Аудит производительности, нагрузочное тестирование на Grafana k6 в CI/CD и observability. "
+                   "Автор расширения xk6-sip для Grafana k6 и утилиты деплоя cd.",
+    "url": f"{U}/", "image": f"{U}/og-image.png",
+    "email": "mailto:dmitry.fedotov.dev@gmail.com",
+    "knowsLanguage": ["ru", "en"],
+    "knowsAbout": ["Аудит производительности", "Нагрузочное тестирование", "Observability",
+                   "Grafana k6", "Go", "Python", "PostgreSQL", "ClickHouse", "Apache Kafka",
+                   "Prometheus", "Grafana", "Linux", "SIP", "VoIP"],
+    "sameAs": [GH, HABR, TG],
+}
+service_ld = {
+    "@type": "ProfessionalService", "@id": f"{U}/#service",
+    "name": "Дмитрий Федотов: аудит производительности и нагрузочное тестирование",
+    "url": f"{U}/", "image": f"{U}/og-image.png",
+    "description": LEAD,
+    "founder": {"@id": f"{U}/#person"},
+    "address": {"@type": "PostalAddress", "addressCountry": "KG"},
+    "areaServed": UI["ru"]["area"],
+    "availableLanguage": ["ru", "en"],
+    "hasOfferCatalog": {
+        "@type": "OfferCatalog", "name": "Услуги",
+        "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "serviceType": t,
+                                               "provider": {"@id": f"{U}/#person"},
+                                               "description": f"{d} Результат: {r}"}}
+            for t, d, r in SERVICES] + [
+            {"@type": "Offer", "price": "100", "priceCurrency": "USD",
+             "itemOffered": {"@type": "Service", "name": "Первичная консультация",
+                             "description": "Разбор архитектуры и задачи, план работ, оценка стоимости и сроков."}}],
+    },
 }
 
-CSS = """
-:root{--bg:#fff;--soft:#FAFAFA;--text:#111827;--muted:#4B5563;--line:#E5E7EB;--accent:#1D4ED8;--accent-hover:#1E40AF}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:var(--accent-hover)}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.wrap{max-width:760px;margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--bg);padding:8px 12px;z-index:1}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-.name{font-weight:600;color:var(--text);text-decoration:none;line-height:1.3}
-.name span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
-header a.tg{font-size:15px;white-space:nowrap}
-main section{padding:96px 0;border-bottom:1px solid var(--line)}
-main section:last-child{border-bottom:0}
-h1,h2,h3{line-height:1.25;letter-spacing:-.01em;margin:0}
-h1{font-size:clamp(30px,5vw,42px);font-weight:650}
-h2{font-size:26px;font-weight:600;margin-bottom:32px}
-h3{font-size:18px;font-weight:600}
-p{margin:0 0 16px}
-.lead{font-size:19px;color:var(--muted);margin:24px 0 36px;max-width:60ch}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
-.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:6px}
-.btn:hover{background:var(--accent-hover);color:#fff}
-.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.list>li{padding:28px 0;border-bottom:1px solid var(--line)}
-.list h3{margin-bottom:8px}
-.list h3 a.plain{color:var(--text);text-decoration:none}.list h3 a.plain:hover{color:var(--accent);text-decoration:underline}
-.list p{color:var(--muted);margin:0}
-.list p.result{color:var(--text);margin-top:10px}
-.num{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:400}
-.steps{margin:0;padding-left:1.4em}
-.steps li{padding:6px 0 6px 6px}
-.steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
-.muted{color:var(--muted)}
-.oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.oss p{margin:0 0 10px}.oss p:last-child{margin:0}
-code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
-.articles{margin:16px 0 0;padding-left:1.2em}
-.articles li{padding:4px 0}
-details{border-bottom:1px solid var(--line)}
-details:first-of-type{border-top:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:22px 32px 22px 0;font-weight:600;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:20px;color:var(--muted);font-weight:400;font-size:20px}
-details[open] summary::after{content:"−"}
-details p{color:var(--muted);margin:0 0 24px}
-footer{background:var(--soft);border-top:1px solid var(--line)}
-footer .wrap{padding-top:80px;padding-bottom:80px}
-footer h2{margin-bottom:16px}
-footer .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin:28px 0 0;padding:0;list-style:none}
-footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
-@media (max-width:560px){body{font-size:16px}.wrap{padding:0 16px}main section{padding:72px 0}.lead{font-size:17px}header .name span{display:none}}
-"""
-
-faq_html = "\n".join(
-    f'        <details>\n          <summary>{e(q)}</summary>\n          <p>{e(a)}</p>\n        </details>'
-    for q, a in FAQ)
-services_html = "\n".join(
-    f'        <li>\n          <h3><span class="num">{i}.</span><a class="plain" href="{SERVICE_LINKS[i-1]}">{e(t)}</a></h3>\n          <p>{e(d)}</p>\n'
-    f'          <p class="result"><em>На выходе:</em> {e(r)}</p>\n        </li>'
-    for i, (t, d, r) in enumerate(SERVICES, 1))
-steps_html = "\n".join(f"        <li>{e(s)}</li>" for s in STEPS)
-articles_html = "\n".join(f'          <li><a href="{h}">{e(t)}</a></li>' for h, t in ARTICLES)
-
-page = f"""<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(TITLE)}</title>
-<meta name="description" content="{e(DESC)}">
-<meta name="author" content="Дмитрий Федотов">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="google-site-verification" content="jEXwwnhyPc_SqDADVGDO_ipc22sdVChmoRXTx8jBv4c">
-<meta name="yandex-verification" content="f1ac743a595434ac">
-<link rel="canonical" href="{U}/">
-<link rel="alternate" hreflang="ru" href="{U}/">
-<link rel="alternate" hreflang="x-default" href="{U}/">
-<meta name="theme-color" content="#ffffff">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:site_name" content="Дмитрий Федотов, Performance Engineer">
-<meta property="og:url" content="{U}/">
-<meta property="og:title" content="Аудит производительности, observability и нагрузочное тестирование">
-<meta property="og:description" content="{e(DESC)}">
-<meta property="og:image" content="{U}/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Аудит производительности, observability и нагрузочное тестирование">
-<meta name="twitter:description" content="{e(DESC)}">
-<meta name="twitter:image" content="{U}/og-image.png">
-<meta name="twitter:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
-<!-- Schema.org. Ответы FAQPage совпадают с видимым текстом в секции #faq. -->
-<script type="application/ld+json">
-{json.dumps(ld, ensure_ascii=False, indent=2)}
-</script>
-<style>{CSS}</style>
-</head>
-<body>
-<a class="skip" href="#main">К содержанию</a>
-<header>
-  <div class="wrap">
-    <a class="name" href="/">Дмитрий Федотов<span>Performance Engineer / SRE</span></a>
-    <a class="tg" href="{TG}">Написать в Telegram</a>
-  </div>
-</header>
-
-<main id="main">
-  <div class="wrap">
-    <section aria-labelledby="hero-title">
-      <h1 id="hero-title">Аудит производительности, observability и автоматизация нагрузочного тестирования</h1>
-      <p class="lead">{e(LEAD)}</p>
-      <div class="actions">
-        <a class="btn" href="{TG}">Обсудить задачу в Telegram</a>
-        <a href="{HABR}">Статьи на Хабре</a>
-      </div>
-    </section>
-
-    <section id="services" aria-labelledby="services-title">
-      <h2 id="services-title">Чем я могу помочь</h2>
-      <ol class="list">
-{services_html}
-      </ol>
-      <p class="muted" style="margin-top:28px">Отдельно о телефонии: <a href="/sip-voip/">нагрузочное тестирование SIP/VoIP и АТС</a>.</p>
-    </section>
-
-    <section id="process" aria-labelledby="process-title">
-      <h2 id="process-title">Как строится работа</h2>
-      <ol class="steps">
-{steps_html}
-      </ol>
-    </section>
-
-    <section id="about" aria-labelledby="about-title">
-      <h2 id="about-title">Бэкграунд и открытый код</h2>
-      <p>Работаю с высоконагруженными системами: телеком (SIP/VoIP), банковский сектор, MLOps-платформы.
-        Основной стек: Grafana k6, Go, Python, ClickHouse, Apache Kafka, Prometheus, Grafana, Linux.</p>
-      <div class="oss">
-        <p><a href="{GH}/xk6-sip"><code>xk6-sip</code></a>: расширение Grafana k6 для нагрузочного тестирования SIP/VoIP, опубликовано в официальном реестре расширений Grafana k6. <a href="/sip-voip/">Тестирование телефонии как услуга</a>.</p>
-        <p><a href="{GH}/cd"><code>cd</code></a>: деплой из CI на свой сервер по OIDC, без SSH-ключей в репозитории.</p>
-      </div>
-      <p>Публикую разборы по нагрузочному тестированию, VoIP и observability <a href="{HABR}">на Хабре</a>:</p>
-      <ul class="articles">
-{articles_html}
-      </ul>
-    </section>
-
-    <section id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Частые вопросы</h2>
-{faq_html}
-    </section>
-  </div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <h2>Контакты</h2>
-    <p class="muted">Если нужно разобраться с производительностью или выстроить нагрузочное тестирование, напишите в Telegram, обсудим задачу.</p>
-    <ul class="links">
-      <li><a href="{TG}">Telegram</a></li>
-      <li><a href="{GH}">GitHub</a></li>
-      <li><a href="{HABR}">Хабр</a></li>
-      <li><a href="mailto:dmitry.fedotov.dev@gmail.com">dmitry.fedotov.dev@gmail.com</a></li>
-    </ul>
-    <small>© 2026 Дмитрий Федотов</small>
-  </div>
-</footer>
-</body>
-</html>
-"""
-with open(OUT, "w", encoding="utf-8", newline="\n") as f:
-    f.write(page)
-print("written", len(page.encode()), "bytes")
+build_home(
+    sys.argv[1], lang="ru", title=TITLE, desc=DESC,
+    og_title="Аудит производительности, observability и нагрузочное тестирование",
+    h1="Аудит производительности, observability и автоматизация нагрузочного тестирования",
+    lead=LEAD, secondary=("Статьи на Хабре", HABR),
+    services_title="Чем я могу помочь",
+    services=[(k, t, d, r) for k, (t, d, r) in zip(SERVICE_KEYS, SERVICES)],
+    result_label="На выходе:",
+    telephony_html='Отдельно о телефонии: <a href="/sip-voip/">нагрузочное тестирование SIP/VoIP и АТС</a>.',
+    process_title="Как строится работа", steps=STEPS,
+    about_title="Бэкграунд и открытый код",
+    about_html=("Работаю с высоконагруженными системами: телеком (SIP/VoIP), банковский сектор, MLOps-платформы.\n"
+                "        Основной стек: Grafana k6, Go, Python, ClickHouse, Apache Kafka, Prometheus, Grafana, Linux."),
+    oss_html=(f'        <p><a href="{GH}/xk6-sip"><code>xk6-sip</code></a>: расширение Grafana k6 для нагрузочного '
+              'тестирования SIP/VoIP, опубликовано в официальном реестре расширений Grafana k6. '
+              '<a href="/sip-voip/">Тестирование телефонии как услуга</a>.</p>\n'
+              f'        <p><a href="{GH}/cd"><code>cd</code></a>: деплой из CI на свой сервер по OIDC, без SSH-ключей в репозитории.</p>'),
+    articles_html_intro=f'Публикую разборы по нагрузочному тестированию, VoIP и observability <a href="{HABR}">на Хабре</a>:',
+    articles=ARTICLES, faq=FAQ,
+    footer_note="Если нужно разобраться с производительностью или выстроить нагрузочное тестирование, напишите в Telegram, обсудим задачу.",
+    person_ld=person_ld, service_ld=service_ld,
+    extra_meta=('<meta name="google-site-verification" content="jEXwwnhyPc_SqDADVGDO_ipc22sdVChmoRXTx8jBv4c">\n'
+                '<meta name="yandex-verification" content="f1ac743a595434ac">\n'),
+)

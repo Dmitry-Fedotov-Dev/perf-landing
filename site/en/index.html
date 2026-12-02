@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Load Testing and Performance Engineering Consultant | Dmitry Fedotov</title>
+<meta name="description" content="Performance audits, load testing with Grafana k6 in CI/CD (including SIP/VoIP) and observability with Prometheus and Grafana. Remote, under contract.">
+<meta name="author" content="Dmitry Fedotov">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://fedotov.openline.one/en/">
+<link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/">
+<link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/">
+<link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:site_name" content="Dmitry Fedotov, Performance Engineer">
+<meta property="og:url" content="https://fedotov.openline.one/en/">
+<meta property="og:title" content="Performance audits, observability and load testing">
+<meta property="og:description" content="Performance audits, load testing with Grafana k6 in CI/CD (including SIP/VoIP) and observability with Prometheus and Grafana. Remote, under contract.">
+<meta property="og:image" content="https://fedotov.openline.one/og-image-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dmitry Fedotov: performance audits and load testing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Performance audits, observability and load testing">
+<meta name="twitter:description" content="Performance audits, load testing with Grafana k6 in CI/CD (including SIP/VoIP) and observability with Prometheus and Grafana. Remote, under contract.">
+<meta name="twitter:image" content="https://fedotov.openline.one/og-image-en.png">
+<meta name="twitter:image:alt" content="Dmitry Fedotov: performance audits and load testing">
+<!-- Schema.org. FAQPage answers match the visible text in #faq. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://fedotov.openline.one/en/#person",
+      "name": "Dmitry Fedotov",
+      "alternateName": "Дмитрий Федотов",
+      "jobTitle": "Performance Engineer / SRE",
+      "description": "Performance audits, load testing with Grafana k6 in CI/CD, and observability. Author of the xk6-sip extension for Grafana k6 and the cd deployment tool.",
+      "url": "https://fedotov.openline.one/en/",
+      "image": "https://fedotov.openline.one/og-image-en.png",
+      "email": "mailto:dmitry.fedotov.dev@gmail.com",
+      "knowsLanguage": [
+        "en",
+        "ru"
+      ],
+      "knowsAbout": [
+        "Performance testing",
+        "Load testing",
+        "Performance engineering",
+        "Observability",
+        "Grafana k6",
+        "Go",
+        "Python",
+        "PostgreSQL",
+        "ClickHouse",
+        "Apache Kafka",
+        "Prometheus",
+        "Grafana",
+        "Linux",
+        "SIP",
+        "VoIP"
+      ],
+      "sameAs": [
+        "https://github.com/Dmitry-Fedotov-Dev",
+        "https://habr.com/ru/users/fedotov-dev/",
+        "https://t.me/how_many_roads"
+      ]
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://fedotov.openline.one/en/#service",
+      "name": "Dmitry Fedotov: performance audits and load testing",
+      "url": "https://fedotov.openline.one/en/",
+      "image": "https://fedotov.openline.one/og-image-en.png",
+      "description": "I help engineering teams find bottlenecks in their architecture and databases, set up monitoring, and build Grafana k6 load tests into their CI/CD pipelines. I work remotely and directly with companies, under a services contract.",
+      "founder": {
+        "@id": "https://fedotov.openline.one/en/#person"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "KG"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Worldwide"
+      },
+      "availableLanguage": [
+        "en",
+        "ru"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Performance audit and bottleneck analysis",
+              "serviceType": "Performance audit and bottleneck analysis",
+              "provider": {
+                "@id": "https://fedotov.openline.one/en/#person"
+              },
+              "description": "Profiling of backends, databases and message queues (PostgreSQL, ClickHouse, Kafka), and analysis of how the system degrades under load. Deliverable: a technical report with root causes and a prioritized remediation plan."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Load testing and CI/CD integration",
+              "serviceType": "Load testing and CI/CD integration",
+              "provider": {
+                "@id": "https://fedotov.openline.one/en/#person"
+              },
+              "description": "Workload modeling and Grafana k6 tests for HTTP, gRPC, Kafka and custom protocols, including SIP/VoIP, integrated into GitLab CI or GitHub Actions. Deliverable: a repository with tests, test data generators and documentation for your team."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Observability with Prometheus and Grafana",
+              "serviceType": "Observability with Prometheus and Grafana",
+              "provider": {
+                "@id": "https://fedotov.openline.one/en/#person"
+              },
+              "description": "Metrics collection, clear dashboards and SLO-based alerting without the noise. Deliverable: a working monitoring stack and an incident response runbook."
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "100",
+            "priceCurrency": "USD",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Initial consultation",
+              "description": "Review of your architecture and problem, a work plan, a cost and timeline estimate."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://fedotov.openline.one/en/#website",
+      "url": "https://fedotov.openline.one/en/",
+      "name": "Dmitry Fedotov, Performance Engineer",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://fedotov.openline.one/en/#person"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fedotov.openline.one/en/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The initial consultation is $100. We go through your system and the problem, and afterwards I quote the cost and timeline. The price depends on scope and is fixed in the contract before work starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How are contracts and payments handled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I work under a services contract as a registered sole proprietor in Kyrgyzstan. Payment is by bank transfer against an invoice, with a signed acceptance certificate for each milestone. Currency, payment schedule and NDA are agreed before work starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if we don't have a production-like environment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are several workable options: a scaled-down environment with careful extrapolation and a stated margin of error; controlled tests in production during off-peak hours, with limited load, dedicated test accounts and a kill switch; mocks in place of payment gateways, SMS providers and third-party APIs; or a test environment built in Docker as part of the project. The choice depends on risk and budget, and the limitations of the chosen approach are documented in the report."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why Grafana k6 and not JMeter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "k6 tests are written as code in JavaScript or TypeScript: they live in Git, go through code review and can be reused. The load generator is written in Go and is resource-efficient, thresholds turn into an exit code, and the pipeline fails on a performance regression. Metrics go to Prometheus and Grafana next to your system metrics. If you already have a large set of JMeter scenarios, I can work with them or migrate them gradually without losing coverage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When do you need a performance audit rather than more servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When adding resources stops giving a proportional gain: p95 and p99 latency grow at 30–40% CPU, doubling the pods does not double the throughput, the system degrades at peak load, and the infrastructure bill grows faster than traffic. The limit is usually set by locks and query plans in the database, connection pools, Kafka consumer lag or GC settings. An audit shows what hits the limit first and what each improvement is worth."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#fff;--soft:#FAFAFA;--text:#111827;--muted:#4B5563;--line:#E5E7EB;--accent:#1D4ED8;--accent-hover:#1E40AF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-hover)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--bg);padding:8px 12px;z-index:1}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.name{font-weight:600;color:var(--text);text-decoration:none;line-height:1.3}
+.name span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.hnav{display:flex;align-items:center;gap:20px;font-size:15px;white-space:nowrap}
+.hnav .lang{color:var(--muted)}
+main section{padding:96px 0;border-bottom:1px solid var(--line)}
+main section:last-child{border-bottom:0}
+h1,h2,h3{line-height:1.25;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,5vw,42px);font-weight:650}
+h2{font-size:26px;font-weight:600;margin-bottom:32px}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 16px}
+.lead{font-size:19px;color:var(--muted);margin:24px 0 36px;max-width:60ch}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:6px}
+.btn:hover{background:var(--accent-hover);color:#fff}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list>li{padding:28px 0;border-bottom:1px solid var(--line)}
+.list h3{margin-bottom:8px}
+.list h3 a.plain{color:var(--text);text-decoration:none}.list h3 a.plain:hover{color:var(--accent);text-decoration:underline}
+.list p{color:var(--muted);margin:0}
+.list p.result{color:var(--text);margin-top:10px}
+.num{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:400}
+.steps{margin:0;padding-left:1.4em}
+.steps li{padding:6px 0 6px 6px}
+.steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oss p{margin:0 0 10px}.oss p:last-child{margin:0}
+code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
+.articles{margin:16px 0 0;padding-left:1.2em}
+.articles li{padding:4px 0}
+.crumbs{font-size:15px;color:var(--muted);margin:0 0 20px}.crumbs a{color:var(--muted)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 32px 22px 0;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:20px;color:var(--muted);font-weight:400;font-size:20px}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:0 0 24px}
+footer{background:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{padding-top:80px;padding-bottom:80px}
+footer h2{margin-bottom:16px}
+footer .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin:28px 0 0;padding:0;list-style:none}
+footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 16px}main section{padding:72px 0}.lead{font-size:17px}header .name span{display:none}.hnav{gap:14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="name" href="/en/">Dmitry Fedotov<span>Performance Engineer / SRE</span></a>
+    <nav class="hnav" aria-label="Language">
+      <a class="lang" href="/?lang=ru" hreflang="ru" lang="ru">Русский</a>
+      <a href="mailto:dmitry.fedotov.dev@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section aria-labelledby="hero-title">
+      <h1 id="hero-title">Performance audits, observability and load testing automation</h1>
+      <p class="lead">I help engineering teams find bottlenecks in their architecture and databases, set up monitoring, and build Grafana k6 load tests into their CI/CD pipelines. I work remotely and directly with companies, under a services contract.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:dmitry.fedotov.dev@gmail.com">Discuss your project</a>
+        <a href="https://github.com/Dmitry-Fedotov-Dev">Open source on GitHub</a>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <h2 id="services-title">How I can help</h2>
+      <ol class="list">
+        <li>
+          <h3><span class="num">1.</span><a class="plain" href="/en/performance-audit/">Performance audit and bottleneck analysis</a></h3>
+          <p>Profiling of backends, databases and message queues (PostgreSQL, ClickHouse, Kafka), and analysis of how the system degrades under load.</p>
+          <p class="result"><em>Deliverable:</em> a technical report with root causes and a prioritized remediation plan.</p>
+        </li>
+        <li>
+          <h3><span class="num">2.</span><a class="plain" href="/en/load-testing-k6/">Load testing and CI/CD integration</a></h3>
+          <p>Workload modeling and Grafana k6 tests for HTTP, gRPC, Kafka and custom protocols, including SIP/VoIP, integrated into GitLab CI or GitHub Actions.</p>
+          <p class="result"><em>Deliverable:</em> a repository with tests, test data generators and documentation for your team.</p>
+        </li>
+        <li>
+          <h3><span class="num">3.</span><a class="plain" href="/en/monitoring-prometheus-grafana/">Observability with Prometheus and Grafana</a></h3>
+          <p>Metrics collection, clear dashboards and SLO-based alerting without the noise.</p>
+          <p class="result"><em>Deliverable:</em> a working monitoring stack and an incident response runbook.</p>
+        </li>
+      </ol>
+      <p class="muted" style="margin-top:28px">Telephony: <a href="/en/sip-voip-load-testing/">SIP/VoIP and PBX load testing</a>.</p>
+    </section>
+
+    <section id="process" aria-labelledby="process-title">
+      <h2 id="process-title">How I work</h2>
+      <ol class="steps">
+        <li>Initial consultation ($100): we go through your architecture and the problem, and I propose a plan.</li>
+        <li>We agree on scope and success criteria and sign a contract.</li>
+        <li>I run measurements, write tests or set up monitoring.</li>
+        <li>I hand over the report and code and walk your team through them.</li>
+      </ol>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Background and open source</h2>
+      <p>I work on high-load systems in telecom (SIP/VoIP), banking and MLOps platforms.
+        Main stack: Grafana k6, Go, Python, ClickHouse, Apache Kafka, Prometheus, Grafana, Linux.</p>
+      <div class="oss">
+        <p><a href="https://github.com/Dmitry-Fedotov-Dev/xk6-sip"><code>xk6-sip</code></a>: a Grafana k6 extension for SIP/VoIP load testing, listed in the official Grafana k6 extension registry. <a href="/en/sip-voip-load-testing/">Telephony testing as a service</a>.</p>
+        <p><a href="https://github.com/Dmitry-Fedotov-Dev/cd"><code>cd</code></a>: push-to-deploy from CI to your own server over OIDC, with no SSH keys stored in the repository.</p>
+      </div>
+      <p>I write about load testing, VoIP and observability. In English: the <a href="https://community.grafana.com/t/xk6-sip-a-k6-extension-for-sip-voip-load-and-functional-testing-with-a-grafana-dashboard-for-pbx-tests/164585">xk6-sip announcement on Grafana Community</a>. In Russian, <a href="https://habr.com/ru/users/fedotov-dev/">on Habr</a>:</p>
+      <ul class="articles">
+          <li><a href="https://habr.com/ru/articles/1086816/">xk6-sip: SIP telephony as code</a></li>
+          <li><a href="https://habr.com/ru/articles/1088254/">xk6-sip: load testing in CI, from scratch to a report</a></li>
+          <li><a href="https://habr.com/ru/articles/1087006/">xk6-sip: monitoring SIP/VoIP load tests</a></li>
+          <li><a href="https://habr.com/ru/articles/1113818/">Vibe coding and load testing: keeping code fast in the age of AI agents</a></li>
+      </ul>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>How much does it cost?</summary>
+          <p>The initial consultation is $100. We go through your system and the problem, and afterwards I quote the cost and timeline. The price depends on scope and is fixed in the contract before work starts.</p>
+        </details>
+        <details>
+          <summary>How are contracts and payments handled?</summary>
+          <p>I work under a services contract as a registered sole proprietor in Kyrgyzstan. Payment is by bank transfer against an invoice, with a signed acceptance certificate for each milestone. Currency, payment schedule and NDA are agreed before work starts.</p>
+        </details>
+        <details>
+          <summary>What if we don&#x27;t have a production-like environment?</summary>
+          <p>There are several workable options: a scaled-down environment with careful extrapolation and a stated margin of error; controlled tests in production during off-peak hours, with limited load, dedicated test accounts and a kill switch; mocks in place of payment gateways, SMS providers and third-party APIs; or a test environment built in Docker as part of the project. The choice depends on risk and budget, and the limitations of the chosen approach are documented in the report.</p>
+        </details>
+        <details>
+          <summary>Why Grafana k6 and not JMeter?</summary>
+          <p>k6 tests are written as code in JavaScript or TypeScript: they live in Git, go through code review and can be reused. The load generator is written in Go and is resource-efficient, thresholds turn into an exit code, and the pipeline fails on a performance regression. Metrics go to Prometheus and Grafana next to your system metrics. If you already have a large set of JMeter scenarios, I can work with them or migrate them gradually without losing coverage.</p>
+        </details>
+        <details>
+          <summary>When do you need a performance audit rather than more servers?</summary>
+          <p>When adding resources stops giving a proportional gain: p95 and p99 latency grow at 30–40% CPU, doubling the pods does not double the throughput, the system degrades at peak load, and the infrastructure bill grows faster than traffic. The limit is usually set by locks and query plans in the database, connection pools, Kafka consumer lag or GC settings. An audit shows what hits the limit first and what each improvement is worth.</p>
+        </details>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="muted">If you need to get to the bottom of a performance problem or set up load testing, email me and we&#x27;ll discuss your project.</p>
+    <ul class="links">
+      <li><a href="mailto:dmitry.fedotov.dev@gmail.com">dmitry.fedotov.dev@gmail.com</a></li>
+      <li><a href="https://t.me/how_many_roads">Telegram</a></li>
+      <li><a href="https://github.com/Dmitry-Fedotov-Dev">GitHub</a></li>
+    </ul>
+    <small>© 2026 Dmitry Fedotov</small>
+  </div>
+</footer>
+</body>
+</html>

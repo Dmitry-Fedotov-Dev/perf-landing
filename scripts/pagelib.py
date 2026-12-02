@@ -1,127 +1,297 @@
-"""Общий шаблон страниц услуг (/sip-voip/, /nagruzochnoe-testirovanie-k6/ ...).
+"""Общий шаблон страниц сайта на двух языках (ru, en).
 
-CSS берётся из site/index.html, чтобы страницы не расходились с главной. FAQ и услуга в JSON-LD
-строятся из тех же списков, что и видимый текст. Ссылки и домен пишутся плейсхолдерами
-(__SITE_URL__ и т.д.), после сборки запускайте scripts/configure.sh.
+Главная: build_home(), страницы услуг: build(). Тексты лежат в scripts/gen_*.py.
+FAQ и услуги в JSON-LD строятся из тех же списков, что и видимый текст. Домен и контакты пишутся
+плейсхолдерами (__SITE_URL__ и т.д.), после сборки запускайте scripts/configure.sh.
+
+Каждая страница знает свою пару на другом языке (PAGES), отсюда hreflang и переключатель языка.
 """
 import html
 import json
 import os
-import re
 
 U = "__SITE_URL__"
 TG = "https://t.me/__TELEGRAM__"
 HABR = "https://habr.com/ru/users/__HABR__/"
 GH = "https://github.com/Dmitry-Fedotov-Dev"
 EMAIL = "dmitry.fedotov.dev@gmail.com"
+GRAFANA_POST = ("https://community.grafana.com/t/xk6-sip-a-k6-extension-for-sip-voip-load-and-functional-"
+                "testing-with-a-grafana-dashboard-for-pbx-tests/164585")
 e = html.escape
 
-# Все страницы услуг: блок «Другие направления» и ссылки с главной строятся отсюда.
-SERVICE_PAGES = [
-    ("/audit-proizvoditelnosti/", "Аудит производительности"),
-    ("/nagruzochnoe-testirovanie-k6/", "Нагрузочное тестирование на k6 и внедрение в CI/CD"),
-    ("/sip-voip/", "Нагрузочное тестирование SIP/VoIP и АТС"),
-    ("/monitoring-prometheus-grafana/", "Мониторинг на Prometheus и Grafana"),
-]
+# Пары страниц: ключ → адрес на каждом языке и короткое название для ссылок «Другие направления».
+PAGES = {
+    "home":  {"ru": ("/", "Главная"), "en": ("/en/", "Home")},
+    "audit": {"ru": ("/audit-proizvoditelnosti/", "Аудит производительности"),
+              "en": ("/en/performance-audit/", "Performance audit")},
+    "k6":    {"ru": ("/nagruzochnoe-testirovanie-k6/", "Нагрузочное тестирование на k6 и внедрение в CI/CD"),
+              "en": ("/en/load-testing-k6/", "Load testing with k6 in CI/CD")},
+    "sip":   {"ru": ("/sip-voip/", "Нагрузочное тестирование SIP/VoIP и АТС"),
+              "en": ("/en/sip-voip-load-testing/", "SIP/VoIP and PBX load testing")},
+    "mon":   {"ru": ("/monitoring-prometheus-grafana/", "Мониторинг на Prometheus и Grafana"),
+              "en": ("/en/monitoring-prometheus-grafana/", "Monitoring with Prometheus and Grafana")},
+}
+SERVICE_KEYS = ["audit", "k6", "sip", "mon"]
 
-AREA = ["Россия", "Кыргызстан", "Казахстан", "Беларусь", "Узбекистан", "Армения"]
+UI = {
+    "ru": {
+        "skip": "К содержанию", "nav": "Навигация", "person": "Дмитрий Федотов",
+        "header_link": ("Написать в Telegram", TG), "cta": ("Обсудить задачу в Telegram", TG),
+        "switch": ("English", "en"), "og_locale": "ru_RU", "og_alt_locale": "en_US",
+        "site_name": "Дмитрий Федотов, Performance Engineer",
+        "og_image": "/og-image.png",
+        "og_alt": "Дмитрий Федотов: аудит производительности и нагрузочное тестирование",
+        "results": "Что вы получаете",
+        "process_note": ('Работа строится так же, как и по другим задачам: консультация, договор с метриками '
+                         'успеха, замеры и тесты, передача отчёта и кода. Подробнее <a href="/#process">на главной</a>.'),
+        "articles_intro": "Разборы на Хабре:",
+        "faq": "Частые вопросы", "related": "Другие направления", "all": "все услуги",
+        "contacts": "Контакты", "consult": "Первичная консультация",
+        "links": [("Telegram", TG), ("GitHub", GH), ("Хабр", HABR), (EMAIL, f"mailto:{EMAIL}")],
+        "copyright": "© 2026 Дмитрий Федотов",
+        "ld_comment": "Schema.org. Ответы FAQPage совпадают с видимым текстом в секции #faq.",
+        "area": [{"@type": "Country", "name": n} for n in
+                 ["Россия", "Кыргызстан", "Казахстан", "Беларусь", "Узбекистан", "Армения"]],
+    },
+    "en": {
+        "skip": "Skip to content", "nav": "Breadcrumbs", "person": "Dmitry Fedotov",
+        "header_link": ("Contact", f"mailto:{EMAIL}"), "cta": ("Discuss your project", f"mailto:{EMAIL}"),
+        "switch": ("Русский", "ru"), "og_locale": "en_US", "og_alt_locale": "ru_RU",
+        "site_name": "Dmitry Fedotov, Performance Engineer",
+        "og_image": "/og-image-en.png",
+        "og_alt": "Dmitry Fedotov: performance audits and load testing",
+        "results": "What you get",
+        "process_note": ('The engagement follows the same steps as any other: consultation, contract with '
+                         'success criteria, measurements and tests, handover of the report and code. '
+                         'See <a href="/en/#process">how I work</a>.'),
+        "articles_intro": "Write-ups (in Russian, on Habr):",
+        "faq": "FAQ", "related": "Other services", "all": "all services",
+        "contacts": "Contact", "consult": "Initial consultation",
+        "links": [(EMAIL, f"mailto:{EMAIL}"), ("Telegram", TG), ("GitHub", GH)],
+        "copyright": "© 2026 Dmitry Fedotov",
+        "ld_comment": "Schema.org. FAQPage answers match the visible text in #faq.",
+        "area": {"@type": "Place", "name": "Worldwide"},
+    },
+}
+
+CSS = """
+:root{--bg:#fff;--soft:#FAFAFA;--text:#111827;--muted:#4B5563;--line:#E5E7EB;--accent:#1D4ED8;--accent-hover:#1E40AF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-hover)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--bg);padding:8px 12px;z-index:1}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.name{font-weight:600;color:var(--text);text-decoration:none;line-height:1.3}
+.name span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.hnav{display:flex;align-items:center;gap:20px;font-size:15px;white-space:nowrap}
+.hnav .lang{color:var(--muted)}
+main section{padding:96px 0;border-bottom:1px solid var(--line)}
+main section:last-child{border-bottom:0}
+h1,h2,h3{line-height:1.25;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,5vw,42px);font-weight:650}
+h2{font-size:26px;font-weight:600;margin-bottom:32px}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 16px}
+.lead{font-size:19px;color:var(--muted);margin:24px 0 36px;max-width:60ch}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:6px}
+.btn:hover{background:var(--accent-hover);color:#fff}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list>li{padding:28px 0;border-bottom:1px solid var(--line)}
+.list h3{margin-bottom:8px}
+.list h3 a.plain{color:var(--text);text-decoration:none}.list h3 a.plain:hover{color:var(--accent);text-decoration:underline}
+.list p{color:var(--muted);margin:0}
+.list p.result{color:var(--text);margin-top:10px}
+.num{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:400}
+.steps{margin:0;padding-left:1.4em}
+.steps li{padding:6px 0 6px 6px}
+.steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oss p{margin:0 0 10px}.oss p:last-child{margin:0}
+code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
+.articles{margin:16px 0 0;padding-left:1.2em}
+.articles li{padding:4px 0}
+.crumbs{font-size:15px;color:var(--muted);margin:0 0 20px}.crumbs a{color:var(--muted)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 32px 22px 0;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:20px;color:var(--muted);font-weight:400;font-size:20px}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:0 0 24px}
+footer{background:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{padding-top:80px;padding-bottom:80px}
+footer h2{margin-bottom:16px}
+footer .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin:28px 0 0;padding:0;list-style:none}
+footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 16px}main section{padding:72px 0}.lead{font-size:17px}header .name span{display:none}.hnav{gap:14px}}
+"""
 
 
-def _css(site):
-    main_html = open(os.path.join(site, "index.html"), encoding="utf-8").read()
-    css = re.search(r"<style>(.*?)</style>", main_html, re.S).group(1)
-    return css + ".crumbs{font-size:15px;color:var(--muted);margin:0 0 20px}.crumbs a{color:var(--muted)}\n"
+def url(key, lang):
+    return PAGES[key][lang][0]
 
 
-def build(site, *, slug, crumb, title, desc, h1, lead, secondary, checks_title, checks,
-          results, tool_title, tool_html, articles, faq, service_name, service_type, footer_note):
-    page_url = f"{U}{slug}"
-    ld = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {"@type": "WebPage", "@id": f"{page_url}#webpage", "url": page_url, "name": title,
-             "description": desc, "inLanguage": "ru",
-             "isPartOf": {"@id": f"{U}/#website"}, "about": {"@id": f"{page_url}#service"},
-             "breadcrumb": {"@id": f"{page_url}#breadcrumbs"}},
-            {"@type": "BreadcrumbList", "@id": f"{page_url}#breadcrumbs", "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "Главная", "item": f"{U}/"},
-                {"@type": "ListItem", "position": 2, "name": h1, "item": page_url}]},
-            {"@type": "Service", "@id": f"{page_url}#service", "name": service_name,
-             "serviceType": service_type, "description": lead,
-             "provider": {"@id": f"{U}/#person"},
-             "areaServed": [{"@type": "Country", "name": n} for n in AREA],
-             "offers": {"@type": "Offer", "name": "Первичная консультация",
-                        "price": "100", "priceCurrency": "USD"}},
-            {"@type": "FAQPage", "@id": f"{page_url}#faq",
-             "mainEntity": [{"@type": "Question", "name": q,
-                             "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
-        ],
-    }
-    checks_html = "\n".join(
-        f'        <li>\n          <h3><span class="num">{i}.</span>{e(t)}</h3>\n          <p>{e(d)}</p>\n        </li>'
-        for i, (t, d) in enumerate(checks, 1))
-    results_html = "\n".join(f"        <li>{e(r)}</li>" for r in results)
-    articles_html = "\n".join(f'          <li><a href="{h}">{e(t)}</a></li>' for h, t in articles)
-    faq_html = "\n".join(
+def other(lang):
+    return "en" if lang == "ru" else "ru"
+
+
+def switch_href(key, lang):
+    """Ссылка переключателя языка. На русскую главную ведём с ?lang=ru: так сервер запомнит выбор
+    и не перенаправит браузер без русского языка обратно на /en/."""
+    target = other(lang)
+    href = url(key, target)
+    return href + "?lang=ru" if (key == "home" and target == "ru") else href
+
+
+def faq_ld(page_url, faq):
+    return {"@type": "FAQPage", "@id": f"{page_url}#faq",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+
+
+def faq_html(faq):
+    return "\n".join(
         f'        <details>\n          <summary>{e(q)}</summary>\n          <p>{e(a)}</p>\n        </details>'
         for q, a in faq)
-    related = " · ".join(f'<a href="{s}">{e(n)}</a>' for s, n in SERVICE_PAGES if s != slug)
-    sec_label, sec_href = secondary
 
-    page = f"""<!doctype html>
-<html lang="ru">
+
+def head(lang, key, title, desc, og_title, ld, extra_meta=""):
+    t = UI[lang]
+    page_url = f"{U}{url(key, lang)}"
+    alt = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{U}{url(key, l)}">' for l in ("ru", "en"))
+    return f"""<!doctype html>
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="author" content="Дмитрий Федотов">
+<meta name="author" content="{e(t['person'])}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="{page_url}">
-<link rel="alternate" hreflang="ru" href="{page_url}">
-<link rel="alternate" hreflang="x-default" href="{page_url}">
+{extra_meta}<link rel="canonical" href="{page_url}">
+{alt}
+<link rel="alternate" hreflang="x-default" href="{U}{url(key, 'en')}">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:site_name" content="Дмитрий Федотов, Performance Engineer">
+<meta property="og:locale" content="{t['og_locale']}">
+<meta property="og:locale:alternate" content="{t['og_alt_locale']}">
+<meta property="og:site_name" content="{e(t['site_name'])}">
 <meta property="og:url" content="{page_url}">
-<meta property="og:title" content="{e(h1)}">
+<meta property="og:title" content="{e(og_title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{U}/og-image.png">
+<meta property="og:image" content="{U}{t['og_image']}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
+<meta property="og:image:alt" content="{e(t['og_alt'])}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{e(h1)}">
+<meta name="twitter:title" content="{e(og_title)}">
 <meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{U}/og-image.png">
-<!-- Schema.org. Ответы FAQPage совпадают с видимым текстом в секции #faq. -->
+<meta name="twitter:image" content="{U}{t['og_image']}">
+<meta name="twitter:image:alt" content="{e(t['og_alt'])}">
+<!-- {t['ld_comment']} -->
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}
 </script>
-<style>{_css(site)}</style>
+<style>{CSS}</style>
 </head>
 <body>
-<a class="skip" href="#main">К содержанию</a>
+<a class="skip" href="#main">{e(t['skip'])}</a>
 <header>
   <div class="wrap">
-    <a class="name" href="/">Дмитрий Федотов<span>Performance Engineer / SRE</span></a>
-    <a class="tg" href="{TG}">Написать в Telegram</a>
+    <a class="name" href="{url('home', lang)}">{e(t['person'])}<span>Performance Engineer / SRE</span></a>
+    <nav class="hnav" aria-label="{'Language' if lang == 'en' else 'Язык'}">
+      <a class="lang" href="{switch_href(key, lang)}" hreflang="{t['switch'][1]}" lang="{t['switch'][1]}">{e(t['switch'][0])}</a>
+      <a href="{t['header_link'][1]}">{e(t['header_link'][0])}</a>
+    </nav>
   </div>
 </header>
+"""
 
+
+def footer(lang, note, with_home_link=True):
+    t = UI[lang]
+    links = "\n".join(f'      <li><a href="{h}">{e(n)}</a></li>' for n, h in t["links"])
+    home = f' · <a href="{url("home", lang)}">{e(PAGES["home"][lang][1])}</a>' if with_home_link else ""
+    return f"""
+<footer>
+  <div class="wrap">
+    <h2>{e(t['contacts'])}</h2>
+    <p class="muted">{e(note)}</p>
+    <ul class="links">
+{links}
+    </ul>
+    <small>{e(t['copyright'])}{home}</small>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def write(site, key, lang, page):
+    out_dir = os.path.join(site, url(key, lang).strip("/"))
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
+    print("written", url(key, lang), len(page.encode()), "bytes")
+
+
+def build(site, *, lang, key, crumb, title, desc, h1, lead, secondary, checks_title, checks,
+          results, tool_title, tool_html, articles, faq, service_name, service_type, footer_note):
+    """Страница услуги."""
+    t = UI[lang]
+    home = f"{U}{url('home', lang)}"
+    page_url = f"{U}{url(key, lang)}"
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "@id": f"{page_url}#webpage", "url": page_url, "name": title,
+             "description": desc, "inLanguage": lang,
+             "isPartOf": {"@id": f"{home}#website"}, "about": {"@id": f"{page_url}#service"},
+             "breadcrumb": {"@id": f"{page_url}#breadcrumbs"}},
+            {"@type": "BreadcrumbList", "@id": f"{page_url}#breadcrumbs", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": PAGES["home"][lang][1], "item": home},
+                {"@type": "ListItem", "position": 2, "name": h1, "item": page_url}]},
+            {"@type": "Service", "@id": f"{page_url}#service", "name": service_name,
+             "serviceType": service_type, "description": lead,
+             "provider": {"@id": f"{home}#person"}, "areaServed": t["area"],
+             "offers": {"@type": "Offer", "name": t["consult"], "price": "100", "priceCurrency": "USD"}},
+            faq_ld(page_url, faq),
+        ],
+    }
+    checks_html = "\n".join(
+        f'        <li>\n          <h3><span class="num">{i}.</span>{e(a)}</h3>\n          <p>{e(b)}</p>\n        </li>'
+        for i, (a, b) in enumerate(checks, 1))
+    results_html = "\n".join(f"        <li>{e(r)}</li>" for r in results)
+    articles_html = "\n".join(f'          <li><a href="{h}">{e(n)}</a></li>' for h, n in articles)
+    related = " · ".join(f'<a href="{url(k, lang)}">{e(PAGES[k][lang][1])}</a>'
+                         for k in SERVICE_KEYS if k != key)
+    sec_label, sec_href = secondary
+    cta_label, cta_href = t["cta"]
+    articles_block = (f'      <p>{e(t["articles_intro"])}</p>\n      <ul class="articles">\n{articles_html}\n      </ul>\n'
+                      if articles else "")
+
+    page = head(lang, key, title, desc, h1, ld) + f"""
 <main id="main">
   <div class="wrap">
     <section aria-labelledby="hero-title">
-      <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a> / {e(crumb)}</nav>
+      <nav class="crumbs" aria-label="{e(t['nav'])}"><a href="{url('home', lang)}">{e(PAGES['home'][lang][1])}</a> / {e(crumb)}</nav>
       <h1 id="hero-title">{e(h1)}</h1>
       <p class="lead">{e(lead)}</p>
       <div class="actions">
-        <a class="btn" href="{TG}">Обсудить задачу в Telegram</a>
+        <a class="btn" href="{cta_href}">{e(cta_label)}</a>
         <a href="{sec_href}">{e(sec_label)}</a>
       </div>
     </section>
@@ -134,48 +304,93 @@ def build(site, *, slug, crumb, title, desc, h1, lead, secondary, checks_title, 
     </section>
 
     <section id="results" aria-labelledby="results-title">
-      <h2 id="results-title">Что вы получаете</h2>
+      <h2 id="results-title">{e(t['results'])}</h2>
       <ul class="steps">
 {results_html}
       </ul>
-      <p class="muted" style="margin-top:28px">Работа строится так же, как и по другим задачам: консультация, договор с метриками успеха, замеры и тесты, передача отчёта и кода. Подробнее <a href="/#process">на главной</a>.</p>
+      <p class="muted" style="margin-top:28px">{t['process_note']}</p>
     </section>
 
     <section id="tool" aria-labelledby="tool-title">
       <h2 id="tool-title">{e(tool_title)}</h2>
 {tool_html}
-      <p>Разборы на Хабре:</p>
+{articles_block}    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">{e(t['faq'])}</h2>
+{faq_html(faq)}
+      <p class="muted" style="margin-top:32px">{e(t['related'])}: {related} · <a href="{url('home', lang)}#services">{e(t['all'])}</a>.</p>
+    </section>
+  </div>
+</main>
+""" + footer(lang, footer_note)
+    write(site, key, lang, page)
+
+
+def build_home(site, *, lang, title, desc, og_title, h1, lead, secondary, services_title, services,
+               result_label, telephony_html, process_title, steps, about_title, about_html, oss_html,
+               articles_html_intro, articles, faq, footer_note, person_ld, service_ld, extra_meta=""):
+    """Главная. services: [(key, название, описание, результат)]."""
+    t = UI[lang]
+    home = f"{U}{url('home', lang)}"
+    ld = {"@context": "https://schema.org", "@graph": [
+        person_ld, service_ld,
+        {"@type": "WebSite", "@id": f"{home}#website", "url": home, "name": t["site_name"],
+         "inLanguage": lang, "publisher": {"@id": f"{home}#person"}},
+        faq_ld(home, faq)]}
+    services_html = "\n".join(
+        f'        <li>\n          <h3><span class="num">{i}.</span><a class="plain" href="{url(k, lang)}">{e(n)}</a></h3>\n'
+        f'          <p>{e(d)}</p>\n          <p class="result"><em>{e(result_label)}</em> {e(r)}</p>\n        </li>'
+        for i, (k, n, d, r) in enumerate(services, 1))
+    steps_html = "\n".join(f"        <li>{e(s)}</li>" for s in steps)
+    articles_html = "\n".join(f'          <li><a href="{h}">{e(n)}</a></li>' for h, n in articles)
+    sec_label, sec_href = secondary
+    cta_label, cta_href = t["cta"]
+
+    page = head(lang, "home", title, desc, og_title, ld, extra_meta) + f"""
+<main id="main">
+  <div class="wrap">
+    <section aria-labelledby="hero-title">
+      <h1 id="hero-title">{e(h1)}</h1>
+      <p class="lead">{e(lead)}</p>
+      <div class="actions">
+        <a class="btn" href="{cta_href}">{e(cta_label)}</a>
+        <a href="{sec_href}">{e(sec_label)}</a>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="services-title">
+      <h2 id="services-title">{e(services_title)}</h2>
+      <ol class="list">
+{services_html}
+      </ol>
+      <p class="muted" style="margin-top:28px">{telephony_html}</p>
+    </section>
+
+    <section id="process" aria-labelledby="process-title">
+      <h2 id="process-title">{e(process_title)}</h2>
+      <ol class="steps">
+{steps_html}
+      </ol>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">{e(about_title)}</h2>
+      <p>{about_html}</p>
+      <div class="oss">
+{oss_html}
+      </div>
+      <p>{articles_html_intro}</p>
       <ul class="articles">
 {articles_html}
       </ul>
     </section>
 
     <section id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Частые вопросы</h2>
-{faq_html}
-      <p class="muted" style="margin-top:32px">Другие направления: {related} · <a href="/#services">все услуги</a>.</p>
+      <h2 id="faq-title">{e(t['faq'])}</h2>
+{faq_html(faq)}
     </section>
   </div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <h2>Контакты</h2>
-    <p class="muted">{e(footer_note)}</p>
-    <ul class="links">
-      <li><a href="{TG}">Telegram</a></li>
-      <li><a href="{GH}">GitHub</a></li>
-      <li><a href="{HABR}">Хабр</a></li>
-      <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-    </ul>
-    <small>© 2026 Дмитрий Федотов · <a href="/">Главная</a></small>
-  </div>
-</footer>
-</body>
-</html>
-"""
-    out_dir = os.path.join(site, slug.strip("/"))
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(page)
-    print("written", slug, len(page.encode()), "bytes")
+""" + footer(lang, footer_note, with_home_link=False)
+    write(site, "home", lang, page)

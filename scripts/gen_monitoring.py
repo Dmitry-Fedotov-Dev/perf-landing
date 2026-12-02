@@ -55,7 +55,7 @@ FAQ = [
      "неё я называю стоимость и сроки. Цена фиксируется в договоре до старта."),
 ]
 
-build(sys.argv[1], slug="/monitoring-prometheus-grafana/", crumb="Мониторинг",
+build(sys.argv[1], lang="ru", key="mon", crumb="Мониторинг",
       title=TITLE, desc=DESC, h1=H1, lead=LEAD,
       secondary=("Статьи на Хабре", HABR),
       checks_title="Что настраиваю", checks=CHECKS, results=RESULTS,

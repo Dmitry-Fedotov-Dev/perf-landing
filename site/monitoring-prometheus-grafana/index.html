@@ -9,7 +9,8 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://fedotov.openline.one/monitoring-prometheus-grafana/">
 <link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/monitoring-prometheus-grafana/">
-<link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/monitoring-prometheus-grafana/">
+<link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/monitoring-prometheus-grafana/">
+<link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/monitoring-prometheus-grafana/">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -17,6 +18,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Дмитрий Федотов, Performance Engineer">
 <meta property="og:url" content="https://fedotov.openline.one/monitoring-prometheus-grafana/">
 <meta property="og:title" content="Настройка мониторинга на Prometheus и Grafana">
@@ -29,6 +31,7 @@
 <meta name="twitter:title" content="Настройка мониторинга на Prometheus и Grafana">
 <meta name="twitter:description" content="Мониторинг на Prometheus и Grafana под ключ: сбор метрик, понятные дашборды, алерты под SLO без шума, регламент разбора инцидентов.">
 <meta name="twitter:image" content="https://fedotov.openline.one/og-image.png">
+<meta name="twitter:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
 <!-- Schema.org. Ответы FAQPage совпадают с видимым текстом в секции #faq. -->
 <script type="application/ld+json">
 {
@@ -167,7 +170,8 @@ header{border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
 .name{font-weight:600;color:var(--text);text-decoration:none;line-height:1.3}
 .name span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
-header a.tg{font-size:15px;white-space:nowrap}
+.hnav{display:flex;align-items:center;gap:20px;font-size:15px;white-space:nowrap}
+.hnav .lang{color:var(--muted)}
 main section{padding:96px 0;border-bottom:1px solid var(--line)}
 main section:last-child{border-bottom:0}
 h1,h2,h3{line-height:1.25;letter-spacing:-.01em;margin:0}
@@ -195,6 +199,7 @@ p{margin:0 0 16px}
 code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
 .articles{margin:16px 0 0;padding-left:1.2em}
 .articles li{padding:4px 0}
+.crumbs{font-size:15px;color:var(--muted);margin:0 0 20px}.crumbs a{color:var(--muted)}
 details{border-bottom:1px solid var(--line)}
 details:first-of-type{border-top:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;padding:22px 32px 22px 0;font-weight:600;position:relative}
@@ -207,8 +212,7 @@ footer .wrap{padding-top:80px;padding-bottom:80px}
 footer h2{margin-bottom:16px}
 footer .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin:28px 0 0;padding:0;list-style:none}
 footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
-@media (max-width:560px){body{font-size:16px}.wrap{padding:0 16px}main section{padding:72px 0}.lead{font-size:17px}header .name span{display:none}}
-.crumbs{font-size:15px;color:var(--muted);margin:0 0 20px}.crumbs a{color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 16px}main section{padding:72px 0}.lead{font-size:17px}header .name span{display:none}.hnav{gap:14px}}
 </style>
 </head>
 <body>
@@ -216,7 +220,10 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
 <header>
   <div class="wrap">
     <a class="name" href="/">Дмитрий Федотов<span>Performance Engineer / SRE</span></a>
-    <a class="tg" href="https://t.me/how_many_roads">Написать в Telegram</a>
+    <nav class="hnav" aria-label="Язык">
+      <a class="lang" href="/en/monitoring-prometheus-grafana/" hreflang="en" lang="en">English</a>
+      <a href="https://t.me/how_many_roads">Написать в Telegram</a>
+    </nav>
   </div>
 </header>
 

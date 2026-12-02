@@ -56,7 +56,7 @@ FAQ = [
      "я называю стоимость и сроки аудита. Цена фиксируется в договоре до старта."),
 ]
 
-build(sys.argv[1], slug="/audit-proizvoditelnosti/", crumb="Аудит производительности",
+build(sys.argv[1], lang="ru", key="audit", crumb="Аудит производительности",
       title=TITLE, desc=DESC, h1=H1, lead=LEAD,
       secondary=("Статьи на Хабре", HABR),
       checks_title="Что смотрю", checks=CHECKS, results=RESULTS,

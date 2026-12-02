@@ -40,16 +40,23 @@ SITE_URL=https://perf.example.com TELEGRAM=your_tg HABR=your_habr_nick ./scripts
 
 Email (`dmitry.fedotov.dev@gmail.com`), GitHub (`Dmitry-Fedotov-Dev`) и LinkedIn уже вписаны — ищите по строке, если нужно поменять.
 
-## Генераторы страниц
+## Генераторы страниц и языки
 
-`index.html` и страницы услуг (`sip-voip/`, `nagruzochnoe-testirovanie-k6/`, общий шаблон `scripts/pagelib.py`) собираются скриптами, чтобы FAQ и услуги в JSON-LD всегда дословно совпадали с видимым текстом:
+Сайт на двух языках: русский в корне, английский в `/en/`. Все страницы собираются скриптами
+(`scripts/gen_*.py`, английские `scripts/gen_*_en.py`, общий шаблон и пары страниц в `scripts/pagelib.py`),
+чтобы FAQ и услуги в JSON-LD дословно совпадали с видимым текстом, а hreflang и переключатель языка
+всегда указывали на пару:
 
 ```sh
-python scripts/gen_index.py site/index.html && python scripts/gen_sip.py site && python scripts/gen_k6.py site && python scripts/gen_audit.py site && python scripts/gen_monitoring.py site
-SITE_URL=https://fedotov.openline.one TELEGRAM=how_many_roads HABR=fedotov-dev ./scripts/configure.sh
+./scripts/build.sh
 ```
 
-Тексты правьте в скриптах (списки SERVICES, FAQ, ARTICLES и т.д.), потом пересоберите. Ручная правка HTML тоже работает, но тогда держите JSON-LD синхронным сами.
+Тексты правьте в скриптах (списки SERVICES, FAQ, ARTICLES и т.д.), потом пересоберите.
+Новая страница: новый ключ в `PAGES` в `pagelib.py`, два генератора (ru, en), строка в `scripts/build.sh` и пара в `site/sitemap.xml`.
+
+Выбор языка (Caddyfile): корень `/` перенаправляет на `/en/`, если в браузере нет русского и близких языков СНГ
+или если человек последним открывал английскую версию (cookie `lang`). Роботы без Accept-Language видят русскую версию,
+английскую находят по hreflang. Ссылка «Русский» ведёт на `/?lang=ru`, это отменяет переход.
 
 ## 2. Статьи с Хабра (секция `#about` в `index.html`)
 

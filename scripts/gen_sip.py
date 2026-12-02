@@ -63,7 +63,7 @@ FAQ = [
      "я называю стоимость и сроки. Цена фиксируется в договоре до старта."),
 ]
 
-build(sys.argv[1], slug="/sip-voip/", crumb="SIP/VoIP", title=TITLE, desc=DESC, h1=H1, lead=LEAD,
+build(sys.argv[1], lang="ru", key="sip", crumb="SIP/VoIP", title=TITLE, desc=DESC, h1=H1, lead=LEAD,
       secondary=("xk6-sip на GitHub", f"{GH}/xk6-sip"),
       checks_title="Что проверяем", checks=CHECKS, results=RESULTS,
       tool_title="Инструмент",
