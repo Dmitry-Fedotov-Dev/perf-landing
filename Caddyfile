@@ -54,7 +54,7 @@
 	@html path / */ *.html
 	header @html Cache-Control "public, max-age=0, must-revalidate"
 
-	@static path *.svg *.png *.webmanifest
+	@static path *.svg *.png *.ico *.webmanifest
 	header @static Cache-Control "public, max-age=604800"
 
 	@seo path /robots.txt /sitemap.xml
