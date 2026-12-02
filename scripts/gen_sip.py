@@ -1,18 +1,7 @@
-"""Собирает site/sip-voip/index.html. CSS берётся из site/index.html, чтобы страницы не расходились.
-Аргумент: путь к папке site/."""
-import html, json, os, re, sys
-
-SITE = sys.argv[1]
-U = "__SITE_URL__"
-PAGE = f"{U}/sip-voip/"
-TG = "https://t.me/__TELEGRAM__"
-HABR = "https://habr.com/ru/users/__HABR__/"
-GH = "https://github.com/Dmitry-Fedotov-Dev"
-e = html.escape
-
-main_html = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
-CSS = re.search(r"<style>(.*?)</style>", main_html, re.S).group(1)
-CSS += ".crumbs{font-size:15px;color:var(--muted);margin:0 0 20px}.crumbs a{color:var(--muted)}\n"
+"""Страница /sip-voip/. Аргумент: путь к папке site/."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pagelib import GH, build
 
 TITLE = "Нагрузочное тестирование SIP/VoIP и АТС | Дмитрий Федотов"
 DESC = ("Нагрузочное и функциональное тестирование АТС, SIP-серверов и контакт-центров на Grafana k6 "
@@ -74,145 +63,15 @@ FAQ = [
      "я называю стоимость и сроки. Цена фиксируется в договоре до старта."),
 ]
 
-ld = {
-    "@context": "https://schema.org",
-    "@graph": [
-        {"@type": "WebPage", "@id": f"{PAGE}#webpage", "url": PAGE, "name": TITLE,
-         "description": DESC, "inLanguage": "ru",
-         "isPartOf": {"@id": f"{U}/#website"}, "about": {"@id": f"{PAGE}#service"},
-         "breadcrumb": {"@id": f"{PAGE}#breadcrumbs"}},
-        {"@type": "BreadcrumbList", "@id": f"{PAGE}#breadcrumbs", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Главная", "item": f"{U}/"},
-            {"@type": "ListItem", "position": 2, "name": "Нагрузочное тестирование SIP/VoIP", "item": PAGE}]},
-        {"@type": "Service", "@id": f"{PAGE}#service",
-         "name": "Нагрузочное тестирование SIP/VoIP и АТС",
-         "serviceType": "Нагрузочное и функциональное тестирование телефонии",
-         "description": LEAD,
-         "provider": {"@id": f"{U}/#person"},
-         "areaServed": [{"@type": "Country", "name": n} for n in
-                        ["Россия", "Кыргызстан", "Казахстан", "Беларусь", "Узбекистан", "Армения"]],
-         "offers": {"@type": "Offer", "name": "Первичная консультация", "price": "100", "priceCurrency": "USD"}},
-        {"@type": "FAQPage", "@id": f"{PAGE}#faq",
-         "mainEntity": [{"@type": "Question", "name": q,
-                         "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
-    ],
-}
-
-checks_html = "\n".join(
-    f'        <li>\n          <h3><span class="num">{i}.</span>{e(t)}</h3>\n          <p>{e(d)}</p>\n        </li>'
-    for i, (t, d) in enumerate(CHECKS, 1))
-results_html = "\n".join(f"        <li>{e(r)}</li>" for r in RESULTS)
-articles_html = "\n".join(f'          <li><a href="{h}">{e(t)}</a></li>' for h, t in ARTICLES)
-faq_html = "\n".join(
-    f'        <details>\n          <summary>{e(q)}</summary>\n          <p>{e(a)}</p>\n        </details>'
-    for q, a in FAQ)
-
-page = f"""<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(TITLE)}</title>
-<meta name="description" content="{e(DESC)}">
-<meta name="author" content="Дмитрий Федотов">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="{PAGE}">
-<link rel="alternate" hreflang="ru" href="{PAGE}">
-<link rel="alternate" hreflang="x-default" href="{PAGE}">
-<meta name="theme-color" content="#ffffff">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:site_name" content="Дмитрий Федотов, Performance Engineer">
-<meta property="og:url" content="{PAGE}">
-<meta property="og:title" content="{e(H1)}">
-<meta property="og:description" content="{e(DESC)}">
-<meta property="og:image" content="{U}/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{e(H1)}">
-<meta name="twitter:description" content="{e(DESC)}">
-<meta name="twitter:image" content="{U}/og-image.png">
-<!-- Schema.org. Ответы FAQPage совпадают с видимым текстом в секции #faq. -->
-<script type="application/ld+json">
-{json.dumps(ld, ensure_ascii=False, indent=2)}
-</script>
-<style>{CSS}</style>
-</head>
-<body>
-<a class="skip" href="#main">К содержанию</a>
-<header>
-  <div class="wrap">
-    <a class="name" href="/">Дмитрий Федотов<span>Performance Engineer / SRE</span></a>
-    <a class="tg" href="{TG}">Написать в Telegram</a>
-  </div>
-</header>
-
-<main id="main">
-  <div class="wrap">
-    <section aria-labelledby="hero-title">
-      <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a> / SIP/VoIP</nav>
-      <h1 id="hero-title">{e(H1)}</h1>
-      <p class="lead">{e(LEAD)}</p>
-      <div class="actions">
-        <a class="btn" href="{TG}">Обсудить задачу в Telegram</a>
-        <a href="{GH}/xk6-sip">xk6-sip на GitHub</a>
-      </div>
-    </section>
-
-    <section id="checks" aria-labelledby="checks-title">
-      <h2 id="checks-title">Что проверяем</h2>
-      <ol class="list">
-{checks_html}
-      </ol>
-    </section>
-
-    <section id="results" aria-labelledby="results-title">
-      <h2 id="results-title">Что вы получаете</h2>
-      <ul class="steps">
-{results_html}
-      </ul>
-      <p class="muted" style="margin-top:28px">Работа строится так же, как и по другим задачам: консультация, договор с метриками успеха, замеры и тесты, передача отчёта и кода. Подробнее <a href="/#process">на главной</a>.</p>
-    </section>
-
-    <section id="tool" aria-labelledby="tool-title">
-      <h2 id="tool-title">Инструмент</h2>
-      <p><a href="{GH}/xk6-sip"><code>xk6-sip</code></a> опубликован в официальном реестре расширений Grafana k6. Каждый виртуальный пользователь k6 управляет настоящими SIP-абонентами: они регистрируются, звонят друг другу через тестируемую систему и проверяют, что пришло на другой стороне.</p>
-      <p>Разборы на Хабре:</p>
-      <ul class="articles">
-{articles_html}
-      </ul>
-    </section>
-
-    <section id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Частые вопросы</h2>
-{faq_html}
-    </section>
-  </div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <h2>Контакты</h2>
-    <p class="muted">Если нужно проверить АТС или SIP-сервер под нагрузкой, напишите в Telegram, обсудим задачу.</p>
-    <ul class="links">
-      <li><a href="{TG}">Telegram</a></li>
-      <li><a href="{GH}">GitHub</a></li>
-      <li><a href="{HABR}">Хабр</a></li>
-      <li><a href="mailto:dmitry.fedotov.dev@gmail.com">dmitry.fedotov.dev@gmail.com</a></li>
-    </ul>
-    <small>© 2026 Дмитрий Федотов · <a href="/">Главная</a></small>
-  </div>
-</footer>
-</body>
-</html>
-"""
-os.makedirs(os.path.join(SITE, "sip-voip"), exist_ok=True)
-with open(os.path.join(SITE, "sip-voip", "index.html"), "w", encoding="utf-8", newline="\n") as f:
-    f.write(page)
-print("written", len(page.encode()), "bytes")
+build(sys.argv[1], slug="/sip-voip/", crumb="SIP/VoIP", title=TITLE, desc=DESC, h1=H1, lead=LEAD,
+      secondary=("xk6-sip на GitHub", f"{GH}/xk6-sip"),
+      checks_title="Что проверяем", checks=CHECKS, results=RESULTS,
+      tool_title="Инструмент",
+      tool_html=(f'      <p><a href="{GH}/xk6-sip"><code>xk6-sip</code></a> опубликован в официальном реестре '
+                 "расширений Grafana k6. Каждый виртуальный пользователь k6 управляет настоящими SIP-абонентами: "
+                 "они регистрируются, звонят друг другу через тестируемую систему и проверяют, что пришло "
+                 "на другой стороне.</p>"),
+      articles=ARTICLES, faq=FAQ,
+      service_name="Нагрузочное тестирование SIP/VoIP и АТС",
+      service_type="Нагрузочное и функциональное тестирование телефонии",
+      footer_note="Если нужно проверить АТС или SIP-сервер под нагрузкой, напишите в Telegram, обсудим задачу.")

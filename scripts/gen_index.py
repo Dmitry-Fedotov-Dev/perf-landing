@@ -257,7 +257,7 @@ page = f"""<!doctype html>
       <ol class="list">
 {services_html}
       </ol>
-      <p class="muted" style="margin-top:28px">Отдельно о телефонии: <a href="/sip-voip/">нагрузочное тестирование SIP/VoIP и АТС</a>.</p>
+      <p class="muted" style="margin-top:28px">Подробнее по направлениям: <a href="/nagruzochnoe-testirovanie-k6/">нагрузочное тестирование на k6 и CI/CD</a> · <a href="/sip-voip/">нагрузочное тестирование SIP/VoIP и АТС</a>.</p>
     </section>
 
     <section id="process" aria-labelledby="process-title">
