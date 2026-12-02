@@ -12,4 +12,12 @@
     <loc>https://fedotov.openline.one/nagruzochnoe-testirovanie-k6/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
+  <url>
+    <loc>https://fedotov.openline.one/audit-proizvoditelnosti/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://fedotov.openline.one/monitoring-prometheus-grafana/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
 </urlset>

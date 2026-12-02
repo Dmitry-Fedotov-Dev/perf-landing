@@ -14,6 +14,8 @@ LEAD = ("Помогаю инженерным командам находить �
         "выстраивать мониторинг и внедрять нагрузочные тесты на Grafana k6 в CI/CD. "
         "Работаю напрямую с бизнесом по договору, с закрывающими документами.")
 
+SERVICE_LINKS = ["/audit-proizvoditelnosti/", "/nagruzochnoe-testirovanie-k6/", "/monitoring-prometheus-grafana/"]
+
 SERVICES = [
     ("Аудит производительности и поиск узких мест",
      "Профилирование бэкенда, баз данных и очередей (PostgreSQL, ClickHouse, Kafka), "
@@ -155,6 +157,7 @@ p{margin:0 0 16px}
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .list>li{padding:28px 0;border-bottom:1px solid var(--line)}
 .list h3{margin-bottom:8px}
+.list h3 a.plain{color:var(--text);text-decoration:none}.list h3 a.plain:hover{color:var(--accent);text-decoration:underline}
 .list p{color:var(--muted);margin:0}
 .list p.result{color:var(--text);margin-top:10px}
 .num{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:400}
@@ -186,7 +189,7 @@ faq_html = "\n".join(
     f'        <details>\n          <summary>{e(q)}</summary>\n          <p>{e(a)}</p>\n        </details>'
     for q, a in FAQ)
 services_html = "\n".join(
-    f'        <li>\n          <h3><span class="num">{i}.</span>{e(t)}</h3>\n          <p>{e(d)}</p>\n'
+    f'        <li>\n          <h3><span class="num">{i}.</span><a class="plain" href="{SERVICE_LINKS[i-1]}">{e(t)}</a></h3>\n          <p>{e(d)}</p>\n'
     f'          <p class="result"><em>На выходе:</em> {e(r)}</p>\n        </li>'
     for i, (t, d, r) in enumerate(SERVICES, 1))
 steps_html = "\n".join(f"        <li>{e(s)}</li>" for s in STEPS)
@@ -257,7 +260,7 @@ page = f"""<!doctype html>
       <ol class="list">
 {services_html}
       </ol>
-      <p class="muted" style="margin-top:28px">Подробнее по направлениям: <a href="/nagruzochnoe-testirovanie-k6/">нагрузочное тестирование на k6 и CI/CD</a> · <a href="/sip-voip/">нагрузочное тестирование SIP/VoIP и АТС</a>.</p>
+      <p class="muted" style="margin-top:28px">Отдельно о телефонии: <a href="/sip-voip/">нагрузочное тестирование SIP/VoIP и АТС</a>.</p>
     </section>
 
     <section id="process" aria-labelledby="process-title">

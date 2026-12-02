@@ -259,6 +259,7 @@ p{margin:0 0 16px}
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .list>li{padding:28px 0;border-bottom:1px solid var(--line)}
 .list h3{margin-bottom:8px}
+.list h3 a.plain{color:var(--text);text-decoration:none}.list h3 a.plain:hover{color:var(--accent);text-decoration:underline}
 .list p{color:var(--muted);margin:0}
 .list p.result{color:var(--text);margin-top:10px}
 .num{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:400}
@@ -310,22 +311,22 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
       <h2 id="services-title">Чем я могу помочь</h2>
       <ol class="list">
         <li>
-          <h3><span class="num">1.</span>Аудит производительности и поиск узких мест</h3>
+          <h3><span class="num">1.</span><a class="plain" href="/audit-proizvoditelnosti/">Аудит производительности и поиск узких мест</a></h3>
           <p>Профилирование бэкенда, баз данных и очередей (PostgreSQL, ClickHouse, Kafka), анализ деградации под нагрузкой.</p>
           <p class="result"><em>На выходе:</em> технический отчёт с конкретными причинами и планом исправлений по приоритету.</p>
         </li>
         <li>
-          <h3><span class="num">2.</span>Нагрузочное тестирование и интеграция в CI/CD</h3>
+          <h3><span class="num">2.</span><a class="plain" href="/nagruzochnoe-testirovanie-k6/">Нагрузочное тестирование и интеграция в CI/CD</a></h3>
           <p>Проектирование профилей нагрузки, тесты на Grafana k6 для HTTP, gRPC, Kafka и нестандартных протоколов, включая телефонию SIP/VoIP, встраивание в GitLab CI или GitHub Actions.</p>
           <p class="result"><em>На выходе:</em> репозиторий с тестами, генераторами данных и документацией для команды.</p>
         </li>
         <li>
-          <h3><span class="num">3.</span>Observability на Prometheus и Grafana</h3>
+          <h3><span class="num">3.</span><a class="plain" href="/monitoring-prometheus-grafana/">Observability на Prometheus и Grafana</a></h3>
           <p>Сбор метрик, понятные дашборды и алерты под реальные SLO, без информационного шума.</p>
           <p class="result"><em>На выходе:</em> настроенный стек мониторинга и регламент разбора инцидентов.</p>
         </li>
       </ol>
-      <p class="muted" style="margin-top:28px">Подробнее по направлениям: <a href="/nagruzochnoe-testirovanie-k6/">нагрузочное тестирование на k6 и CI/CD</a> · <a href="/sip-voip/">нагрузочное тестирование SIP/VoIP и АТС</a>.</p>
+      <p class="muted" style="margin-top:28px">Отдельно о телефонии: <a href="/sip-voip/">нагрузочное тестирование SIP/VoIP и АТС</a>.</p>
     </section>
 
     <section id="process" aria-labelledby="process-title">

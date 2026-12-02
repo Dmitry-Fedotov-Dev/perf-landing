@@ -45,7 +45,7 @@ Email (`dmitry.fedotov.dev@gmail.com`), GitHub (`Dmitry-Fedotov-Dev`) и LinkedI
 `index.html` и страницы услуг (`sip-voip/`, `nagruzochnoe-testirovanie-k6/`, общий шаблон `scripts/pagelib.py`) собираются скриптами, чтобы FAQ и услуги в JSON-LD всегда дословно совпадали с видимым текстом:
 
 ```sh
-python scripts/gen_index.py site/index.html && python scripts/gen_sip.py site && python scripts/gen_k6.py site
+python scripts/gen_index.py site/index.html && python scripts/gen_sip.py site && python scripts/gen_k6.py site && python scripts/gen_audit.py site && python scripts/gen_monitoring.py site
 SITE_URL=https://fedotov.openline.one TELEGRAM=how_many_roads HABR=fedotov-dev ./scripts/configure.sh
 ```
 

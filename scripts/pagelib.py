@@ -18,8 +18,10 @@ e = html.escape
 
 # Все страницы услуг: блок «Другие направления» и ссылки с главной строятся отсюда.
 SERVICE_PAGES = [
+    ("/audit-proizvoditelnosti/", "Аудит производительности"),
     ("/nagruzochnoe-testirovanie-k6/", "Нагрузочное тестирование на k6 и внедрение в CI/CD"),
     ("/sip-voip/", "Нагрузочное тестирование SIP/VoIP и АТС"),
+    ("/monitoring-prometheus-grafana/", "Мониторинг на Prometheus и Grafana"),
 ]
 
 AREA = ["Россия", "Кыргызстан", "Казахстан", "Беларусь", "Узбекистан", "Армения"]
