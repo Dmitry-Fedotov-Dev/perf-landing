@@ -7,6 +7,9 @@
 
 {$SITE_ADDRESS::3000} {
 	root * /srv
+
+	# один адрес на страницу: /index.html → /
+	redir /index.html / 301
 	encode zstd gzip
 
 	header {

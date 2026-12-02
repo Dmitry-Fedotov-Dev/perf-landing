@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Дмитрий Федотов: аудит производительности и нагрузочное тестирование</title>
-<meta name="description" content="Аудит производительности бэкенда и баз данных, нагрузочное тестирование на Grafana k6 в CI/CD, мониторинг на Prometheus и Grafana. Работаю с компаниями по договору.">
+<title>Нагрузочное тестирование и аудит производительности | Дмитрий Федотов</title>
+<meta name="description" content="Нагрузочное тестирование на Grafana k6 в CI/CD, включая SIP/VoIP, аудит производительности бэкенда и БД, мониторинг на Prometheus и Grafana. По договору с ИП.">
 <meta name="author" content="Дмитрий Федотов">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="jEXwwnhyPc_SqDADVGDO_ipc22sdVChmoRXTx8jBv4c">
@@ -22,14 +22,14 @@
 <meta property="og:site_name" content="Дмитрий Федотов, Performance Engineer">
 <meta property="og:url" content="https://fedotov.openline.one/">
 <meta property="og:title" content="Аудит производительности, observability и нагрузочное тестирование">
-<meta property="og:description" content="Аудит производительности бэкенда и баз данных, нагрузочное тестирование на Grafana k6 в CI/CD, мониторинг на Prometheus и Grafana. Работаю с компаниями по договору.">
+<meta property="og:description" content="Нагрузочное тестирование на Grafana k6 в CI/CD, включая SIP/VoIP, аудит производительности бэкенда и БД, мониторинг на Prometheus и Grafana. По договору с ИП.">
 <meta property="og:image" content="https://fedotov.openline.one/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Аудит производительности, observability и нагрузочное тестирование">
-<meta name="twitter:description" content="Аудит производительности бэкенда и баз данных, нагрузочное тестирование на Grafana k6 в CI/CD, мониторинг на Prometheus и Grafana. Работаю с компаниями по договору.">
+<meta name="twitter:description" content="Нагрузочное тестирование на Grafana k6 в CI/CD, включая SIP/VoIP, аудит производительности бэкенда и БД, мониторинг на Prometheus и Grafana. По договору с ИП.">
 <meta name="twitter:image" content="https://fedotov.openline.one/og-image.png">
 <meta name="twitter:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
 <!-- Schema.org. Ответы FAQPage совпадают с видимым текстом в секции #faq. -->
@@ -126,6 +126,10 @@
             "itemOffered": {
               "@type": "Service",
               "name": "Аудит производительности и поиск узких мест",
+              "serviceType": "Аудит производительности и поиск узких мест",
+              "provider": {
+                "@id": "https://fedotov.openline.one/#person"
+              },
               "description": "Профилирование бэкенда, баз данных и очередей (PostgreSQL, ClickHouse, Kafka), анализ деградации под нагрузкой. Результат: технический отчёт с конкретными причинами и планом исправлений по приоритету."
             }
           },
@@ -134,7 +138,11 @@
             "itemOffered": {
               "@type": "Service",
               "name": "Нагрузочное тестирование и интеграция в CI/CD",
-              "description": "Проектирование профилей нагрузки, тесты на Grafana k6, включая нестандартные протоколы через расширения на Go, встраивание в GitLab CI или GitHub Actions. Результат: репозиторий с тестами, генераторами данных и документацией для команды."
+              "serviceType": "Нагрузочное тестирование и интеграция в CI/CD",
+              "provider": {
+                "@id": "https://fedotov.openline.one/#person"
+              },
+              "description": "Проектирование профилей нагрузки, тесты на Grafana k6 для HTTP, gRPC, Kafka и нестандартных протоколов, включая телефонию SIP/VoIP, встраивание в GitLab CI или GitHub Actions. Результат: репозиторий с тестами, генераторами данных и документацией для команды."
             }
           },
           {
@@ -142,6 +150,10 @@
             "itemOffered": {
               "@type": "Service",
               "name": "Observability на Prometheus и Grafana",
+              "serviceType": "Observability на Prometheus и Grafana",
+              "provider": {
+                "@id": "https://fedotov.openline.one/#person"
+              },
               "description": "Сбор метрик, понятные дашборды и алерты под реальные SLO, без информационного шума. Результат: настроенный стек мониторинга и регламент разбора инцидентов."
             }
           }
@@ -286,7 +298,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
         </li>
         <li>
           <h3><span class="num">2.</span>Нагрузочное тестирование и интеграция в CI/CD</h3>
-          <p>Проектирование профилей нагрузки, тесты на Grafana k6, включая нестандартные протоколы через расширения на Go, встраивание в GitLab CI или GitHub Actions.</p>
+          <p>Проектирование профилей нагрузки, тесты на Grafana k6 для HTTP, gRPC, Kafka и нестандартных протоколов, включая телефонию SIP/VoIP, встраивание в GitLab CI или GitHub Actions.</p>
           <p class="result"><em>На выходе:</em> репозиторий с тестами, генераторами данных и документацией для команды.</p>
         </li>
         <li>
@@ -354,6 +366,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
       <li><a href="https://t.me/how_many_roads">Telegram</a></li>
       <li><a href="https://github.com/Dmitry-Fedotov-Dev">GitHub</a></li>
       <li><a href="https://habr.com/ru/users/fedotov-dev/">Хабр</a></li>
+      <li><a href="mailto:dmitry.fedotov.dev@gmail.com">dmitry.fedotov.dev@gmail.com</a></li>
     </ul>
     <small>© 2026 Дмитрий Федотов</small>
   </div>
