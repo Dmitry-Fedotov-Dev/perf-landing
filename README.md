@@ -40,6 +40,17 @@ SITE_URL=https://perf.example.com TELEGRAM=your_tg HABR=your_habr_nick ./scripts
 
 Email (`dmitry.fedotov.dev@gmail.com`), GitHub (`Dmitry-Fedotov-Dev`) и LinkedIn уже вписаны — ищите по строке, если нужно поменять.
 
+## Генераторы страниц
+
+`index.html` и `sip-voip/index.html` собираются скриптами, чтобы FAQ и услуги в JSON-LD всегда дословно совпадали с видимым текстом:
+
+```sh
+python scripts/gen_index.py site/index.html && python scripts/gen_sip.py site
+SITE_URL=https://fedotov.openline.one TELEGRAM=how_many_roads HABR=fedotov-dev ./scripts/configure.sh
+```
+
+Тексты правьте в скриптах (списки SERVICES, FAQ, ARTICLES и т.д.), потом пересоберите. Ручная правка HTML тоже работает, но тогда держите JSON-LD синхронным сами.
+
 ## 2. Статьи с Хабра (секция `#about` в `index.html`)
 
 Список `<ul class="articles">`: ссылка и заголовок статьи, по одной строке. Обычно хватает 3–4 материалов.

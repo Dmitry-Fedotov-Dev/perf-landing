@@ -8,8 +8,9 @@
 {$SITE_ADDRESS::3000} {
 	root * /srv
 
-	# один адрес на страницу: /index.html → /
-	redir /index.html / 301
+	# один адрес на страницу: /index.html → /, /sip-voip/index.html → /sip-voip/
+	@index path_regexp idx ^(.*/)index\.html$
+	redir @index {re.idx.1} 301
 	encode zstd gzip
 
 	header {
@@ -22,7 +23,7 @@
 		-Server
 	}
 
-	@html path / /index.html /404.html
+	@html path / */ *.html
 	header @html Cache-Control "public, max-age=0, must-revalidate"
 
 	@static path *.svg *.png *.webmanifest
