@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>k6 Load Testing and CI/CD Integration | Dmitry Fedotov</title>
+<title>k6 Load Testing Services | Dmitry Fedotov</title>
 <meta name="description" content="Load testing with Grafana k6: workload modeling, tests as code, thresholds in GitLab CI and GitHub Actions, results in Grafana, migration from JMeter.">
 <meta name="author" content="Dmitry Fedotov">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -41,7 +41,7 @@
       "@type": "WebPage",
       "@id": "https://fedotov.openline.one/en/load-testing-k6/#webpage",
       "url": "https://fedotov.openline.one/en/load-testing-k6/",
-      "name": "k6 Load Testing and CI/CD Integration | Dmitry Fedotov",
+      "name": "k6 Load Testing Services | Dmitry Fedotov",
       "description": "Load testing with Grafana k6: workload modeling, tests as code, thresholds in GitLab CI and GitHub Actions, results in Grafana, migration from JMeter.",
       "inLanguage": "en",
       "isPartOf": {
@@ -122,7 +122,7 @@
         },
         {
           "@type": "Question",
-          "name": "How long does implementation take?",
+          "name": "How long does the implementation take?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "It depends on the number of scenarios and how ready the test environment is; the timeline is fixed in the contract after the consultation. I work iteratively: one key scenario reaches the pipeline first, then the rest are added."
@@ -230,7 +230,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
       <ol class="list">
         <li>
           <h3><span class="num">1.</span>Workload modeling</h3>
-          <p>I derive realistic scenarios, request rates and peaks from production logs and metrics. Targets are set as SLOs: p95 and p99 latency, error rate, throughput.</p>
+          <p>I derive realistic scenarios, request rates and peaks from production logs and metrics. Performance targets are defined as SLOs: p95 and p99 latency, error rate and throughput.</p>
         </li>
         <li>
           <h3><span class="num">2.</span>Tests as code</h3>
@@ -253,9 +253,9 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
         <li>A repository with tests, test data generators and documentation.</li>
         <li>Pipeline jobs with thresholds agreed with the team.</li>
         <li>A Grafana dashboard for test runs and release comparison.</li>
-        <li>Handover: your team writes new scenarios and analyzes the results on its own.</li>
+        <li>Knowledge transfer: your team can write new scenarios and analyze the results independently.</li>
       </ul>
-      <p class="muted" style="margin-top:28px">The engagement follows the same steps as any other: consultation, contract with success criteria, measurements and tests, handover of the report and code. See <a href="/en/#process">how I work</a>.</p>
+      <p class="muted" style="margin-top:28px">The engagement follows the same steps as other projects: consultation, agreement on success criteria, measurements and tests, and delivery of the report and code. See <a href="/en/#process">how I work</a>.</p>
     </section>
 
     <section id="tool" aria-labelledby="tool-title">
@@ -284,7 +284,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
           <p>No. k6 is open source, tests run on your own CI runners and metrics go to your own Prometheus. Grafana Cloud can be added later if you need distributed test runs.</p>
         </details>
         <details>
-          <summary>How long does implementation take?</summary>
+          <summary>How long does the implementation take?</summary>
           <p>It depends on the number of scenarios and how ready the test environment is; the timeline is fixed in the contract after the consultation. I work iteratively: one key scenario reaches the pipeline first, then the rest are added.</p>
         </details>
         <details>

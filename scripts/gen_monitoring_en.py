@@ -3,7 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pagelib import GH, build
 
-TITLE = "Prometheus and Grafana Monitoring Setup | Dmitry Fedotov"
+TITLE = "Prometheus and Grafana Monitoring | Dmitry Fedotov"
 DESC = ("Monitoring with Prometheus and Grafana: metrics collection, clear dashboards, SLO-based "
         "alerting without the noise, and an incident response runbook.")
 H1 = "Monitoring setup with Prometheus and Grafana"
@@ -13,7 +13,7 @@ LEAD = ("I build monitoring that tells your team within minutes what broke and w
 CHECKS = [
     ("Metrics collection",
      "Prometheus or VictoriaMetrics, exporters for servers, databases, Kafka and containers, application "
-     "metrics. Storage and retention sized for your volume."),
+     "metrics. Storage capacity and retention are sized to your data volume."),
     ("SLOs and alerting",
      "We define what “working” means for your users: availability, latency, error rate. Alerts "
      "are built on these objectives, not on every CPU spike."),
@@ -29,7 +29,7 @@ RESULTS = [
     "A working monitoring stack with its configuration in a repository.",
     "SLO-based alerts, each with a description of what to do when it fires.",
     "Dashboards for on-call engineers and for developers.",
-    "An incident response runbook and a handover to your team.",
+    "An incident response runbook and knowledge transfer to your team.",
 ]
 
 ARTICLES = [

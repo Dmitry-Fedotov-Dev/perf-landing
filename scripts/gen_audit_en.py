@@ -3,13 +3,13 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pagelib import GH, build
 
-TITLE = "Performance Audit and Bottleneck Analysis | Dmitry Fedotov"
+TITLE = "Performance Audit Services | Dmitry Fedotov"
 DESC = ("Performance audits for high-load systems: backend, PostgreSQL, ClickHouse and Kafka. "
         "Find what limits your system first and get a prioritized fix plan.")
 H1 = "Performance audit for backends, databases and message queues"
 LEAD = ("I find what actually limits your system: database queries and locks, connection pools, "
         "message queues, the network or the code. You get root causes backed by measurements and a "
-        "prioritized plan of fixes, not a list of generic advice.")
+        "prioritized plan of fixes, not a list of generic recommendations.")
 
 CHECKS = [
     ("Databases",
@@ -26,9 +26,9 @@ CHECKS = [
 ]
 
 RESULTS = [
-    "A report: the system's capacity limit, bottlenecks with measurements, causes of degradation.",
+    "A report covering the system's capacity limit, measured bottlenecks and causes of degradation.",
     "A prioritized remediation plan with the impact, effort and risk of each item.",
-    "Capacity planning, if the measurements show you really are running out of resources.",
+    "Capacity planning if the measurements show that the system is running out of resources.",
     "Optionally: help with the fixes and a follow-up measurement to confirm the effect.",
 ]
 
@@ -38,7 +38,7 @@ ARTICLES = [
 ]
 
 FAQ = [
-    ("When do you need an audit rather than more servers?",
+    ("When should you consider a performance audit instead of adding more servers?",
      "When adding resources stops giving a proportional gain: p95 and p99 latency grow at moderate CPU "
      "usage, doubling the pods does not double the throughput, the system degrades at peak load, and the "
      "infrastructure bill grows faster than traffic. The limit is usually set by queries, locks and "

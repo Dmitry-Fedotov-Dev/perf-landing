@@ -3,17 +3,17 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pagelib import GH, GRAFANA_POST, HABR, TG, U, UI, build_home
 
-TITLE = "Load Testing and Performance Engineering Consultant | Dmitry Fedotov"
+TITLE = "Load Testing and Performance Audit Services | Dmitry Fedotov"
 DESC = ("Performance audits, load testing with Grafana k6 in CI/CD (including SIP/VoIP) and "
         "observability with Prometheus and Grafana. Remote, under contract.")
 LEAD = ("I help engineering teams find bottlenecks in their architecture and databases, set up "
-        "monitoring, and build Grafana k6 load tests into their CI/CD pipelines. I work remotely and "
-        "directly with companies, under a services contract.")
+        "monitoring, and build Grafana k6 load tests into their CI/CD pipelines. I work remotely with "
+        "companies under a services contract.")
 
 SERVICES = [
     ("audit", "Performance audit and bottleneck analysis",
      "Profiling of backends, databases and message queues (PostgreSQL, ClickHouse, Kafka), "
-     "and analysis of how the system degrades under load.",
+     "plus analysis of how the system degrades under load.",
      "a technical report with root causes and a prioritized remediation plan."),
     ("k6", "Load testing and CI/CD integration",
      "Workload modeling and Grafana k6 tests for HTTP, gRPC, Kafka and custom protocols, including "
@@ -28,7 +28,7 @@ STEPS = [
     "Initial consultation ($100): we go through your architecture and the problem, and I propose a plan.",
     "We agree on scope and success criteria and sign a contract.",
     "I run measurements, write tests or set up monitoring.",
-    "I hand over the report and code and walk your team through them.",
+    "I deliver the report and code and walk your team through them.",
 ]
 
 ARTICLES = [

@@ -3,7 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pagelib import build
 
-TITLE = "k6 Load Testing and CI/CD Integration | Dmitry Fedotov"
+TITLE = "k6 Load Testing Services | Dmitry Fedotov"
 DESC = ("Load testing with Grafana k6: workload modeling, tests as code, thresholds in GitLab CI and "
         "GitHub Actions, results in Grafana, migration from JMeter.")
 H1 = "Load testing with Grafana k6 and CI/CD integration"
@@ -12,8 +12,8 @@ LEAD = ("I make load testing part of your development process: tests live in the
 
 CHECKS = [
     ("Workload modeling",
-     "I derive realistic scenarios, request rates and peaks from production logs and metrics. Targets are "
-     "set as SLOs: p95 and p99 latency, error rate, throughput."),
+     "I derive realistic scenarios, request rates and peaks from production logs and metrics. Performance "
+     "targets are defined as SLOs: p95 and p99 latency, error rate and throughput."),
     ("Tests as code",
      "Scenarios in JavaScript or TypeScript, test data generators, shared modules. HTTP, gRPC and "
      "WebSocket, plus Kafka and custom protocols through Go extensions."),
@@ -30,7 +30,7 @@ RESULTS = [
     "A repository with tests, test data generators and documentation.",
     "Pipeline jobs with thresholds agreed with the team.",
     "A Grafana dashboard for test runs and release comparison.",
-    "Handover: your team writes new scenarios and analyzes the results on its own.",
+    "Knowledge transfer: your team can write new scenarios and analyze the results independently.",
 ]
 
 ARTICLES = [
@@ -50,7 +50,7 @@ FAQ = [
     ("Do we need a paid Grafana Cloud plan?",
      "No. k6 is open source, tests run on your own CI runners and metrics go to your own Prometheus. "
      "Grafana Cloud can be added later if you need distributed test runs."),
-    ("How long does implementation take?",
+    ("How long does the implementation take?",
      "It depends on the number of scenarios and how ready the test environment is; the timeline is fixed "
      "in the contract after the consultation. I work iteratively: one key scenario reaches the pipeline "
      "first, then the rest are added."),

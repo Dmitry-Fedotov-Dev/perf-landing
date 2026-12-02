@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Performance Audit and Bottleneck Analysis | Dmitry Fedotov</title>
+<title>Performance Audit Services | Dmitry Fedotov</title>
 <meta name="description" content="Performance audits for high-load systems: backend, PostgreSQL, ClickHouse and Kafka. Find what limits your system first and get a prioritized fix plan.">
 <meta name="author" content="Dmitry Fedotov">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -41,7 +41,7 @@
       "@type": "WebPage",
       "@id": "https://fedotov.openline.one/en/performance-audit/#webpage",
       "url": "https://fedotov.openline.one/en/performance-audit/",
-      "name": "Performance Audit and Bottleneck Analysis | Dmitry Fedotov",
+      "name": "Performance Audit Services | Dmitry Fedotov",
       "description": "Performance audits for high-load systems: backend, PostgreSQL, ClickHouse and Kafka. Find what limits your system first and get a prioritized fix plan.",
       "inLanguage": "en",
       "isPartOf": {
@@ -77,7 +77,7 @@
       "@id": "https://fedotov.openline.one/en/performance-audit/#service",
       "name": "Performance audit for backends, databases and message queues",
       "serviceType": "Performance audit",
-      "description": "I find what actually limits your system: database queries and locks, connection pools, message queues, the network or the code. You get root causes backed by measurements and a prioritized plan of fixes, not a list of generic advice.",
+      "description": "I find what actually limits your system: database queries and locks, connection pools, message queues, the network or the code. You get root causes backed by measurements and a prioritized plan of fixes, not a list of generic recommendations.",
       "provider": {
         "@id": "https://fedotov.openline.one/en/#person"
       },
@@ -98,7 +98,7 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "When do you need an audit rather than more servers?",
+          "name": "When should you consider a performance audit instead of adding more servers?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "When adding resources stops giving a proportional gain: p95 and p99 latency grow at moderate CPU usage, doubling the pods does not double the throughput, the system degrades at peak load, and the infrastructure bill grows faster than traffic. The limit is usually set by queries, locks and configuration rather than hardware."
@@ -210,7 +210,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
     <section aria-labelledby="hero-title">
       <nav class="crumbs" aria-label="Breadcrumbs"><a href="/en/">Home</a> / Performance audit</nav>
       <h1 id="hero-title">Performance audit for backends, databases and message queues</h1>
-      <p class="lead">I find what actually limits your system: database queries and locks, connection pools, message queues, the network or the code. You get root causes backed by measurements and a prioritized plan of fixes, not a list of generic advice.</p>
+      <p class="lead">I find what actually limits your system: database queries and locks, connection pools, message queues, the network or the code. You get root causes backed by measurements and a prioritized plan of fixes, not a list of generic recommendations.</p>
       <div class="actions">
         <a class="btn" href="mailto:dmitry.fedotov.dev@gmail.com">Discuss your project</a>
         <a href="https://github.com/Dmitry-Fedotov-Dev">Open source on GitHub</a>
@@ -242,12 +242,12 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
     <section id="results" aria-labelledby="results-title">
       <h2 id="results-title">What you get</h2>
       <ul class="steps">
-        <li>A report: the system&#x27;s capacity limit, bottlenecks with measurements, causes of degradation.</li>
+        <li>A report covering the system&#x27;s capacity limit, measured bottlenecks and causes of degradation.</li>
         <li>A prioritized remediation plan with the impact, effort and risk of each item.</li>
-        <li>Capacity planning, if the measurements show you really are running out of resources.</li>
+        <li>Capacity planning if the measurements show that the system is running out of resources.</li>
         <li>Optionally: help with the fixes and a follow-up measurement to confirm the effect.</li>
       </ul>
-      <p class="muted" style="margin-top:28px">The engagement follows the same steps as any other: consultation, contract with success criteria, measurements and tests, handover of the report and code. See <a href="/en/#process">how I work</a>.</p>
+      <p class="muted" style="margin-top:28px">The engagement follows the same steps as other projects: consultation, agreement on success criteria, measurements and tests, and delivery of the report and code. See <a href="/en/#process">how I work</a>.</p>
     </section>
 
     <section id="tool" aria-labelledby="tool-title">
@@ -263,7 +263,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
     <section id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">FAQ</h2>
         <details>
-          <summary>When do you need an audit rather than more servers?</summary>
+          <summary>When should you consider a performance audit instead of adding more servers?</summary>
           <p>When adding resources stops giving a proportional gain: p95 and p99 latency grow at moderate CPU usage, doubling the pods does not double the throughput, the system degrades at peak load, and the infrastructure bill grows faster than traffic. The limit is usually set by queries, locks and configuration rather than hardware.</p>
         </details>
         <details>

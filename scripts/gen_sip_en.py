@@ -3,7 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pagelib import GH, GRAFANA_POST, build
 
-TITLE = "SIP/VoIP and PBX Load Testing | Dmitry Fedotov"
+TITLE = "SIP/VoIP Load Testing Services | Dmitry Fedotov"
 DESC = ("Load and functional testing for PBXs, SIP servers and contact centers with Grafana k6 and "
         "xk6-sip: call capacity, voice quality, one-way audio, CI/CD.")
 H1 = "SIP/VoIP and PBX load testing"
@@ -13,13 +13,13 @@ LEAD = ("I measure how many calls your PBX, SIP server or contact center can han
 
 CHECKS = [
     ("Capacity",
-     "Concurrent calls, calls per second (CPS) and registration rate: at what load call setup time starts "
-     "to grow and calls start failing, and which component hits the limit first."),
+     "Concurrent calls, calls per second (CPS) and registration rate: at what load call setup time begins "
+     "to increase and calls start failing, and which component hits the limit first."),
     ("Audio under load",
-     "Is there audio on both legs, no one-way audio and no crossed media. Voice quality scored against a "
-     "reference phrase, RTP packet loss and jitter for every call leg."),
+     "Check that audio flows both ways and detect one-way audio and crossed media. Score voice quality "
+     "against a reference phrase, and measure RTP packet loss and jitter on every call leg."),
     ("Subscriber scenarios",
-     "Registration with digest authentication, calls, cancel, hold and resume, blind and attended "
+     "Registration with digest authentication, call initiation and cancellation, hold and resume, blind and attended "
      "transfer, DTMF, and IVR prompt and announcement checks against a recorded reference."),
     ("Regressions after upgrades",
      "Tests in GitLab CI or GitHub Actions: the pipeline fails when the share of failed calls grows or "
@@ -27,7 +27,7 @@ CHECKS = [
 ]
 
 RESULTS = [
-    "A report: the system's capacity limit, the bottleneck, signaling and voice quality metrics, a fix plan.",
+    "A report covering the system's capacity limit, bottleneck, signaling and voice quality metrics, and a remediation plan.",
     "A repository with scenarios, subscriber data and run instructions.",
     "A Grafana dashboard: calls, voice quality and load generator health next to your PBX metrics.",
     "CI tests that catch telephony regressions before a release.",
@@ -36,7 +36,7 @@ RESULTS = [
 ARTICLES = [
     ("https://habr.com/ru/articles/1086816/", "xk6-sip: SIP telephony as code"),
     ("https://habr.com/ru/articles/1086950/", "How to check that callers hear each other after a PBX upgrade"),
-    ("https://habr.com/ru/articles/1088230/", "xk6-sip: checking voice quality in VoIP/SIP load and functional tests"),
+    ("https://habr.com/ru/articles/1088230/", "xk6-sip: voice quality checks in VoIP/SIP load and functional testing"),
     ("https://habr.com/ru/articles/1087006/", "xk6-sip: monitoring SIP/VoIP load tests"),
     ("https://habr.com/ru/articles/1088254/", "xk6-sip: load testing in CI, from scratch to a report"),
 ]

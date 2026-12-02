@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SIP/VoIP and PBX Load Testing | Dmitry Fedotov</title>
+<title>SIP/VoIP Load Testing Services | Dmitry Fedotov</title>
 <meta name="description" content="Load and functional testing for PBXs, SIP servers and contact centers with Grafana k6 and xk6-sip: call capacity, voice quality, one-way audio, CI/CD.">
 <meta name="author" content="Dmitry Fedotov">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -41,7 +41,7 @@
       "@type": "WebPage",
       "@id": "https://fedotov.openline.one/en/sip-voip-load-testing/#webpage",
       "url": "https://fedotov.openline.one/en/sip-voip-load-testing/",
-      "name": "SIP/VoIP and PBX Load Testing | Dmitry Fedotov",
+      "name": "SIP/VoIP Load Testing Services | Dmitry Fedotov",
       "description": "Load and functional testing for PBXs, SIP servers and contact centers with Grafana k6 and xk6-sip: call capacity, voice quality, one-way audio, CI/CD.",
       "inLanguage": "en",
       "isPartOf": {
@@ -230,15 +230,15 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
       <ol class="list">
         <li>
           <h3><span class="num">1.</span>Capacity</h3>
-          <p>Concurrent calls, calls per second (CPS) and registration rate: at what load call setup time starts to grow and calls start failing, and which component hits the limit first.</p>
+          <p>Concurrent calls, calls per second (CPS) and registration rate: at what load call setup time begins to increase and calls start failing, and which component hits the limit first.</p>
         </li>
         <li>
           <h3><span class="num">2.</span>Audio under load</h3>
-          <p>Is there audio on both legs, no one-way audio and no crossed media. Voice quality scored against a reference phrase, RTP packet loss and jitter for every call leg.</p>
+          <p>Check that audio flows both ways and detect one-way audio and crossed media. Score voice quality against a reference phrase, and measure RTP packet loss and jitter on every call leg.</p>
         </li>
         <li>
           <h3><span class="num">3.</span>Subscriber scenarios</h3>
-          <p>Registration with digest authentication, calls, cancel, hold and resume, blind and attended transfer, DTMF, and IVR prompt and announcement checks against a recorded reference.</p>
+          <p>Registration with digest authentication, call initiation and cancellation, hold and resume, blind and attended transfer, DTMF, and IVR prompt and announcement checks against a recorded reference.</p>
         </li>
         <li>
           <h3><span class="num">4.</span>Regressions after upgrades</h3>
@@ -250,12 +250,12 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
     <section id="results" aria-labelledby="results-title">
       <h2 id="results-title">What you get</h2>
       <ul class="steps">
-        <li>A report: the system&#x27;s capacity limit, the bottleneck, signaling and voice quality metrics, a fix plan.</li>
+        <li>A report covering the system&#x27;s capacity limit, bottleneck, signaling and voice quality metrics, and a remediation plan.</li>
         <li>A repository with scenarios, subscriber data and run instructions.</li>
         <li>A Grafana dashboard: calls, voice quality and load generator health next to your PBX metrics.</li>
         <li>CI tests that catch telephony regressions before a release.</li>
       </ul>
-      <p class="muted" style="margin-top:28px">The engagement follows the same steps as any other: consultation, contract with success criteria, measurements and tests, handover of the report and code. See <a href="/en/#process">how I work</a>.</p>
+      <p class="muted" style="margin-top:28px">The engagement follows the same steps as other projects: consultation, agreement on success criteria, measurements and tests, and delivery of the report and code. See <a href="/en/#process">how I work</a>.</p>
     </section>
 
     <section id="tool" aria-labelledby="tool-title">
@@ -265,7 +265,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
       <ul class="articles">
           <li><a href="https://habr.com/ru/articles/1086816/">xk6-sip: SIP telephony as code</a></li>
           <li><a href="https://habr.com/ru/articles/1086950/">How to check that callers hear each other after a PBX upgrade</a></li>
-          <li><a href="https://habr.com/ru/articles/1088230/">xk6-sip: checking voice quality in VoIP/SIP load and functional tests</a></li>
+          <li><a href="https://habr.com/ru/articles/1088230/">xk6-sip: voice quality checks in VoIP/SIP load and functional testing</a></li>
           <li><a href="https://habr.com/ru/articles/1087006/">xk6-sip: monitoring SIP/VoIP load tests</a></li>
           <li><a href="https://habr.com/ru/articles/1088254/">xk6-sip: load testing in CI, from scratch to a report</a></li>
       </ul>

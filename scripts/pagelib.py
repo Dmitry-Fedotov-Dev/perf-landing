@@ -61,8 +61,8 @@ UI = {
         "og_image": "/og-image-en.png",
         "og_alt": "Dmitry Fedotov: performance audits and load testing",
         "results": "What you get",
-        "process_note": ('The engagement follows the same steps as any other: consultation, contract with '
-                         'success criteria, measurements and tests, handover of the report and code. '
+        "process_note": ('The engagement follows the same steps as other projects: consultation, agreement on '
+                         'success criteria, measurements and tests, and delivery of the report and code. '
                          'See <a href="/en/#process">how I work</a>.'),
         "articles_intro": "Write-ups (in Russian, on Habr):",
         "faq": "FAQ", "related": "Other services", "all": "all services",
