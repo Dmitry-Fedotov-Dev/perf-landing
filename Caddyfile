@@ -36,6 +36,8 @@
 		not header_regexp Accept-Language (?i)(^|[\s,])(ru|be|kk|ky|uz|tg|hy|az)([-_;,]|$)
 		not header Cookie *lang=*
 		not query lang=ru
+		# поисковых и прочих ботов не перенаправляем: им всегда отдаётся сама страница
+		not header_regexp User-Agent (?i)(bot|crawl|spider|slurp|yandex|google|bing|duckduck|baidu|facebookexternalhit|telegram|lighthouse)
 	}
 	redir @to_en_browser /en/ 302
 	header / Vary "Accept-Language, Cookie"
