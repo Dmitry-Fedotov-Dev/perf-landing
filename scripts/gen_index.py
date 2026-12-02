@@ -1,7 +1,7 @@
 """Русская главная (site/index.html). Аргумент: путь к папке site/."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pagelib import GH, HABR, TG, U, UI, build_home
+from pagelib import GH, HABR, TG, U, UI, build_home, LINKEDIN, GRAFANA_PROFILE
 
 TITLE = "Нагрузочное тестирование и аудит производительности | Дмитрий Федотов"
 DESC = ("Нагрузочное тестирование на Grafana k6 в CI/CD, включая SIP/VoIP, аудит производительности "
@@ -84,7 +84,7 @@ person_ld = {
     "knowsAbout": ["Аудит производительности", "Нагрузочное тестирование", "Observability",
                    "Grafana k6", "Go", "Python", "PostgreSQL", "ClickHouse", "Apache Kafka",
                    "Prometheus", "Grafana", "Linux", "SIP", "VoIP"],
-    "sameAs": [GH, HABR, TG],
+    "sameAs": [GH, HABR, LINKEDIN, GRAFANA_PROFILE, TG],
 }
 service_ld = {
     "@type": "ProfessionalService", "@id": f"{U}/#service",

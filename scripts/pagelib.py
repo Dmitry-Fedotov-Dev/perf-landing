@@ -14,6 +14,8 @@ U = "__SITE_URL__"
 TG = "https://t.me/__TELEGRAM__"
 HABR = "https://habr.com/ru/users/__HABR__/"
 GH = "https://github.com/Dmitry-Fedotov-Dev"
+LINKEDIN = "https://www.linkedin.com/in/dmitry-fedotov-2688371b2/"
+GRAFANA_PROFILE = "https://community.grafana.com/u/dmitryfedotovdev"
 EMAIL = "dmitry.fedotov.dev@gmail.com"
 GRAFANA_POST = ("https://community.grafana.com/t/xk6-sip-a-k6-extension-for-sip-voip-load-and-functional-"
                 "testing-with-a-grafana-dashboard-for-pbx-tests/164585")
@@ -47,7 +49,7 @@ UI = {
         "articles_intro": "Разборы на Хабре:",
         "faq": "Частые вопросы", "related": "Другие направления", "all": "все услуги",
         "contacts": "Контакты", "consult": "Первичная консультация",
-        "links": [("Telegram", TG), ("GitHub", GH), ("Хабр", HABR), (EMAIL, f"mailto:{EMAIL}")],
+        "links": [("Telegram", TG), ("GitHub", GH), ("Хабр", HABR), ("LinkedIn", LINKEDIN), (EMAIL, f"mailto:{EMAIL}")],
         "copyright": "© 2026 Дмитрий Федотов",
         "ld_comment": "Schema.org. Ответы FAQPage совпадают с видимым текстом в секции #faq.",
         "area": [{"@type": "Country", "name": n} for n in
@@ -67,7 +69,7 @@ UI = {
         "articles_intro": "Write-ups (in Russian, on Habr):",
         "faq": "FAQ", "related": "Other services", "all": "all services",
         "contacts": "Contact", "consult": "Initial consultation",
-        "links": [(EMAIL, f"mailto:{EMAIL}"), ("Telegram", TG), ("GitHub", GH)],
+        "links": [(EMAIL, f"mailto:{EMAIL}"), ("Telegram", TG), ("GitHub", GH), ("LinkedIn", LINKEDIN)],
         "copyright": "© 2026 Dmitry Fedotov",
         "ld_comment": "Schema.org. FAQPage answers match the visible text in #faq.",
         "area": {"@type": "Place", "name": "Worldwide"},

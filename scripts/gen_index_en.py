@@ -1,7 +1,7 @@
 """English home page (site/en/index.html). Argument: path to site/."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pagelib import GH, GRAFANA_POST, HABR, TG, U, UI, build_home
+from pagelib import GH, GRAFANA_POST, HABR, TG, U, UI, build_home, LINKEDIN, GRAFANA_PROFILE
 
 TITLE = "Load Testing and Performance Audit Services | Dmitry Fedotov"
 DESC = ("Performance audits, load testing with Grafana k6 in CI/CD (including SIP/VoIP) and "
@@ -79,7 +79,7 @@ person_ld = {
     "knowsAbout": ["Performance testing", "Load testing", "Performance engineering", "Observability",
                    "Grafana k6", "Go", "Python", "PostgreSQL", "ClickHouse", "Apache Kafka",
                    "Prometheus", "Grafana", "Linux", "SIP", "VoIP"],
-    "sameAs": [GH, HABR, TG],
+    "sameAs": [GH, HABR, LINKEDIN, GRAFANA_PROFILE, TG],
 }
 service_ld = {
     "@type": "ProfessionalService", "@id": f"{U}/en/#service",
