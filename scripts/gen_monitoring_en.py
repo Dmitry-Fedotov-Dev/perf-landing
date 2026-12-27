@@ -3,12 +3,10 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pagelib import GH, build
 
-TITLE = "Prometheus and Grafana Monitoring | Dmitry Fedotov"
-DESC = ("Monitoring with Prometheus and Grafana: metrics collection, clear dashboards, SLO-based "
-        "alerting without the noise, and an incident response runbook.")
-H1 = "Monitoring setup with Prometheus and Grafana"
-LEAD = ("I build monitoring that tells your team within minutes what broke and where: metrics that answer "
-        "real questions, dashboards without clutter, and alerts that page people only when it matters.")
+TITLE = "Monitoring Setup with Prometheus and Grafana | Dmitry Fedotov"
+DESC = ("Monitoring setup with Prometheus, VictoriaMetrics and Grafana: metrics collection, clear dashboards, SLO-based alerts and an incident response runbook.")
+H1 = "Monitoring setup"
+LEAD = ("I set up monitoring with Prometheus, VictoriaMetrics and Grafana that shows your team what broke and where.")
 
 CHECKS = [
     ("Metrics collection",

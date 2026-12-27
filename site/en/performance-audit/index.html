@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Performance Audit Services | Dmitry Fedotov</title>
-<meta name="description" content="Performance audits for high-load systems: backend, PostgreSQL, ClickHouse and Kafka. Find what limits your system first and get a prioritized fix plan.">
+<meta name="description" content="IT system performance audit before growth and scaling: backend, PostgreSQL, ClickHouse and Kafka. Capacity limit, causes of slowdowns and a prioritized fix plan.">
 <meta name="author" content="Dmitry Fedotov">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://fedotov.openline.one/en/performance-audit/">
@@ -23,15 +23,15 @@
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:site_name" content="Dmitry Fedotov, Performance Engineer">
 <meta property="og:url" content="https://fedotov.openline.one/en/performance-audit/">
-<meta property="og:title" content="Performance audit for backends, databases and message queues">
-<meta property="og:description" content="Performance audits for high-load systems: backend, PostgreSQL, ClickHouse and Kafka. Find what limits your system first and get a prioritized fix plan.">
+<meta property="og:title" content="IT system performance audit">
+<meta property="og:description" content="IT system performance audit before growth and scaling: backend, PostgreSQL, ClickHouse and Kafka. Capacity limit, causes of slowdowns and a prioritized fix plan.">
 <meta property="og:image" content="https://fedotov.openline.one/og-image-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dmitry Fedotov: performance audits and load testing">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Performance audit for backends, databases and message queues">
-<meta name="twitter:description" content="Performance audits for high-load systems: backend, PostgreSQL, ClickHouse and Kafka. Find what limits your system first and get a prioritized fix plan.">
+<meta name="twitter:title" content="IT system performance audit">
+<meta name="twitter:description" content="IT system performance audit before growth and scaling: backend, PostgreSQL, ClickHouse and Kafka. Capacity limit, causes of slowdowns and a prioritized fix plan.">
 <meta name="twitter:image" content="https://fedotov.openline.one/og-image-en.png">
 <meta name="twitter:image:alt" content="Dmitry Fedotov: performance audits and load testing">
 <!-- Schema.org. FAQPage answers match the visible text in #faq. -->
@@ -44,7 +44,7 @@
       "@id": "https://fedotov.openline.one/en/performance-audit/#webpage",
       "url": "https://fedotov.openline.one/en/performance-audit/",
       "name": "Performance Audit Services | Dmitry Fedotov",
-      "description": "Performance audits for high-load systems: backend, PostgreSQL, ClickHouse and Kafka. Find what limits your system first and get a prioritized fix plan.",
+      "description": "IT system performance audit before growth and scaling: backend, PostgreSQL, ClickHouse and Kafka. Capacity limit, causes of slowdowns and a prioritized fix plan.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://fedotov.openline.one/en/#website"
@@ -69,7 +69,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Performance audit for backends, databases and message queues",
+          "name": "IT system performance audit",
           "item": "https://fedotov.openline.one/en/performance-audit/"
         }
       ]
@@ -79,7 +79,7 @@
       "@id": "https://fedotov.openline.one/en/performance-audit/#service",
       "name": "Performance audit for backends, databases and message queues",
       "serviceType": "Performance audit",
-      "description": "I find what actually limits your system: database queries and locks, connection pools, message queues, the network or the code. You get root causes backed by measurements and a prioritized plan of fixes, not a list of generic recommendations.",
+      "description": "I help prepare your system for growth and scaling. You learn how much load it can handle now, what to change before you grow and, if it is already slow, why.",
       "provider": {
         "@id": "https://fedotov.openline.one/en/#person"
       },
@@ -175,6 +175,7 @@ p{margin:0 0 16px}
 .steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
 .oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oss h3{margin:0 0 14px}
 .oss p{margin:0 0 10px}.oss p:last-child{margin:0}
 code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
 .articles{margin:16px 0 0;padding-left:1.2em}
@@ -211,8 +212,8 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
   <div class="wrap">
     <section aria-labelledby="hero-title">
       <nav class="crumbs" aria-label="Breadcrumbs"><a href="/en/">Home</a> / Performance audit</nav>
-      <h1 id="hero-title">Performance audit for backends, databases and message queues</h1>
-      <p class="lead">I find what actually limits your system: database queries and locks, connection pools, message queues, the network or the code. You get root causes backed by measurements and a prioritized plan of fixes, not a list of generic recommendations.</p>
+      <h1 id="hero-title">IT system performance audit</h1>
+      <p class="lead">I help prepare your system for growth and scaling. You learn how much load it can handle now, what to change before you grow and, if it is already slow, why.</p>
       <div class="actions">
         <a class="btn" href="mailto:dmitry.fedotov.dev@gmail.com">Discuss your project</a>
         <a href="https://github.com/Dmitry-Fedotov-Dev">Open source on GitHub</a>
@@ -280,7 +281,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
           <summary>How much does it cost?</summary>
           <p>The initial consultation is $100. We go through your system and the symptoms, and afterwards I quote the cost and timeline of the audit. The price is fixed in the contract before work starts.</p>
         </details>
-      <p class="muted" style="margin-top:32px">Other services: <a href="/en/load-testing-k6/">Load testing with k6 in CI/CD</a> · <a href="/en/sip-voip-load-testing/">SIP/VoIP and PBX load testing</a> · <a href="/en/monitoring-prometheus-grafana/">Monitoring with Prometheus and Grafana</a> · <a href="/en/#services">all services</a>.</p>
+      <p class="muted" style="margin-top:32px">Other services: <a href="/en/load-testing-k6/">Load testing for websites and APIs</a> · <a href="/en/sip-voip-load-testing/">SIP/VoIP and PBX load testing</a> · <a href="/en/monitoring-prometheus-grafana/">Monitoring with Prometheus and Grafana</a> · <a href="/en/scalability-testing/">Scalability testing</a> · <a href="/en/#services">all services</a>.</p>
     </section>
   </div>
 </main>

@@ -3,12 +3,10 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pagelib import build
 
-TITLE = "k6 Load Testing Services | Dmitry Fedotov"
-DESC = ("Load testing with Grafana k6: workload modeling, tests as code, thresholds in GitLab CI and "
-        "GitHub Actions, results in Grafana, migration from JMeter.")
-H1 = "Load testing with Grafana k6 and CI/CD integration"
-LEAD = ("I make load testing part of your development process: tests live in the repository next to the "
-        "code, run in the pipeline and block a release when performance regresses.")
+TITLE = "Load Testing Services for Websites, APIs and Web Apps | Dmitry Fedotov"
+DESC = ("Load testing for websites, APIs and web services: how many users your system can handle and what fails first. Grafana k6 tests in GitLab CI and GitHub Actions.")
+H1 = "Load testing for websites, APIs and web services"
+LEAD = ("I test how many users your website, API or service can handle and what fails first. You get a report with the bottlenecks and Grafana k6 tests that run in GitLab CI or GitHub Actions before each release.")
 
 CHECKS = [
     ("Workload modeling",

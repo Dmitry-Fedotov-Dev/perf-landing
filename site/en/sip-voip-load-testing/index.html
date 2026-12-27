@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIP/VoIP Load Testing Services | Dmitry Fedotov</title>
-<meta name="description" content="Load and functional testing for PBXs, SIP servers and contact centers with Grafana k6 and xk6-sip: call capacity, voice quality, one-way audio, CI/CD.">
+<meta name="description" content="Load testing for PBXs, SIP servers and contact centers on Asterisk, FreeSWITCH and other platforms: how many calls the system can handle and whether audio holds up.">
 <meta name="author" content="Dmitry Fedotov">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://fedotov.openline.one/en/sip-voip-load-testing/">
@@ -24,14 +24,14 @@
 <meta property="og:site_name" content="Dmitry Fedotov, Performance Engineer">
 <meta property="og:url" content="https://fedotov.openline.one/en/sip-voip-load-testing/">
 <meta property="og:title" content="SIP/VoIP and PBX load testing">
-<meta property="og:description" content="Load and functional testing for PBXs, SIP servers and contact centers with Grafana k6 and xk6-sip: call capacity, voice quality, one-way audio, CI/CD.">
+<meta property="og:description" content="Load testing for PBXs, SIP servers and contact centers on Asterisk, FreeSWITCH and other platforms: how many calls the system can handle and whether audio holds up.">
 <meta property="og:image" content="https://fedotov.openline.one/og-image-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dmitry Fedotov: performance audits and load testing">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SIP/VoIP and PBX load testing">
-<meta name="twitter:description" content="Load and functional testing for PBXs, SIP servers and contact centers with Grafana k6 and xk6-sip: call capacity, voice quality, one-way audio, CI/CD.">
+<meta name="twitter:description" content="Load testing for PBXs, SIP servers and contact centers on Asterisk, FreeSWITCH and other platforms: how many calls the system can handle and whether audio holds up.">
 <meta name="twitter:image" content="https://fedotov.openline.one/og-image-en.png">
 <meta name="twitter:image:alt" content="Dmitry Fedotov: performance audits and load testing">
 <!-- Schema.org. FAQPage answers match the visible text in #faq. -->
@@ -44,7 +44,7 @@
       "@id": "https://fedotov.openline.one/en/sip-voip-load-testing/#webpage",
       "url": "https://fedotov.openline.one/en/sip-voip-load-testing/",
       "name": "SIP/VoIP Load Testing Services | Dmitry Fedotov",
-      "description": "Load and functional testing for PBXs, SIP servers and contact centers with Grafana k6 and xk6-sip: call capacity, voice quality, one-way audio, CI/CD.",
+      "description": "Load testing for PBXs, SIP servers and contact centers on Asterisk, FreeSWITCH and other platforms: how many calls the system can handle and whether audio holds up.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://fedotov.openline.one/en/#website"
@@ -79,7 +79,7 @@
       "@id": "https://fedotov.openline.one/en/sip-voip-load-testing/#service",
       "name": "SIP/VoIP and PBX load testing",
       "serviceType": "Telephony load and functional testing",
-      "description": "I measure how many calls your PBX, SIP server or contact center can handle, and whether callers can still hear each other under load. I use xk6-sip, a Grafana k6 extension for telephony that I built and maintain.",
+      "description": "Load testing for PBXs, SIP servers and contact centers on Asterisk, FreeSWITCH and other platforms. You learn how many concurrent calls the system can handle and whether audio drops out under load. I use xk6-sip, a Grafana k6 extension for telephony that I built and maintain.",
       "provider": {
         "@id": "https://fedotov.openline.one/en/#person"
       },
@@ -183,6 +183,7 @@ p{margin:0 0 16px}
 .steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
 .oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oss h3{margin:0 0 14px}
 .oss p{margin:0 0 10px}.oss p:last-child{margin:0}
 code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
 .articles{margin:16px 0 0;padding-left:1.2em}
@@ -220,7 +221,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
     <section aria-labelledby="hero-title">
       <nav class="crumbs" aria-label="Breadcrumbs"><a href="/en/">Home</a> / SIP/VoIP</nav>
       <h1 id="hero-title">SIP/VoIP and PBX load testing</h1>
-      <p class="lead">I measure how many calls your PBX, SIP server or contact center can handle, and whether callers can still hear each other under load. I use xk6-sip, a Grafana k6 extension for telephony that I built and maintain.</p>
+      <p class="lead">Load testing for PBXs, SIP servers and contact centers on Asterisk, FreeSWITCH and other platforms. You learn how many concurrent calls the system can handle and whether audio drops out under load. I use xk6-sip, a Grafana k6 extension for telephony that I built and maintain.</p>
       <div class="actions">
         <a class="btn" href="mailto:dmitry.fedotov.dev@gmail.com">Discuss your project</a>
         <a href="https://github.com/Dmitry-Fedotov-Dev/xk6-sip">xk6-sip on GitHub</a>
@@ -295,7 +296,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
           <summary>How much does it cost?</summary>
           <p>The initial consultation is $100. We go through your telephony setup and the task, and afterwards I quote the cost and timeline. The price is fixed in the contract before work starts.</p>
         </details>
-      <p class="muted" style="margin-top:32px">Other services: <a href="/en/performance-audit/">Performance audit</a> · <a href="/en/load-testing-k6/">Load testing with k6 in CI/CD</a> · <a href="/en/monitoring-prometheus-grafana/">Monitoring with Prometheus and Grafana</a> · <a href="/en/#services">all services</a>.</p>
+      <p class="muted" style="margin-top:32px">Other services: <a href="/en/performance-audit/">Performance audit</a> · <a href="/en/load-testing-k6/">Load testing for websites and APIs</a> · <a href="/en/monitoring-prometheus-grafana/">Monitoring with Prometheus and Grafana</a> · <a href="/en/scalability-testing/">Scalability testing</a> · <a href="/en/#services">all services</a>.</p>
     </section>
   </div>
 </main>

@@ -26,14 +26,16 @@ PAGES = {
     "home":  {"ru": ("/", "Главная"), "en": ("/en/", "Home")},
     "audit": {"ru": ("/audit-proizvoditelnosti/", "Аудит производительности"),
               "en": ("/en/performance-audit/", "Performance audit")},
-    "k6":    {"ru": ("/nagruzochnoe-testirovanie-k6/", "Нагрузочное тестирование на k6 и внедрение в CI/CD"),
-              "en": ("/en/load-testing-k6/", "Load testing with k6 in CI/CD")},
+    "k6":    {"ru": ("/nagruzochnoe-testirovanie-k6/", "Нагрузочное тестирование сайтов и API"),
+              "en": ("/en/load-testing-k6/", "Load testing for websites and APIs")},
     "sip":   {"ru": ("/sip-voip/", "Нагрузочное тестирование SIP/VoIP и АТС"),
               "en": ("/en/sip-voip-load-testing/", "SIP/VoIP and PBX load testing")},
     "mon":   {"ru": ("/monitoring-prometheus-grafana/", "Мониторинг на Prometheus и Grafana"),
               "en": ("/en/monitoring-prometheus-grafana/", "Monitoring with Prometheus and Grafana")},
+    "scale": {"ru": ("/podgotovka-k-masshtabirovaniyu/", "Подготовка к масштабированию"),
+              "en": ("/en/scalability-testing/", "Scalability testing")},
 }
-SERVICE_KEYS = ["audit", "k6", "sip", "mon"]
+SERVICE_KEYS = ["audit", "k6", "sip", "mon", "scale"]
 
 UI = {
     "ru": {
@@ -116,6 +118,7 @@ p{margin:0 0 16px}
 .steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
 .oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oss h3{margin:0 0 14px}
 .oss p{margin:0 0 10px}.oss p:last-child{margin:0}
 code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
 .articles{margin:16px 0 0;padding-left:1.2em}

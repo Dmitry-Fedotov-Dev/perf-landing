@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Нагрузочное тестирование SIP/VoIP и АТС | Дмитрий Федотов</title>
-<meta name="description" content="Нагрузочное и функциональное тестирование АТС, SIP-серверов и контакт-центров на Grafana k6 и xk6-sip: ёмкость, качество звука, односторонняя слышимость, CI/CD.">
+<meta name="description" content="Нагрузочное тестирование АТС, SIP-серверов и контакт-центров на Asterisk, FreeSWITCH и других платформах: сколько звонков выдержит система и не пропадает ли звук.">
 <meta name="author" content="Дмитрий Федотов">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://fedotov.openline.one/sip-voip/">
@@ -24,14 +24,14 @@
 <meta property="og:site_name" content="Дмитрий Федотов, Performance Engineer">
 <meta property="og:url" content="https://fedotov.openline.one/sip-voip/">
 <meta property="og:title" content="Нагрузочное тестирование SIP/VoIP и АТС">
-<meta property="og:description" content="Нагрузочное и функциональное тестирование АТС, SIP-серверов и контакт-центров на Grafana k6 и xk6-sip: ёмкость, качество звука, односторонняя слышимость, CI/CD.">
+<meta property="og:description" content="Нагрузочное тестирование АТС, SIP-серверов и контакт-центров на Asterisk, FreeSWITCH и других платформах: сколько звонков выдержит система и не пропадает ли звук.">
 <meta property="og:image" content="https://fedotov.openline.one/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Нагрузочное тестирование SIP/VoIP и АТС">
-<meta name="twitter:description" content="Нагрузочное и функциональное тестирование АТС, SIP-серверов и контакт-центров на Grafana k6 и xk6-sip: ёмкость, качество звука, односторонняя слышимость, CI/CD.">
+<meta name="twitter:description" content="Нагрузочное тестирование АТС, SIP-серверов и контакт-центров на Asterisk, FreeSWITCH и других платформах: сколько звонков выдержит система и не пропадает ли звук.">
 <meta name="twitter:image" content="https://fedotov.openline.one/og-image.png">
 <meta name="twitter:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
 <!-- Schema.org. Ответы FAQPage совпадают с видимым текстом в секции #faq. -->
@@ -44,7 +44,7 @@
       "@id": "https://fedotov.openline.one/sip-voip/#webpage",
       "url": "https://fedotov.openline.one/sip-voip/",
       "name": "Нагрузочное тестирование SIP/VoIP и АТС | Дмитрий Федотов",
-      "description": "Нагрузочное и функциональное тестирование АТС, SIP-серверов и контакт-центров на Grafana k6 и xk6-sip: ёмкость, качество звука, односторонняя слышимость, CI/CD.",
+      "description": "Нагрузочное тестирование АТС, SIP-серверов и контакт-центров на Asterisk, FreeSWITCH и других платформах: сколько звонков выдержит система и не пропадает ли звук.",
       "inLanguage": "ru",
       "isPartOf": {
         "@id": "https://fedotov.openline.one/#website"
@@ -79,7 +79,7 @@
       "@id": "https://fedotov.openline.one/sip-voip/#service",
       "name": "Нагрузочное тестирование SIP/VoIP и АТС",
       "serviceType": "Нагрузочное и функциональное тестирование телефонии",
-      "description": "Проверяю, сколько звонков выдержит ваша АТС, SIP-сервер или контакт-центр и слышат ли абоненты друг друга под нагрузкой. Работаю на xk6-sip, расширении Grafana k6 для телефонии, которое я написал и поддерживаю.",
+      "description": "Нагрузочное тестирование АТС, SIP-серверов и контакт-центров на Asterisk, FreeSWITCH и других платформах. Узнаете, сколько одновременных звонков выдержит система и не пропадает ли звук под нагрузкой. Работаю на xk6-sip, расширении Grafana k6 для телефонии, которое я написал и поддерживаю.",
       "provider": {
         "@id": "https://fedotov.openline.one/#person"
       },
@@ -205,6 +205,7 @@ p{margin:0 0 16px}
 .steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
 .oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oss h3{margin:0 0 14px}
 .oss p{margin:0 0 10px}.oss p:last-child{margin:0}
 code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
 .articles{margin:16px 0 0;padding-left:1.2em}
@@ -242,7 +243,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
     <section aria-labelledby="hero-title">
       <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a> / SIP/VoIP</nav>
       <h1 id="hero-title">Нагрузочное тестирование SIP/VoIP и АТС</h1>
-      <p class="lead">Проверяю, сколько звонков выдержит ваша АТС, SIP-сервер или контакт-центр и слышат ли абоненты друг друга под нагрузкой. Работаю на xk6-sip, расширении Grafana k6 для телефонии, которое я написал и поддерживаю.</p>
+      <p class="lead">Нагрузочное тестирование АТС, SIP-серверов и контакт-центров на Asterisk, FreeSWITCH и других платформах. Узнаете, сколько одновременных звонков выдержит система и не пропадает ли звук под нагрузкой. Работаю на xk6-sip, расширении Grafana k6 для телефонии, которое я написал и поддерживаю.</p>
       <div class="actions">
         <a class="btn" href="https://t.me/how_many_roads">Обсудить задачу в Telegram</a>
         <a href="https://github.com/Dmitry-Fedotov-Dev/xk6-sip">xk6-sip на GitHub</a>
@@ -317,7 +318,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
           <summary>Сколько это стоит?</summary>
           <p>Первичная консультация стоит 100 $. На ней разбираем вашу телефонию и задачу, после неё я называю стоимость и сроки. Цена фиксируется в договоре до старта.</p>
         </details>
-      <p class="muted" style="margin-top:32px">Другие направления: <a href="/audit-proizvoditelnosti/">Аудит производительности</a> · <a href="/nagruzochnoe-testirovanie-k6/">Нагрузочное тестирование на k6 и внедрение в CI/CD</a> · <a href="/monitoring-prometheus-grafana/">Мониторинг на Prometheus и Grafana</a> · <a href="/#services">все услуги</a>.</p>
+      <p class="muted" style="margin-top:32px">Другие направления: <a href="/audit-proizvoditelnosti/">Аудит производительности</a> · <a href="/nagruzochnoe-testirovanie-k6/">Нагрузочное тестирование сайтов и API</a> · <a href="/monitoring-prometheus-grafana/">Мониторинг на Prometheus и Grafana</a> · <a href="/podgotovka-k-masshtabirovaniyu/">Подготовка к масштабированию</a> · <a href="/#services">все услуги</a>.</p>
     </section>
   </div>
 </main>

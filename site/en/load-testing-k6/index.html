@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>k6 Load Testing Services | Dmitry Fedotov</title>
-<meta name="description" content="Load testing with Grafana k6: workload modeling, tests as code, thresholds in GitLab CI and GitHub Actions, results in Grafana, migration from JMeter.">
+<title>Load Testing Services for Websites, APIs and Web Apps | Dmitry Fedotov</title>
+<meta name="description" content="Load testing for websites, APIs and web services: how many users your system can handle and what fails first. Grafana k6 tests in GitLab CI and GitHub Actions.">
 <meta name="author" content="Dmitry Fedotov">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://fedotov.openline.one/en/load-testing-k6/">
@@ -23,15 +23,15 @@
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:site_name" content="Dmitry Fedotov, Performance Engineer">
 <meta property="og:url" content="https://fedotov.openline.one/en/load-testing-k6/">
-<meta property="og:title" content="Load testing with Grafana k6 and CI/CD integration">
-<meta property="og:description" content="Load testing with Grafana k6: workload modeling, tests as code, thresholds in GitLab CI and GitHub Actions, results in Grafana, migration from JMeter.">
+<meta property="og:title" content="Load testing for websites, APIs and web services">
+<meta property="og:description" content="Load testing for websites, APIs and web services: how many users your system can handle and what fails first. Grafana k6 tests in GitLab CI and GitHub Actions.">
 <meta property="og:image" content="https://fedotov.openline.one/og-image-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dmitry Fedotov: performance audits and load testing">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Load testing with Grafana k6 and CI/CD integration">
-<meta name="twitter:description" content="Load testing with Grafana k6: workload modeling, tests as code, thresholds in GitLab CI and GitHub Actions, results in Grafana, migration from JMeter.">
+<meta name="twitter:title" content="Load testing for websites, APIs and web services">
+<meta name="twitter:description" content="Load testing for websites, APIs and web services: how many users your system can handle and what fails first. Grafana k6 tests in GitLab CI and GitHub Actions.">
 <meta name="twitter:image" content="https://fedotov.openline.one/og-image-en.png">
 <meta name="twitter:image:alt" content="Dmitry Fedotov: performance audits and load testing">
 <!-- Schema.org. FAQPage answers match the visible text in #faq. -->
@@ -43,8 +43,8 @@
       "@type": "WebPage",
       "@id": "https://fedotov.openline.one/en/load-testing-k6/#webpage",
       "url": "https://fedotov.openline.one/en/load-testing-k6/",
-      "name": "k6 Load Testing Services | Dmitry Fedotov",
-      "description": "Load testing with Grafana k6: workload modeling, tests as code, thresholds in GitLab CI and GitHub Actions, results in Grafana, migration from JMeter.",
+      "name": "Load Testing Services for Websites, APIs and Web Apps | Dmitry Fedotov",
+      "description": "Load testing for websites, APIs and web services: how many users your system can handle and what fails first. Grafana k6 tests in GitLab CI and GitHub Actions.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://fedotov.openline.one/en/#website"
@@ -69,7 +69,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Load testing with Grafana k6 and CI/CD integration",
+          "name": "Load testing for websites, APIs and web services",
           "item": "https://fedotov.openline.one/en/load-testing-k6/"
         }
       ]
@@ -79,7 +79,7 @@
       "@id": "https://fedotov.openline.one/en/load-testing-k6/#service",
       "name": "Load testing with Grafana k6 and CI/CD integration",
       "serviceType": "Load testing",
-      "description": "I make load testing part of your development process: tests live in the repository next to the code, run in the pipeline and block a release when performance regresses.",
+      "description": "I test how many users your website, API or service can handle and what fails first. You get a report with the bottlenecks and Grafana k6 tests that run in GitLab CI or GitHub Actions before each release.",
       "provider": {
         "@id": "https://fedotov.openline.one/en/#person"
       },
@@ -183,6 +183,7 @@ p{margin:0 0 16px}
 .steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
 .oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oss h3{margin:0 0 14px}
 .oss p{margin:0 0 10px}.oss p:last-child{margin:0}
 code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
 .articles{margin:16px 0 0;padding-left:1.2em}
@@ -219,8 +220,8 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
   <div class="wrap">
     <section aria-labelledby="hero-title">
       <nav class="crumbs" aria-label="Breadcrumbs"><a href="/en/">Home</a> / Load testing with k6</nav>
-      <h1 id="hero-title">Load testing with Grafana k6 and CI/CD integration</h1>
-      <p class="lead">I make load testing part of your development process: tests live in the repository next to the code, run in the pipeline and block a release when performance regresses.</p>
+      <h1 id="hero-title">Load testing for websites, APIs and web services</h1>
+      <p class="lead">I test how many users your website, API or service can handle and what fails first. You get a report with the bottlenecks and Grafana k6 tests that run in GitLab CI or GitHub Actions before each release.</p>
       <div class="actions">
         <a class="btn" href="mailto:dmitry.fedotov.dev@gmail.com">Discuss your project</a>
         <a href="https://grafana.com/docs/k6/latest/">k6 documentation</a>
@@ -293,7 +294,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
           <summary>How much does it cost?</summary>
           <p>The initial consultation is $100. We go through your system and the task, and afterwards I quote the cost and timeline. The price is fixed in the contract before work starts.</p>
         </details>
-      <p class="muted" style="margin-top:32px">Other services: <a href="/en/performance-audit/">Performance audit</a> · <a href="/en/sip-voip-load-testing/">SIP/VoIP and PBX load testing</a> · <a href="/en/monitoring-prometheus-grafana/">Monitoring with Prometheus and Grafana</a> · <a href="/en/#services">all services</a>.</p>
+      <p class="muted" style="margin-top:32px">Other services: <a href="/en/performance-audit/">Performance audit</a> · <a href="/en/sip-voip-load-testing/">SIP/VoIP and PBX load testing</a> · <a href="/en/monitoring-prometheus-grafana/">Monitoring with Prometheus and Grafana</a> · <a href="/en/scalability-testing/">Scalability testing</a> · <a href="/en/#services">all services</a>.</p>
     </section>
   </div>
 </main>

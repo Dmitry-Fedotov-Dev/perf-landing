@@ -23,14 +23,14 @@
 <meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:site_name" content="Dmitry Fedotov, Performance Engineer">
 <meta property="og:url" content="https://fedotov.openline.one/en/">
-<meta property="og:title" content="Performance audits, observability and load testing">
+<meta property="og:title" content="Performance audits, monitoring setup and load testing">
 <meta property="og:description" content="Performance audits, load testing with Grafana k6 in CI/CD (including SIP/VoIP) and observability with Prometheus and Grafana. Remote, under contract.">
 <meta property="og:image" content="https://fedotov.openline.one/og-image-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dmitry Fedotov: performance audits and load testing">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Performance audits, observability and load testing">
+<meta name="twitter:title" content="Performance audits, monitoring setup and load testing">
 <meta name="twitter:description" content="Performance audits, load testing with Grafana k6 in CI/CD (including SIP/VoIP) and observability with Prometheus and Grafana. Remote, under contract.">
 <meta name="twitter:image" content="https://fedotov.openline.one/og-image-en.png">
 <meta name="twitter:image:alt" content="Dmitry Fedotov: performance audits and load testing">
@@ -84,7 +84,7 @@
       "name": "Dmitry Fedotov: performance audits and load testing",
       "url": "https://fedotov.openline.one/en/",
       "image": "https://fedotov.openline.one/og-image-en.png",
-      "description": "I help engineering teams find bottlenecks in their architecture and databases, set up monitoring, and build Grafana k6 load tests into their CI/CD pipelines. I work remotely with companies under a services contract.",
+      "description": "I help teams build scalable systems, find bottlenecks, set up monitoring with Grafana and add load tests to their CI/CD pipelines. I work remotely with companies under a services contract.",
       "founder": {
         "@id": "https://fedotov.openline.one/en/#person"
       },
@@ -252,6 +252,7 @@ p{margin:0 0 16px}
 .steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
 .oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oss h3{margin:0 0 14px}
 .oss p{margin:0 0 10px}.oss p:last-child{margin:0}
 code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
 .articles{margin:16px 0 0;padding-left:1.2em}
@@ -287,8 +288,8 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
 <main id="main">
   <div class="wrap">
     <section aria-labelledby="hero-title">
-      <h1 id="hero-title">Performance audits, observability and load testing automation</h1>
-      <p class="lead">I help engineering teams find bottlenecks in their architecture and databases, set up monitoring, and build Grafana k6 load tests into their CI/CD pipelines. I work remotely with companies under a services contract.</p>
+      <h1 id="hero-title">Performance audits, monitoring setup and load testing automation</h1>
+      <p class="lead">I help teams build scalable systems, find bottlenecks, set up monitoring with Grafana and add load tests to their CI/CD pipelines. I work remotely with companies under a services contract.</p>
       <div class="actions">
         <a class="btn" href="mailto:dmitry.fedotov.dev@gmail.com">Discuss your project</a>
         <a href="https://github.com/Dmitry-Fedotov-Dev">Open source on GitHub</a>
@@ -332,6 +333,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
       <p>I work on high-load systems in telecom (SIP/VoIP), banking and MLOps platforms.
         Main stack: Grafana k6, Go, Python, ClickHouse, Apache Kafka, Prometheus, Grafana, Linux.</p>
       <div class="oss">
+        <h3>My projects</h3>
         <p><a href="https://github.com/Dmitry-Fedotov-Dev/xk6-sip"><code>xk6-sip</code></a>: a Grafana k6 extension for SIP/VoIP load testing, listed in the official Grafana k6 extension registry. <a href="/en/sip-voip-load-testing/">Telephony testing as a service</a>.</p>
         <p><a href="https://github.com/Dmitry-Fedotov-Dev/cd"><code>cd</code></a>: push-to-deploy from CI to your own server over OIDC, with no SSH keys stored in the repository.</p>
       </div>

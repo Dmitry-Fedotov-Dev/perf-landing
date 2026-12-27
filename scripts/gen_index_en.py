@@ -6,9 +6,7 @@ from pagelib import GH, GRAFANA_POST, HABR, TG, U, UI, build_home, LINKEDIN, GRA
 TITLE = "Load Testing and Performance Audit Services | Dmitry Fedotov"
 DESC = ("Performance audits, load testing with Grafana k6 in CI/CD (including SIP/VoIP) and "
         "observability with Prometheus and Grafana. Remote, under contract.")
-LEAD = ("I help engineering teams find bottlenecks in their architecture and databases, set up "
-        "monitoring, and build Grafana k6 load tests into their CI/CD pipelines. I work remotely with "
-        "companies under a services contract.")
+LEAD = ("I help teams build scalable systems, find bottlenecks, set up monitoring with Grafana and add load tests to their CI/CD pipelines. I work remotely with companies under a services contract.")
 
 SERVICES = [
     ("audit", "Performance audit and bottleneck analysis",
@@ -105,8 +103,8 @@ service_ld = {
 
 build_home(
     sys.argv[1], lang="en", title=TITLE, desc=DESC,
-    og_title="Performance audits, observability and load testing",
-    h1="Performance audits, observability and load testing automation",
+    og_title="Performance audits, monitoring setup and load testing",
+    h1="Performance audits, monitoring setup and load testing automation",
     lead=LEAD, secondary=("Open source on GitHub", GH),
     services_title="How I can help",
     services=SERVICES,
@@ -116,7 +114,8 @@ build_home(
     about_title="Background and open source",
     about_html=("I work on high-load systems in telecom (SIP/VoIP), banking and MLOps platforms.\n"
                 "        Main stack: Grafana k6, Go, Python, ClickHouse, Apache Kafka, Prometheus, Grafana, Linux."),
-    oss_html=(f'        <p><a href="{GH}/xk6-sip"><code>xk6-sip</code></a>: a Grafana k6 extension for SIP/VoIP '
+    oss_html=('        <h3>My projects</h3>\n'
+              f'        <p><a href="{GH}/xk6-sip"><code>xk6-sip</code></a>: a Grafana k6 extension for SIP/VoIP '
               'load testing, listed in the official Grafana k6 extension registry. '
               '<a href="/en/sip-voip-load-testing/">Telephony testing as a service</a>.</p>\n'
               f'        <p><a href="{GH}/cd"><code>cd</code></a>: push-to-deploy from CI to your own server over '

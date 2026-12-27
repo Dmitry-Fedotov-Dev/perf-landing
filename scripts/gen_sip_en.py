@@ -4,12 +4,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pagelib import GH, GRAFANA_POST, build
 
 TITLE = "SIP/VoIP Load Testing Services | Dmitry Fedotov"
-DESC = ("Load and functional testing for PBXs, SIP servers and contact centers with Grafana k6 and "
-        "xk6-sip: call capacity, voice quality, one-way audio, CI/CD.")
+DESC = ("Load testing for PBXs, SIP servers and contact centers on Asterisk, FreeSWITCH and other platforms: how many calls the system can handle and whether audio holds up.")
 H1 = "SIP/VoIP and PBX load testing"
-LEAD = ("I measure how many calls your PBX, SIP server or contact center can handle, and whether callers "
-        "can still hear each other under load. I use xk6-sip, a Grafana k6 extension for telephony that "
-        "I built and maintain.")
+LEAD = ("Load testing for PBXs, SIP servers and contact centers on Asterisk, FreeSWITCH and other platforms. You learn how many concurrent calls the system can handle and whether audio drops out under load. I use xk6-sip, a Grafana k6 extension for telephony that I built and maintain.")
 
 CHECKS = [
     ("Capacity",

@@ -4,12 +4,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pagelib import GH, build
 
 TITLE = "Performance Audit Services | Dmitry Fedotov"
-DESC = ("Performance audits for high-load systems: backend, PostgreSQL, ClickHouse and Kafka. "
-        "Find what limits your system first and get a prioritized fix plan.")
-H1 = "Performance audit for backends, databases and message queues"
-LEAD = ("I find what actually limits your system: database queries and locks, connection pools, "
-        "message queues, the network or the code. You get root causes backed by measurements and a "
-        "prioritized plan of fixes, not a list of generic recommendations.")
+DESC = ("IT system performance audit before growth and scaling: backend, PostgreSQL, ClickHouse and Kafka. Capacity limit, causes of slowdowns and a prioritized fix plan.")
+H1 = "IT system performance audit"
+LEAD = ("I help prepare your system for growth and scaling. You learn how much load it can handle now, what to change before you grow and, if it is already slow, why.")
 
 CHECKS = [
     ("Databases",

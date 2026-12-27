@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Настройка мониторинга Prometheus и Grafana | Дмитрий Федотов</title>
-<meta name="description" content="Мониторинг на Prometheus и Grafana под ключ: сбор метрик, понятные дашборды, алерты под SLO без шума, регламент разбора инцидентов.">
+<meta name="description" content="Настройка мониторинга на Prometheus, VictoriaMetrics и Grafana: сбор метрик, понятные дашборды, алерты под SLO, регламент разбора инцидентов.">
 <meta name="author" content="Дмитрий Федотов">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://fedotov.openline.one/monitoring-prometheus-grafana/">
@@ -23,15 +23,15 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Дмитрий Федотов, Performance Engineer">
 <meta property="og:url" content="https://fedotov.openline.one/monitoring-prometheus-grafana/">
-<meta property="og:title" content="Настройка мониторинга на Prometheus и Grafana">
-<meta property="og:description" content="Мониторинг на Prometheus и Grafana под ключ: сбор метрик, понятные дашборды, алерты под SLO без шума, регламент разбора инцидентов.">
+<meta property="og:title" content="Настройка мониторинга">
+<meta property="og:description" content="Настройка мониторинга на Prometheus, VictoriaMetrics и Grafana: сбор метрик, понятные дашборды, алерты под SLO, регламент разбора инцидентов.">
 <meta property="og:image" content="https://fedotov.openline.one/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Настройка мониторинга на Prometheus и Grafana">
-<meta name="twitter:description" content="Мониторинг на Prometheus и Grafana под ключ: сбор метрик, понятные дашборды, алерты под SLO без шума, регламент разбора инцидентов.">
+<meta name="twitter:title" content="Настройка мониторинга">
+<meta name="twitter:description" content="Настройка мониторинга на Prometheus, VictoriaMetrics и Grafana: сбор метрик, понятные дашборды, алерты под SLO, регламент разбора инцидентов.">
 <meta name="twitter:image" content="https://fedotov.openline.one/og-image.png">
 <meta name="twitter:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
 <!-- Schema.org. Ответы FAQPage совпадают с видимым текстом в секции #faq. -->
@@ -44,7 +44,7 @@
       "@id": "https://fedotov.openline.one/monitoring-prometheus-grafana/#webpage",
       "url": "https://fedotov.openline.one/monitoring-prometheus-grafana/",
       "name": "Настройка мониторинга Prometheus и Grafana | Дмитрий Федотов",
-      "description": "Мониторинг на Prometheus и Grafana под ключ: сбор метрик, понятные дашборды, алерты под SLO без шума, регламент разбора инцидентов.",
+      "description": "Настройка мониторинга на Prometheus, VictoriaMetrics и Grafana: сбор метрик, понятные дашборды, алерты под SLO, регламент разбора инцидентов.",
       "inLanguage": "ru",
       "isPartOf": {
         "@id": "https://fedotov.openline.one/#website"
@@ -69,7 +69,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Настройка мониторинга на Prometheus и Grafana",
+          "name": "Настройка мониторинга",
           "item": "https://fedotov.openline.one/monitoring-prometheus-grafana/"
         }
       ]
@@ -79,7 +79,7 @@
       "@id": "https://fedotov.openline.one/monitoring-prometheus-grafana/#service",
       "name": "Настройка мониторинга на Prometheus и Grafana",
       "serviceType": "Observability и мониторинг",
-      "description": "Выстраиваю мониторинг, по которому команда за минуты понимает, что сломалось и где. Метрики, которые отвечают на вопросы, дашборды без лишнего и алерты, которые будят только по делу.",
+      "description": "Выстраиваю мониторинг на Prometheus, VictoriaMetrics и Grafana, по которому команда понимает, что сломалось и где.",
       "provider": {
         "@id": "https://fedotov.openline.one/#person"
       },
@@ -197,6 +197,7 @@ p{margin:0 0 16px}
 .steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
 .oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oss h3{margin:0 0 14px}
 .oss p{margin:0 0 10px}.oss p:last-child{margin:0}
 code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
 .articles{margin:16px 0 0;padding-left:1.2em}
@@ -233,8 +234,8 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
   <div class="wrap">
     <section aria-labelledby="hero-title">
       <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a> / Мониторинг</nav>
-      <h1 id="hero-title">Настройка мониторинга на Prometheus и Grafana</h1>
-      <p class="lead">Выстраиваю мониторинг, по которому команда за минуты понимает, что сломалось и где. Метрики, которые отвечают на вопросы, дашборды без лишнего и алерты, которые будят только по делу.</p>
+      <h1 id="hero-title">Настройка мониторинга</h1>
+      <p class="lead">Выстраиваю мониторинг на Prometheus, VictoriaMetrics и Grafana, по которому команда понимает, что сломалось и где.</p>
       <div class="actions">
         <a class="btn" href="https://t.me/how_many_roads">Обсудить задачу в Telegram</a>
         <a href="https://habr.com/ru/users/fedotov-dev/">Статьи на Хабре</a>
@@ -302,7 +303,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
           <summary>Сколько это стоит?</summary>
           <p>Первичная консультация стоит 100 $. На ней разбираем вашу инфраструктуру и задачу, после неё я называю стоимость и сроки. Цена фиксируется в договоре до старта.</p>
         </details>
-      <p class="muted" style="margin-top:32px">Другие направления: <a href="/audit-proizvoditelnosti/">Аудит производительности</a> · <a href="/nagruzochnoe-testirovanie-k6/">Нагрузочное тестирование на k6 и внедрение в CI/CD</a> · <a href="/sip-voip/">Нагрузочное тестирование SIP/VoIP и АТС</a> · <a href="/#services">все услуги</a>.</p>
+      <p class="muted" style="margin-top:32px">Другие направления: <a href="/audit-proizvoditelnosti/">Аудит производительности</a> · <a href="/nagruzochnoe-testirovanie-k6/">Нагрузочное тестирование сайтов и API</a> · <a href="/sip-voip/">Нагрузочное тестирование SIP/VoIP и АТС</a> · <a href="/podgotovka-k-masshtabirovaniyu/">Подготовка к масштабированию</a> · <a href="/#services">все услуги</a>.</p>
     </section>
   </div>
 </main>

@@ -25,14 +25,14 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Дмитрий Федотов, Performance Engineer">
 <meta property="og:url" content="https://fedotov.openline.one/">
-<meta property="og:title" content="Аудит производительности, observability и нагрузочное тестирование">
+<meta property="og:title" content="Аудит производительности, настройка мониторинга и нагрузочное тестирование">
 <meta property="og:description" content="Нагрузочное тестирование на Grafana k6 в CI/CD, включая SIP/VoIP, аудит производительности бэкенда и БД, мониторинг на Prometheus и Grafana. По договору с ИП.">
 <meta property="og:image" content="https://fedotov.openline.one/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Аудит производительности, observability и нагрузочное тестирование">
+<meta name="twitter:title" content="Аудит производительности, настройка мониторинга и нагрузочное тестирование">
 <meta name="twitter:description" content="Нагрузочное тестирование на Grafana k6 в CI/CD, включая SIP/VoIP, аудит производительности бэкенда и БД, мониторинг на Prometheus и Grafana. По договору с ИП.">
 <meta name="twitter:image" content="https://fedotov.openline.one/og-image.png">
 <meta name="twitter:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
@@ -85,7 +85,7 @@
       "name": "Дмитрий Федотов: аудит производительности и нагрузочное тестирование",
       "url": "https://fedotov.openline.one/",
       "image": "https://fedotov.openline.one/og-image.png",
-      "description": "Помогаю инженерным командам находить узкие места в архитектуре и базах данных, выстраивать мониторинг и внедрять нагрузочные тесты на Grafana k6 в CI/CD. Работаю напрямую с бизнесом по договору: как самозанятый в России или через ИП, с закрывающими документами.",
+      "description": "Помогаю командам строить масштабируемые ИТ-системы, находить узкие места, выстраивать мониторинг на Grafana и внедрять нагрузочные тесты в CI/CD. Работаю напрямую с бизнесом по договору: как самозанятый в России или через ИП, с закрывающими документами.",
       "founder": {
         "@id": "https://fedotov.openline.one/#person"
       },
@@ -275,6 +275,7 @@ p{margin:0 0 16px}
 .steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
 .oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oss h3{margin:0 0 14px}
 .oss p{margin:0 0 10px}.oss p:last-child{margin:0}
 code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
 .articles{margin:16px 0 0;padding-left:1.2em}
@@ -310,8 +311,8 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
 <main id="main">
   <div class="wrap">
     <section aria-labelledby="hero-title">
-      <h1 id="hero-title">Аудит производительности, observability и автоматизация нагрузочного тестирования</h1>
-      <p class="lead">Помогаю инженерным командам находить узкие места в архитектуре и базах данных, выстраивать мониторинг и внедрять нагрузочные тесты на Grafana k6 в CI/CD. Работаю напрямую с бизнесом по договору: как самозанятый в России или через ИП, с закрывающими документами.</p>
+      <h1 id="hero-title">Аудит производительности ИТ-систем, настройка мониторинга и автоматизация нагрузочного тестирования</h1>
+      <p class="lead">Помогаю командам строить масштабируемые ИТ-системы, находить узкие места, выстраивать мониторинг на Grafana и внедрять нагрузочные тесты в CI/CD. Работаю напрямую с бизнесом по договору: как самозанятый в России или через ИП, с закрывающими документами.</p>
       <div class="actions">
         <a class="btn" href="https://t.me/how_many_roads">Обсудить задачу в Telegram</a>
         <a href="https://habr.com/ru/users/fedotov-dev/">Статьи на Хабре</a>
@@ -355,6 +356,7 @@ footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
       <p>Работаю с высоконагруженными системами: телеком (SIP/VoIP), банковский сектор, MLOps-платформы.
         Основной стек: Grafana k6, Go, Python, ClickHouse, Apache Kafka, Prometheus, Grafana, Linux.</p>
       <div class="oss">
+        <h3>Мои проекты</h3>
         <p><a href="https://github.com/Dmitry-Fedotov-Dev/xk6-sip"><code>xk6-sip</code></a>: расширение Grafana k6 для нагрузочного тестирования SIP/VoIP, опубликовано в официальном реестре расширений Grafana k6. <a href="/sip-voip/">Тестирование телефонии как услуга</a>.</p>
         <p><a href="https://github.com/Dmitry-Fedotov-Dev/cd"><code>cd</code></a>: деплой из CI на свой сервер по OIDC, без SSH-ключей в репозитории.</p>
       </div>
