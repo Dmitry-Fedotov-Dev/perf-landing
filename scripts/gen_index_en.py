@@ -23,7 +23,7 @@ SERVICES = [
 ]
 
 STEPS = [
-    "Initial consultation ($100): we go through your architecture and the problem, and I propose a plan.",
+    "Initial consultation: we go through your architecture and the problem, and I propose a plan.",
     "We agree on scope and success criteria and sign a contract.",
     "I run measurements, write tests or set up monitoring.",
     "I deliver the report and code and walk your team through them.",
