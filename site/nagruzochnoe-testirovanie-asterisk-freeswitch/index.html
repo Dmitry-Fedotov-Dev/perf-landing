@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нагрузочное тестирование Asterisk и FreeSWITCH | Дмитрий Федотов</title>
+<meta name="description" content="Как подготовить Asterisk или FreeSWITCH к нагрузочному тесту, какие лимиты срабатывают первыми и что смотреть во время прогона. Звонки со звуком через Grafana k6 и xk6-sip.">
+<meta name="author" content="Дмитрий Федотов">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/">
+<link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/">
+<link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/">
+<link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png?v=2" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Дмитрий Федотов, Performance Engineer">
+<meta property="og:url" content="https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/">
+<meta property="og:title" content="Нагрузочное тестирование Asterisk и FreeSWITCH">
+<meta property="og:description" content="Как подготовить Asterisk или FreeSWITCH к нагрузочному тесту, какие лимиты срабатывают первыми и что смотреть во время прогона. Звонки со звуком через Grafana k6 и xk6-sip.">
+<meta property="og:image" content="https://fedotov.openline.one/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Нагрузочное тестирование Asterisk и FreeSWITCH">
+<meta name="twitter:description" content="Как подготовить Asterisk или FreeSWITCH к нагрузочному тесту, какие лимиты срабатывают первыми и что смотреть во время прогона. Звонки со звуком через Grafana k6 и xk6-sip.">
+<meta name="twitter:image" content="https://fedotov.openline.one/og-image.png">
+<meta name="twitter:image:alt" content="Дмитрий Федотов: аудит производительности и нагрузочное тестирование">
+<!-- Schema.org. Ответы FAQPage совпадают с видимым текстом в секции #faq. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/#webpage",
+      "url": "https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/",
+      "name": "Нагрузочное тестирование Asterisk и FreeSWITCH | Дмитрий Федотов",
+      "description": "Как подготовить Asterisk или FreeSWITCH к нагрузочному тесту, какие лимиты срабатывают первыми и что смотреть во время прогона. Звонки со звуком через Grafana k6 и xk6-sip.",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://fedotov.openline.one/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/#breadcrumbs"
+      },
+      "mainEntity": {
+        "@id": "https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://fedotov.openline.one/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Нагрузочное тестирование SIP/VoIP и АТС",
+          "item": "https://fedotov.openline.one/sip-voip/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Нагрузочное тестирование Asterisk и FreeSWITCH",
+          "item": "https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/#article",
+      "headline": "Нагрузочное тестирование Asterisk и FreeSWITCH",
+      "description": "Как подготовить Asterisk или FreeSWITCH к нагрузочному тесту, какие лимиты срабатывают первыми и что смотреть во время прогона. Звонки со звуком через Grafana k6 и xk6-sip.",
+      "inLanguage": "ru",
+      "url": "https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/",
+      "image": "https://fedotov.openline.one/og-image.png",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@id": "https://fedotov.openline.one/#person"
+      },
+      "publisher": {
+        "@id": "https://fedotov.openline.one/#person"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Asterisk"
+        },
+        {
+          "@type": "Thing",
+          "name": "FreeSWITCH"
+        },
+        {
+          "@type": "Thing",
+          "name": "Нагрузочное тестирование"
+        },
+        {
+          "@type": "Thing",
+          "name": "SIP"
+        },
+        {
+          "@type": "Thing",
+          "name": "VoIP"
+        },
+        {
+          "@type": "Thing",
+          "name": "xk6-sip"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Подходит ли это для FreePBX и других АТС на Asterisk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. FreePBX и похожие системы работают поверх Asterisk, тестовые абоненты и диалплан для них заводятся через их интерфейс, а лимиты те же, что у Asterisk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "А Kamailio и OpenSIPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, как SIP-прокси перед АТС. Если медиа через прокси не идёт и нужна только сигнальная ёмкость, иногда хватает SIPp. Если важно, что звонки за прокси проходят со звуком, нужен xk6-sip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какие кодеки поддерживаются?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "xk6-sip отправляет и принимает звук в G.711 (PCMU и PCMA), поверх UDP. Нагрузку на транскодинг в другие кодеки оцениваем отдельно."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли тестировать рабочую АТС?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Лучше тестовый стенд или отдельный тенант. Если его нет, нагрузку подаём в окна низкой активности, с ограниченной интенсивностью и тестовыми номерами, а внешних операторов заменяем заглушками."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#fff;--soft:#FAFAFA;--text:#111827;--muted:#4B5563;--line:#E5E7EB;--accent:#1D4ED8;--accent-hover:#1E40AF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-hover)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--bg);padding:8px 12px;z-index:1}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.name{font-weight:600;color:var(--text);text-decoration:none;line-height:1.3}
+.name span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.hnav{display:flex;align-items:center;gap:20px;font-size:15px;white-space:nowrap}
+.hnav .lang{color:var(--muted)}
+main section{padding:96px 0;border-bottom:1px solid var(--line)}
+main section:last-child{border-bottom:0}
+h1,h2,h3{line-height:1.25;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,5vw,42px);font-weight:650}
+h2{font-size:26px;font-weight:600;margin-bottom:32px}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 16px}
+.lead{font-size:19px;color:var(--muted);margin:24px 0 36px;max-width:60ch}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:6px}
+.btn:hover{background:var(--accent-hover);color:#fff}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list>li{padding:28px 0;border-bottom:1px solid var(--line)}
+.list h3{margin-bottom:8px}
+.list h3 a.plain{color:var(--text);text-decoration:none}.list h3 a.plain:hover{color:var(--accent);text-decoration:underline}
+.list p{color:var(--muted);margin:0}
+.list p.result{color:var(--text);margin-top:10px}
+.num{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:400}
+.steps{margin:0;padding-left:1.4em}
+.steps li{padding:6px 0 6px 6px}
+.steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oss h3{margin:0 0 14px}
+.oss p{margin:0 0 10px}.oss p:last-child{margin:0}
+code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
+.articles{margin:16px 0 0;padding-left:1.2em}
+.articles li{padding:4px 0}
+.tbl{overflow-x:auto;margin:8px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--line);font-weight:600}
+tbody th{font-weight:600;width:24%}
+@media (max-width:560px){table{font-size:14px}th,td{padding:8px 6px}}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;border:0;padding:0;font-size:14px;line-height:1.55}
+.article h3{margin:28px 0 10px}
+.article ul{padding-left:1.2em;margin:0 0 16px}.article li{padding:3px 0}
+.crumbs{font-size:15px;color:var(--muted);margin:0 0 20px}.crumbs a{color:var(--muted)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 32px 22px 0;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:20px;color:var(--muted);font-weight:400;font-size:20px}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:0 0 24px}
+footer{background:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{padding-top:80px;padding-bottom:80px}
+footer h2{margin-bottom:16px}
+footer .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin:28px 0 0;padding:0;list-style:none}
+footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 16px}main section{padding:72px 0}.lead{font-size:17px}header .name span{display:none}.hnav{gap:14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header>
+  <div class="wrap">
+    <a class="name" href="/">Дмитрий Федотов<span>Performance Engineer / SRE</span></a>
+    <nav class="hnav" aria-label="Язык">
+      <a class="lang" href="/en/asterisk-freeswitch-load-testing/" hreflang="en" lang="en">English</a>
+      <a href="https://t.me/how_many_roads">Написать в Telegram</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section aria-labelledby="hero-title">
+      <nav class="crumbs" aria-label="Навигация"><a href="/">Главная</a> / <a href="/sip-voip/">SIP/VoIP</a> / Asterisk и FreeSWITCH</nav>
+      <h1 id="hero-title">Нагрузочное тестирование Asterisk и FreeSWITCH</h1>
+      <p class="lead">Как подготовить Asterisk или FreeSWITCH к нагрузочному тесту, какие лимиты срабатывают первыми и что смотреть на стороне АТС во время прогона. Звонки подаю через xk6-sip: абоненты регистрируются, звонят друг другу через АТС и проверяют, что слышат собеседника.</p>
+      <div class="actions">
+        <a class="btn" href="https://t.me/how_many_roads">Обсудить задачу в Telegram</a>
+        <a href="/sip-voip/">Нагрузочное тестирование SIP/VoIP и АТС</a>
+      </div>
+    </section>
+
+    <section id="prepare" class="article" aria-labelledby="prepare-title">
+      <h2 id="prepare-title">Подготовка стенда</h2>
+      <ul>
+        <li>Тестовые абоненты: эндпоинты PJSIP в Asterisk или пользователи в directory FreeSWITCH. Для xk6-sip их список с паролями и номерами кладётся в CSV.</li>
+        <li>Отдельный контекст диалплана с тестовыми номерами и без выхода на операторов, чтобы не платить за тестовый трафик.</li>
+        <li>Кодек G.711 (PCMU или PCMA) на обеих сторонах. Если в бою звонки транскодируются в G.729 или Opus, эту нагрузку оцениваем отдельно: на транскодинг уходит заметная часть CPU.</li>
+        <li>Метрики самой АТС и сервера (CPU по ядрам, память, сеть, число каналов) собираются в тот же Prometheus, что и метрики теста, чтобы видеть их на одной шкале времени.</li>
+      </ul>
+    </section>
+
+    <section id="asterisk" class="article" aria-labelledby="asterisk-title">
+      <h2 id="asterisk-title">Asterisk: что упирается первым</h2>
+      <ul>
+        <li>Диапазон RTP-портов в <code>rtp.conf</code> (<code>rtpstart</code>, <code>rtpend</code>). Каждому плечу звонка нужен свой порт, и когда они кончаются, звонок соединяется, но без звука. В тесте это видно как падение <code>rtp_audio_heard</code> при нормальной доле успешных звонков.</li>
+        <li>Лимиты <code>maxcalls</code> и <code>maxload</code> в <code>asterisk.conf</code>: если они заданы, Asterisk отклоняет звонки сверх них.</li>
+        <li>Лимит открытых файлов процесса (<code>LimitNOFILE</code> в systemd или <code>ulimit -n</code>).</li>
+        <li>Очереди taskprocessor: предупреждения о переполнении в логе и <code>core show taskprocessors</code> показывают, что PJSIP или диалплан не успевают обрабатывать события.</li>
+        <li>Тяжёлые операции в диалплане: запросы к базе, AGI и запись разговоров на медленный диск.</li>
+      </ul>
+      <p>Во время прогона: <code>core show channels count</code> для числа активных каналов и звонков, лог на предупреждения и ошибки.</p>
+    </section>
+
+    <section id="freeswitch" class="article" aria-labelledby="freeswitch-title">
+      <h2 id="freeswitch-title">FreeSWITCH: что упирается первым</h2>
+      <ul>
+        <li>Параметры <code>max-sessions</code> и <code>sessions-per-second</code> в <code>switch.conf.xml</code>. Значения из стандартной конфигурации (1000 сессий и 30 в секунду) тесты часто упирают раньше, чем железо.</li>
+        <li>Диапазон RTP-портов (<code>rtp-start-port</code>, <code>rtp-end-port</code>) с тем же симптомом, что у Asterisk: звонок есть, звука нет.</li>
+        <li>Лимит открытых файлов процесса и число потоков.</li>
+        <li>Скрипты на Lua или в ESL-приложениях, которые обрабатывают каждый звонок: под нагрузкой задержка в них превращается в рост времени установления соединения.</li>
+      </ul>
+      <p>Во время прогона: <code>fs_cli -x "show calls count"</code> и <code>fs_cli -x status</code>, где видно текущее и пиковое число сессий и их частоту.</p>
+    </section>
+
+    <section id="load" class="article" aria-labelledby="load-title">
+      <h2 id="load-title">Как подавать нагрузку</h2>
+      <p>Нагрузку поднимаем ступенями и держим каждую ступень несколько минут, чтобы увидеть, где растёт время установления соединения и появляются отказы. В сценарии xk6-sip один виртуальный пользователь ведёт один звонок за раз, поэтому число VU примерно равно числу одновременных звонков.</p>
+<pre><code>export const options = {
+  scenarios: {
+    calls: {
+      executor: 'ramping-vus',
+      stages: [
+        { target: 100, duration: '5m' },
+        { target: 100, duration: '10m' },
+        { target: 300, duration: '5m' },
+        { target: 300, duration: '10m' },
+      ],
+    },
+  },
+  thresholds: {
+    sip_call_success: ['rate&gt;0.99'],
+    sip_call_setup_time: ['p(95)&lt;500'],
+    rtp_audio_heard: ['rate&gt;0.99'], // нет односторонней слышимости
+  },
+};</code></pre>
+      <p>Если в бою важна частота вызовов, а не их число, шаги задаём по CPS: короче удержание звонка, больше звонков в секунду.</p>
+    </section>
+
+    <section id="watch" class="article" aria-labelledby="watch-title">
+      <h2 id="watch-title">Что смотреть в результатах</h2>
+      <ul>
+        <li>Доля успешных звонков (ASR) и коды отказов: 503 и 486 под нагрузкой означают разные проблемы.</li>
+        <li>Время установления соединения и задержка до первого 18x (PDD) по перцентилям, а не по среднему.</li>
+        <li>Слышимость (<code>rtp_audio_heard</code>), потери RTP и джиттер по плечам звонка.</li>
+        <li>Качество звука по эталонной фразе на выборке звонков: провалы и обрезанное первое слово часто появляются раньше отказов.</li>
+        <li>Загрузку самого генератора: если упёрся он, результат ничего не говорит об АТС. Дашборд xk6-sip показывает CPU, память и трафик генератора рядом с метриками звонков.</li>
+      </ul>
+      <p>Разбор на Хабре: <a href="https://habr.com/ru/articles/1086950/">как проверить, что после обновления АТС люди слышат друг друга</a>.
+      Инструмент: <a href="https://github.com/Dmitry-Fedotov-Dev/xk6-sip">xk6-sip на GitHub</a>, сравнение с SIPp: <a href="/sipp-vs-xk6-sip/">SIPp или xk6-sip</a>.</p>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Частые вопросы</h2>
+        <details>
+          <summary>Подходит ли это для FreePBX и других АТС на Asterisk?</summary>
+          <p>Да. FreePBX и похожие системы работают поверх Asterisk, тестовые абоненты и диалплан для них заводятся через их интерфейс, а лимиты те же, что у Asterisk.</p>
+        </details>
+        <details>
+          <summary>А Kamailio и OpenSIPS?</summary>
+          <p>Да, как SIP-прокси перед АТС. Если медиа через прокси не идёт и нужна только сигнальная ёмкость, иногда хватает SIPp. Если важно, что звонки за прокси проходят со звуком, нужен xk6-sip.</p>
+        </details>
+        <details>
+          <summary>Какие кодеки поддерживаются?</summary>
+          <p>xk6-sip отправляет и принимает звук в G.711 (PCMU и PCMA), поверх UDP. Нагрузку на транскодинг в другие кодеки оцениваем отдельно.</p>
+        </details>
+        <details>
+          <summary>Можно ли тестировать рабочую АТС?</summary>
+          <p>Лучше тестовый стенд или отдельный тенант. Если его нет, нагрузку подаём в окна низкой активности, с ограниченной интенсивностью и тестовыми номерами, а внешних операторов заменяем заглушками.</p>
+        </details>
+      <p class="muted" style="margin-top:32px">Другие направления: <a href="/sip-voip/">Нагрузочное тестирование SIP/VoIP и АТС</a> · <a href="/sipp-vs-xk6-sip/">SIPp или xk6-sip</a> · <a href="/#services">все услуги</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Контакты</h2>
+    <p class="muted">Если нужно проверить Asterisk или FreeSWITCH под нагрузкой, напишите в Telegram, обсудим задачу.</p>
+    <ul class="links">
+      <li><a href="https://t.me/how_many_roads">Telegram</a></li>
+      <li><a href="https://github.com/Dmitry-Fedotov-Dev">GitHub</a></li>
+      <li><a href="https://habr.com/ru/users/fedotov-dev/">Хабр</a></li>
+      <li><a href="https://www.linkedin.com/in/dmitry-fedotov-2688371b2/">LinkedIn</a></li>
+      <li><a href="mailto:dmitry.fedotov.dev@gmail.com">dmitry.fedotov.dev@gmail.com</a></li>
+    </ul>
+    <small>© 2026 Дмитрий Федотов · <a href="/">Главная</a></small>
+  </div>
+</footer>
+</body>
+</html>

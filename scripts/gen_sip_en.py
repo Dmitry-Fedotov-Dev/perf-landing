@@ -68,7 +68,9 @@ build(sys.argv[1], lang="en", key="sip", crumb="SIP/VoIP",
       tool_html=(f'      <p><a href="{GH}/xk6-sip"><code>xk6-sip</code></a> is listed in the official Grafana k6 '
                  "extension registry. Each k6 virtual user drives real SIP subscribers: they register, call each "
                  "other through the system under test and check what arrives on the other side. More in the "
-                 f'<a href="{GRAFANA_POST}">announcement on Grafana Community</a>.</p>'),
+                 f'<a href="{GRAFANA_POST}">announcement on Grafana Community</a>.</p>\n'
+                 '      <p>More: <a href="/en/sipp-vs-xk6-sip/">SIPp vs xk6-sip</a> and '
+                 '<a href="/en/asterisk-freeswitch-load-testing/">Asterisk and FreeSWITCH load testing</a>.</p>'),
       articles=ARTICLES, faq=FAQ,
       service_name="SIP/VoIP and PBX load testing",
       service_type="Telephony load and functional testing",

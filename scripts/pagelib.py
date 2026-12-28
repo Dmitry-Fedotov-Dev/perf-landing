@@ -34,8 +34,14 @@ PAGES = {
               "en": ("/en/monitoring-prometheus-grafana/", "Monitoring with Prometheus and Grafana")},
     "scale": {"ru": ("/podgotovka-k-masshtabirovaniyu/", "Подготовка к масштабированию"),
               "en": ("/en/scalability-testing/", "Scalability testing")},
+    "sipp":  {"ru": ("/sipp-vs-xk6-sip/", "SIPp или xk6-sip"),
+              "en": ("/en/sipp-vs-xk6-sip/", "SIPp vs xk6-sip")},
+    "pbx":   {"ru": ("/nagruzochnoe-testirovanie-asterisk-freeswitch/", "Нагрузочное тестирование Asterisk и FreeSWITCH"),
+              "en": ("/en/asterisk-freeswitch-load-testing/", "Asterisk and FreeSWITCH load testing")},
 }
 SERVICE_KEYS = ["audit", "k6", "sip", "mon", "scale"]
+# Статьи о телефонии: ссылки между собой и со страницы SIP/VoIP.
+SIP_ARTICLE_KEYS = ["sipp", "pbx"]
 
 UI = {
     "ru": {
@@ -123,6 +129,16 @@ p{margin:0 0 16px}
 code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
 .articles{margin:16px 0 0;padding-left:1.2em}
 .articles li{padding:4px 0}
+.tbl{overflow-x:auto;margin:8px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--line);font-weight:600}
+tbody th{font-weight:600;width:24%}
+@media (max-width:560px){table{font-size:14px}th,td{padding:8px 6px}}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;border:0;padding:0;font-size:14px;line-height:1.55}
+.article h3{margin:28px 0 10px}
+.article ul{padding-left:1.2em;margin:0 0 16px}.article li{padding:3px 0}
 .crumbs{font-size:15px;color:var(--muted);margin:0 0 20px}.crumbs a{color:var(--muted)}
 details{border-bottom:1px solid var(--line)}
 details:first-of-type{border-top:1px solid var(--line)}
@@ -401,3 +417,63 @@ def build_home(site, *, lang, title, desc, og_title, h1, lead, secondary, servic
 </main>
 """ + footer(lang, footer_note, with_home_link=False)
     write(site, "home", lang, page)
+
+
+def build_article(site, *, lang, key, crumb, title, desc, h1, lead, sections, faq, published, modified,
+                  footer_note, about):
+    """Статья: вводный блок, секции [(id, заголовок, html)], FAQ. about: тема для schema.org (строки)."""
+    t = UI[lang]
+    home = f"{U}{url('home', lang)}"
+    page_url = f"{U}{url(key, lang)}"
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebPage", "@id": f"{page_url}#webpage", "url": page_url, "name": title,
+             "description": desc, "inLanguage": lang,
+             "isPartOf": {"@id": f"{home}#website"}, "breadcrumb": {"@id": f"{page_url}#breadcrumbs"},
+             "mainEntity": {"@id": f"{page_url}#article"}},
+            {"@type": "BreadcrumbList", "@id": f"{page_url}#breadcrumbs", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": PAGES["home"][lang][1], "item": home},
+                {"@type": "ListItem", "position": 2, "name": PAGES["sip"][lang][1], "item": f"{U}{url('sip', lang)}"},
+                {"@type": "ListItem", "position": 3, "name": h1, "item": page_url}]},
+            {"@type": "TechArticle", "@id": f"{page_url}#article", "headline": h1, "description": desc,
+             "inLanguage": lang, "url": page_url, "image": f"{U}{t['og_image']}",
+             "datePublished": published, "dateModified": modified,
+             "author": {"@id": f"{U}/#person"}, "publisher": {"@id": f"{U}/#person"},
+             "about": [{"@type": "Thing", "name": a} for a in about]},
+            faq_ld(page_url, faq),
+        ],
+    }
+    body = "\n\n".join(
+        f'    <section id="{sid}" class="article" aria-labelledby="{sid}-title">\n'
+        f'      <h2 id="{sid}-title">{e(h)}</h2>\n{html_}\n    </section>'
+        for sid, h, html_ in sections)
+    related = " · ".join(f'<a href="{url(k, lang)}">{e(PAGES[k][lang][1])}</a>'
+                         for k in ["sip"] + SIP_ARTICLE_KEYS if k != key)
+    cta_label, cta_href = t["cta"]
+    sip_label = PAGES["sip"][lang][1]
+    page = head(lang, key, title, desc, h1, ld).replace('<meta property="og:type" content="website">',
+                                                          '<meta property="og:type" content="article">') + f"""
+<main id="main">
+  <div class="wrap">
+    <section aria-labelledby="hero-title">
+      <nav class="crumbs" aria-label="{e(t['nav'])}"><a href="{url('home', lang)}">{e(PAGES['home'][lang][1])}</a> / <a href="{url('sip', lang)}">SIP/VoIP</a> / {e(crumb)}</nav>
+      <h1 id="hero-title">{e(h1)}</h1>
+      <p class="lead">{e(lead)}</p>
+      <div class="actions">
+        <a class="btn" href="{cta_href}">{e(cta_label)}</a>
+        <a href="{url('sip', lang)}">{e(sip_label)}</a>
+      </div>
+    </section>
+
+{body}
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">{e(t['faq'])}</h2>
+{faq_html(faq)}
+      <p class="muted" style="margin-top:32px">{e(t['related'])}: {related} · <a href="{url('home', lang)}#services">{e(t['all'])}</a>.</p>
+    </section>
+  </div>
+</main>
+""" + footer(lang, footer_note)
+    write(site, key, lang, page)

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asterisk and FreeSWITCH Load Testing | Dmitry Fedotov</title>
+<meta name="description" content="How to prepare Asterisk or FreeSWITCH for a load test, which limits are hit first and what to watch during a run. Calls with audio through Grafana k6 and xk6-sip.">
+<meta name="author" content="Dmitry Fedotov">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/">
+<link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/">
+<link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/">
+<link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png?v=2" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:site_name" content="Dmitry Fedotov, Performance Engineer">
+<meta property="og:url" content="https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/">
+<meta property="og:title" content="Asterisk and FreeSWITCH load testing">
+<meta property="og:description" content="How to prepare Asterisk or FreeSWITCH for a load test, which limits are hit first and what to watch during a run. Calls with audio through Grafana k6 and xk6-sip.">
+<meta property="og:image" content="https://fedotov.openline.one/og-image-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dmitry Fedotov: performance audits and load testing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Asterisk and FreeSWITCH load testing">
+<meta name="twitter:description" content="How to prepare Asterisk or FreeSWITCH for a load test, which limits are hit first and what to watch during a run. Calls with audio through Grafana k6 and xk6-sip.">
+<meta name="twitter:image" content="https://fedotov.openline.one/og-image-en.png">
+<meta name="twitter:image:alt" content="Dmitry Fedotov: performance audits and load testing">
+<!-- Schema.org. FAQPage answers match the visible text in #faq. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/#webpage",
+      "url": "https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/",
+      "name": "Asterisk and FreeSWITCH Load Testing | Dmitry Fedotov",
+      "description": "How to prepare Asterisk or FreeSWITCH for a load test, which limits are hit first and what to watch during a run. Calls with audio through Grafana k6 and xk6-sip.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://fedotov.openline.one/en/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/#breadcrumbs"
+      },
+      "mainEntity": {
+        "@id": "https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fedotov.openline.one/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SIP/VoIP and PBX load testing",
+          "item": "https://fedotov.openline.one/en/sip-voip-load-testing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Asterisk and FreeSWITCH load testing",
+          "item": "https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/#article",
+      "headline": "Asterisk and FreeSWITCH load testing",
+      "description": "How to prepare Asterisk or FreeSWITCH for a load test, which limits are hit first and what to watch during a run. Calls with audio through Grafana k6 and xk6-sip.",
+      "inLanguage": "en",
+      "url": "https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/",
+      "image": "https://fedotov.openline.one/og-image-en.png",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@id": "https://fedotov.openline.one/#person"
+      },
+      "publisher": {
+        "@id": "https://fedotov.openline.one/#person"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Asterisk"
+        },
+        {
+          "@type": "Thing",
+          "name": "FreeSWITCH"
+        },
+        {
+          "@type": "Thing",
+          "name": "Load testing"
+        },
+        {
+          "@type": "Thing",
+          "name": "SIP"
+        },
+        {
+          "@type": "Thing",
+          "name": "VoIP"
+        },
+        {
+          "@type": "Thing",
+          "name": "xk6-sip"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does this work for FreePBX and other Asterisk-based PBXs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. FreePBX and similar systems run on top of Asterisk: test subscribers and the dialplan are set up through their interface, and the limits are the same as in Asterisk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about Kamailio and OpenSIPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, as SIP proxies in front of a PBX. If media doesn't pass through the proxy and only signaling capacity matters, SIPp is sometimes enough. If you need to know that calls behind the proxy carry audio, use xk6-sip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which codecs are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "xk6-sip sends and receives audio in G.711 (PCMU and PCMA) over UDP. Transcoding load to other codecs is assessed separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we test a production PBX?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A staging environment or a separate tenant is best. Without one, load is applied during off-peak hours with limited intensity and test numbers, and external carriers are replaced with mocks."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#fff;--soft:#FAFAFA;--text:#111827;--muted:#4B5563;--line:#E5E7EB;--accent:#1D4ED8;--accent-hover:#1E40AF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-hover)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--bg);padding:8px 12px;z-index:1}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.name{font-weight:600;color:var(--text);text-decoration:none;line-height:1.3}
+.name span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.hnav{display:flex;align-items:center;gap:20px;font-size:15px;white-space:nowrap}
+.hnav .lang{color:var(--muted)}
+main section{padding:96px 0;border-bottom:1px solid var(--line)}
+main section:last-child{border-bottom:0}
+h1,h2,h3{line-height:1.25;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,5vw,42px);font-weight:650}
+h2{font-size:26px;font-weight:600;margin-bottom:32px}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 16px}
+.lead{font-size:19px;color:var(--muted);margin:24px 0 36px;max-width:60ch}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:6px}
+.btn:hover{background:var(--accent-hover);color:#fff}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list>li{padding:28px 0;border-bottom:1px solid var(--line)}
+.list h3{margin-bottom:8px}
+.list h3 a.plain{color:var(--text);text-decoration:none}.list h3 a.plain:hover{color:var(--accent);text-decoration:underline}
+.list p{color:var(--muted);margin:0}
+.list p.result{color:var(--text);margin-top:10px}
+.num{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:400}
+.steps{margin:0;padding-left:1.4em}
+.steps li{padding:6px 0 6px 6px}
+.steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oss h3{margin:0 0 14px}
+.oss p{margin:0 0 10px}.oss p:last-child{margin:0}
+code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
+.articles{margin:16px 0 0;padding-left:1.2em}
+.articles li{padding:4px 0}
+.tbl{overflow-x:auto;margin:8px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--line);font-weight:600}
+tbody th{font-weight:600;width:24%}
+@media (max-width:560px){table{font-size:14px}th,td{padding:8px 6px}}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;border:0;padding:0;font-size:14px;line-height:1.55}
+.article h3{margin:28px 0 10px}
+.article ul{padding-left:1.2em;margin:0 0 16px}.article li{padding:3px 0}
+.crumbs{font-size:15px;color:var(--muted);margin:0 0 20px}.crumbs a{color:var(--muted)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 32px 22px 0;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:20px;color:var(--muted);font-weight:400;font-size:20px}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:0 0 24px}
+footer{background:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{padding-top:80px;padding-bottom:80px}
+footer h2{margin-bottom:16px}
+footer .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin:28px 0 0;padding:0;list-style:none}
+footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 16px}main section{padding:72px 0}.lead{font-size:17px}header .name span{display:none}.hnav{gap:14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="name" href="/en/">Dmitry Fedotov<span>Performance Engineer / SRE</span></a>
+    <nav class="hnav" aria-label="Language">
+      <a class="lang" href="/nagruzochnoe-testirovanie-asterisk-freeswitch/" hreflang="ru" lang="ru">Русский</a>
+      <a href="mailto:dmitry.fedotov.dev@gmail.com">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section aria-labelledby="hero-title">
+      <nav class="crumbs" aria-label="Breadcrumbs"><a href="/en/">Home</a> / <a href="/en/sip-voip-load-testing/">SIP/VoIP</a> / Asterisk and FreeSWITCH</nav>
+      <h1 id="hero-title">Asterisk and FreeSWITCH load testing</h1>
+      <p class="lead">How to prepare Asterisk or FreeSWITCH for a load test, which limits are hit first and what to watch on the PBX side during a run. I drive calls with xk6-sip: subscribers register, call each other through the PBX and check that they hear the other party.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:dmitry.fedotov.dev@gmail.com">Discuss your project</a>
+        <a href="/en/sip-voip-load-testing/">SIP/VoIP and PBX load testing</a>
+      </div>
+    </section>
+
+    <section id="prepare" class="article" aria-labelledby="prepare-title">
+      <h2 id="prepare-title">Preparing the test environment</h2>
+      <ul>
+        <li>Test subscribers: PJSIP endpoints in Asterisk or users in the FreeSWITCH directory. For xk6-sip, their list with passwords and numbers goes into a CSV file.</li>
+        <li>A separate dialplan context with test numbers and no route to carriers, so you don't pay for test traffic.</li>
+        <li>G.711 (PCMU or PCMA) on both sides. If production calls are transcoded to G.729 or Opus, that load is assessed separately: transcoding takes a noticeable share of CPU.</li>
+        <li>PBX and server metrics (CPU per core, memory, network, channel count) go to the same Prometheus as the test metrics, so both are on one timeline.</li>
+      </ul>
+    </section>
+
+    <section id="asterisk" class="article" aria-labelledby="asterisk-title">
+      <h2 id="asterisk-title">Asterisk: what hits the limit first</h2>
+      <ul>
+        <li>The RTP port range in <code>rtp.conf</code> (<code>rtpstart</code>, <code>rtpend</code>). Every call leg needs a port, and when they run out the call connects with no audio. In the test this shows as a drop in <code>rtp_audio_heard</code> while the call success rate stays normal.</li>
+        <li><code>maxcalls</code> and <code>maxload</code> in <code>asterisk.conf</code>: when set, Asterisk rejects calls above them.</li>
+        <li>The process open file limit (<code>LimitNOFILE</code> in systemd or <code>ulimit -n</code>).</li>
+        <li>Taskprocessor queues: overflow warnings in the log and <code>core show taskprocessors</code> show that PJSIP or the dialplan can't keep up with events.</li>
+        <li>Heavy dialplan operations: database lookups, AGI, and call recording to a slow disk.</li>
+      </ul>
+      <p>During a run: <code>core show channels count</code> for active channels and calls, and the log for warnings and errors.</p>
+    </section>
+
+    <section id="freeswitch" class="article" aria-labelledby="freeswitch-title">
+      <h2 id="freeswitch-title">FreeSWITCH: what hits the limit first</h2>
+      <ul>
+        <li><code>max-sessions</code> and <code>sessions-per-second</code> in <code>switch.conf.xml</code>. Tests often hit the stock values (1,000 sessions and 30 per second) before they hit the hardware.</li>
+        <li>The RTP port range (<code>rtp-start-port</code>, <code>rtp-end-port</code>), with the same symptom as in Asterisk: the call is up, the audio isn't.</li>
+        <li>The process open file limit and thread count.</li>
+        <li>Lua scripts or ESL applications that handle every call: under load their latency turns into longer call setup times.</li>
+      </ul>
+      <p>During a run: <code>fs_cli -x "show calls count"</code> and <code>fs_cli -x status</code>, which shows current and peak sessions and the session rate.</p>
+    </section>
+
+    <section id="load" class="article" aria-labelledby="load-title">
+      <h2 id="load-title">How to apply load</h2>
+      <p>Raise the load in steps and hold each step for a few minutes to see where call setup time grows and failures begin. In an xk6-sip scenario one virtual user drives one call at a time, so the VU count roughly equals the number of concurrent calls.</p>
+<pre><code>export const options = {
+  scenarios: {
+    calls: {
+      executor: 'ramping-vus',
+      stages: [
+        { target: 100, duration: '5m' },
+        { target: 100, duration: '10m' },
+        { target: 300, duration: '5m' },
+        { target: 300, duration: '10m' },
+      ],
+    },
+  },
+  thresholds: {
+    sip_call_success: ['rate&gt;0.99'],
+    sip_call_setup_time: ['p(95)&lt;500'],
+    rtp_audio_heard: ['rate&gt;0.99'], // no one-way audio
+  },
+};</code></pre>
+      <p>If the call rate matters more than the number of concurrent calls in production, step by CPS instead: shorter hold time, more calls per second.</p>
+    </section>
+
+    <section id="watch" class="article" aria-labelledby="watch-title">
+      <h2 id="watch-title">What to look at in the results</h2>
+      <ul>
+        <li>Call success rate (ASR) and failure codes: 503 and 486 under load point to different problems.</li>
+        <li>Call setup time and post-dial delay (PDD) as percentiles, not averages.</li>
+        <li>Audio presence (<code>rtp_audio_heard</code>), RTP loss and jitter per call leg.</li>
+        <li>Voice quality against a reference phrase on a sample of calls: drop-outs and a clipped first word often appear before call failures.</li>
+        <li>The load generator itself: if it is saturated, the result says nothing about the PBX. The xk6-sip dashboard shows generator CPU, memory and traffic next to call metrics.</li>
+      </ul>
+      <p>Tool: <a href="https://github.com/Dmitry-Fedotov-Dev/xk6-sip">xk6-sip on GitHub</a>. Comparison with SIPp: <a href="/en/sipp-vs-xk6-sip/">SIPp vs xk6-sip</a>.</p>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>Does this work for FreePBX and other Asterisk-based PBXs?</summary>
+          <p>Yes. FreePBX and similar systems run on top of Asterisk: test subscribers and the dialplan are set up through their interface, and the limits are the same as in Asterisk.</p>
+        </details>
+        <details>
+          <summary>What about Kamailio and OpenSIPS?</summary>
+          <p>Yes, as SIP proxies in front of a PBX. If media doesn&#x27;t pass through the proxy and only signaling capacity matters, SIPp is sometimes enough. If you need to know that calls behind the proxy carry audio, use xk6-sip.</p>
+        </details>
+        <details>
+          <summary>Which codecs are supported?</summary>
+          <p>xk6-sip sends and receives audio in G.711 (PCMU and PCMA) over UDP. Transcoding load to other codecs is assessed separately.</p>
+        </details>
+        <details>
+          <summary>Can we test a production PBX?</summary>
+          <p>A staging environment or a separate tenant is best. Without one, load is applied during off-peak hours with limited intensity and test numbers, and external carriers are replaced with mocks.</p>
+        </details>
+      <p class="muted" style="margin-top:32px">Other services: <a href="/en/sip-voip-load-testing/">SIP/VoIP and PBX load testing</a> · <a href="/en/sipp-vs-xk6-sip/">SIPp vs xk6-sip</a> · <a href="/en/#services">all services</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="muted">If you need to load test Asterisk or FreeSWITCH, email me and we&#x27;ll discuss your project.</p>
+    <ul class="links">
+      <li><a href="mailto:dmitry.fedotov.dev@gmail.com">dmitry.fedotov.dev@gmail.com</a></li>
+      <li><a href="https://t.me/how_many_roads">Telegram</a></li>
+      <li><a href="https://github.com/Dmitry-Fedotov-Dev">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/dmitry-fedotov-2688371b2/">LinkedIn</a></li>
+    </ul>
+    <small>© 2026 Dmitry Fedotov · <a href="/en/">Home</a></small>
+  </div>
+</footer>
+</body>
+</html>

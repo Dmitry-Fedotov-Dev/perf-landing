@@ -67,7 +67,9 @@ build(sys.argv[1], lang="ru", key="sip", crumb="SIP/VoIP", title=TITLE, desc=DES
       tool_html=(f'      <p><a href="{GH}/xk6-sip"><code>xk6-sip</code></a> опубликован в официальном реестре '
                  "расширений Grafana k6. Каждый виртуальный пользователь k6 управляет настоящими SIP-абонентами: "
                  "они регистрируются, звонят друг другу через тестируемую систему и проверяют, что пришло "
-                 "на другой стороне.</p>"),
+                 "на другой стороне.</p>\n"
+                 '      <p>Подробнее: <a href="/sipp-vs-xk6-sip/">SIPp или xk6-sip</a> и '
+                 '<a href="/nagruzochnoe-testirovanie-asterisk-freeswitch/">нагрузочное тестирование Asterisk и FreeSWITCH</a>.</p>'),
       articles=ARTICLES, faq=FAQ,
       service_name="Нагрузочное тестирование SIP/VoIP и АТС",
       service_type="Нагрузочное и функциональное тестирование телефонии",
