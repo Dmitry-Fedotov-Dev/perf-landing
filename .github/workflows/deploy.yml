@@ -28,9 +28,34 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # для IndexNow: какие страницы изменились в этом push
       # tests, lint, build checks go here — the server builds the release itself
       - uses: Dmitry-Fedotov-Dev/cd@v1
         with:
           server: ${{ vars.CD_SERVER }}
           project: fedotov
           action: ${{ inputs.action || 'deploy' }}
+      # После выкладки сообщаем Яндексу и Bing (IndexNow) о новых и изменённых страницах.
+      # Ключ лежит в site/<ключ>.txt. Ошибка отправки деплой не ломает.
+      - name: IndexNow
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+          SITE: https://fedotov.openline.one
+          KEY: 5b6b783986a075d3e53e596ba3f9a7a4
+        run: |
+          if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            files=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'site/index.html' 'site/**/index.html')
+          else
+            files=$(git ls-files 'site/index.html' 'site/**/index.html')
+          fi
+          urls=$(printf '%s\n' $files | sed -e 's#^site/##' -e 's#index\.html$##' -e "s#^#$SITE/#")
+          if [ -z "$files" ]; then echo "страницы не менялись"; exit 0; fi
+          echo "$urls"
+          jq -n --arg host "${SITE#https://}" --arg key "$KEY" --arg loc "$SITE/$KEY.txt" \
+            --argjson list "$(printf '%s\n' $urls | jq -R . | jq -s .)" \
+            '{host:$host,key:$key,keyLocation:$loc,urlList:$list}' |
+          curl -sS -o /dev/null -w "IndexNow: HTTP %{http_code}\n" -X POST https://yandex.com/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data-binary @-
