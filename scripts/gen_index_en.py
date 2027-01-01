@@ -105,7 +105,7 @@ build_home(
     sys.argv[1], lang="en", title=TITLE, desc=DESC,
     og_title="Performance audits, monitoring setup and load testing",
     h1="Performance audits, monitoring setup and load testing automation",
-    lead=LEAD, secondary=("Open source on GitHub", GH),
+    lead=LEAD,
     services_title="How I can help",
     services=SERVICES,
     result_label="Deliverable:",

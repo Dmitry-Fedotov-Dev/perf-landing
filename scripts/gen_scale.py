@@ -48,7 +48,6 @@ FAQ = [
 
 build(sys.argv[1], lang="ru", key="scale", crumb="Подготовка к масштабированию",
       title=TITLE, desc=DESC, h1=H1, lead=LEAD,
-      secondary=("Статьи на Хабре", HABR),
       checks_title="Что делаю", checks=CHECKS, results=RESULTS,
       tool_title="Подход",
       tool_html=("      <p>Масштабируемость проверяется замером: увеличиваем ресурсы, повторяем тест и смотрим, "

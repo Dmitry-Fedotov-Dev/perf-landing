@@ -54,7 +54,6 @@ FAQ = [
 
 build(sys.argv[1], lang="en", key="audit", crumb="Performance audit",
       title=TITLE, desc=DESC, h1=H1, lead=LEAD,
-      secondary=("Open source on GitHub", GH),
       checks_title="What I look at", checks=CHECKS, results=RESULTS,
       tool_title="Approach",
       tool_html=("      <p>An audit answers three questions: where the real limit of the system is, what hits "

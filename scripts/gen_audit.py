@@ -55,7 +55,6 @@ FAQ = [
 
 build(sys.argv[1], lang="ru", key="audit", crumb="Аудит производительности",
       title=TITLE, desc=DESC, h1=H1, lead=LEAD,
-      secondary=("Статьи на Хабре", HABR),
       checks_title="Что смотрю", checks=CHECKS, results=RESULTS,
       tool_title="Подход",
       tool_html=("      <p>Аудит отвечает на три вопроса: где реальный предел системы, что упирается "

@@ -62,7 +62,6 @@ FAQ = [
 
 build(sys.argv[1], lang="en", key="sip", crumb="SIP/VoIP",
       title=TITLE, desc=DESC, h1=H1, lead=LEAD,
-      secondary=("xk6-sip on GitHub", f"{GH}/xk6-sip"),
       checks_title="What gets tested", checks=CHECKS, results=RESULTS,
       tool_title="The tool",
       tool_html=(f'      <p><a href="{GH}/xk6-sip"><code>xk6-sip</code></a> is listed in the official Grafana k6 '

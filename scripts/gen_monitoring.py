@@ -54,7 +54,6 @@ FAQ = [
 
 build(sys.argv[1], lang="ru", key="mon", crumb="Мониторинг",
       title=TITLE, desc=DESC, h1=H1, lead=LEAD,
-      secondary=("Статьи на Хабре", HABR),
       checks_title="Что настраиваю", checks=CHECKS, results=RESULTS,
       tool_title="Подход",
       tool_html=("      <p>Хороший мониторинг отвечает на вопрос «что сломалось и где», а не показывает "

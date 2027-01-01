@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study: 3.5x Less CPU Under Load | Dmitry Fedotov</title>
+<meta name="description" content="How load testing found the limit of a streaming service on 2 vCPUs: 2.4% audio loss at 2,000 listeners. After two changes the loss is gone and CPU at 950 listeners is 3.5x lower.">
+<meta name="author" content="Dmitry Fedotov">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://fedotov.openline.one/en/case-study-streaming-cpu/">
+<link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/keys-optimizaciya-pod-nagruzkoj/">
+<link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/case-study-streaming-cpu/">
+<link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/case-study-streaming-cpu/">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png?v=2" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:site_name" content="Dmitry Fedotov, Performance Engineer">
+<meta property="og:url" content="https://fedotov.openline.one/en/case-study-streaming-cpu/">
+<meta property="og:title" content="Case study: 3.5x less CPU on a streaming service">
+<meta property="og:description" content="How load testing found the limit of a streaming service on 2 vCPUs: 2.4% audio loss at 2,000 listeners. After two changes the loss is gone and CPU at 950 listeners is 3.5x lower.">
+<meta property="og:image" content="https://fedotov.openline.one/og-image-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dmitry Fedotov: performance audits and load testing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Case study: 3.5x less CPU on a streaming service">
+<meta name="twitter:description" content="How load testing found the limit of a streaming service on 2 vCPUs: 2.4% audio loss at 2,000 listeners. After two changes the loss is gone and CPU at 950 listeners is 3.5x lower.">
+<meta name="twitter:image" content="https://fedotov.openline.one/og-image-en.png">
+<meta name="twitter:image:alt" content="Dmitry Fedotov: performance audits and load testing">
+<!-- Schema.org. FAQPage answers match the visible text in #faq. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://fedotov.openline.one/en/case-study-streaming-cpu/#webpage",
+      "url": "https://fedotov.openline.one/en/case-study-streaming-cpu/",
+      "name": "Case Study: 3.5x Less CPU Under Load | Dmitry Fedotov",
+      "description": "How load testing found the limit of a streaming service on 2 vCPUs: 2.4% audio loss at 2,000 listeners. After two changes the loss is gone and CPU at 950 listeners is 3.5x lower.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://fedotov.openline.one/en/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://fedotov.openline.one/en/case-study-streaming-cpu/#breadcrumbs"
+      },
+      "mainEntity": {
+        "@id": "https://fedotov.openline.one/en/case-study-streaming-cpu/#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://fedotov.openline.one/en/case-study-streaming-cpu/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fedotov.openline.one/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Performance audit",
+          "item": "https://fedotov.openline.one/en/performance-audit/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Case study: 3.5x less CPU on a streaming service",
+          "item": "https://fedotov.openline.one/en/case-study-streaming-cpu/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://fedotov.openline.one/en/case-study-streaming-cpu/#article",
+      "headline": "Case study: 3.5x less CPU on a streaming service",
+      "description": "How load testing found the limit of a streaming service on 2 vCPUs: 2.4% audio loss at 2,000 listeners. After two changes the loss is gone and CPU at 950 listeners is 3.5x lower.",
+      "inLanguage": "en",
+      "url": "https://fedotov.openline.one/en/case-study-streaming-cpu/",
+      "image": "https://fedotov.openline.one/og-image-en.png",
+      "datePublished": "2027-01-01",
+      "dateModified": "2027-01-01",
+      "author": {
+        "@id": "https://fedotov.openline.one/#person"
+      },
+      "publisher": {
+        "@id": "https://fedotov.openline.one/#person"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Load testing"
+        },
+        {
+          "@type": "Thing",
+          "name": "Performance optimization"
+        },
+        {
+          "@type": "Thing",
+          "name": "WebSocket"
+        },
+        {
+          "@type": "Thing",
+          "name": "Go"
+        },
+        {
+          "@type": "Thing",
+          "name": "Caddy"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://fedotov.openline.one/en/case-study-streaming-cpu/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can we expect the same result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I can't promise a figure in advance: it depends on what hits its limit first. That is why measurement comes first, then a plan of changes with the expected effect, and only then a decision on what to do."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is this your own project and not a client's?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because it can be shown in full, with the code and the raw measurements. I don't publish client data without permission."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#fff;--soft:#FAFAFA;--text:#111827;--muted:#4B5563;--line:#E5E7EB;--accent:#1D4ED8;--accent-hover:#1E40AF}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent-hover)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--bg);padding:8px 12px;z-index:1}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.name{font-weight:600;color:var(--text);text-decoration:none;line-height:1.3}
+.name span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.hnav{display:flex;align-items:center;gap:20px;font-size:15px;white-space:nowrap}
+.hnav .lang{color:var(--muted)}
+main section{padding:96px 0;border-bottom:1px solid var(--line)}
+main section:last-child{border-bottom:0}
+h1,h2,h3{line-height:1.25;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,5vw,42px);font-weight:650}
+h2{font-size:26px;font-weight:600;margin-bottom:32px}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 16px}
+.lead{font-size:19px;color:var(--muted);margin:24px 0 36px;max-width:60ch}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:6px}
+.btn:hover{background:var(--accent-hover);color:#fff}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list>li{padding:28px 0;border-bottom:1px solid var(--line)}
+.list h3{margin-bottom:8px}
+.list h3 a.plain{color:var(--text);text-decoration:none}.list h3 a.plain:hover{color:var(--accent);text-decoration:underline}
+.list p{color:var(--muted);margin:0}
+.list p.result{color:var(--text);margin-top:10px}
+.num{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:10px;font-weight:400}
+.steps{margin:0;padding-left:1.4em}
+.steps li{padding:6px 0 6px 6px}
+.steps li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.oss{margin:32px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.oss h3{margin:0 0 14px}
+.oss p{margin:0 0 10px}.oss p:last-child{margin:0}
+code{font:15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 5px}
+.articles{margin:16px 0 0;padding-left:1.2em}
+.articles li{padding:4px 0}
+.tbl{overflow-x:auto;margin:8px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--line);font-weight:600}
+tbody th{font-weight:600;width:24%}
+@media (max-width:560px){table{font-size:14px}th,td{padding:8px 6px}}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre code{background:none;border:0;padding:0;font-size:14px;line-height:1.55}
+.article h3{margin:28px 0 10px}
+.article ul{padding-left:1.2em;margin:0 0 16px}.article li{padding:3px 0}
+.crumbs{font-size:15px;color:var(--muted);margin:0 0 20px}.crumbs a{color:var(--muted)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 32px 22px 0;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:20px;color:var(--muted);font-weight:400;font-size:20px}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:0 0 24px}
+footer{background:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{padding-top:80px;padding-bottom:80px}
+footer h2{margin-bottom:16px}
+footer .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin:28px 0 0;padding:0;list-style:none}
+footer small{display:block;margin-top:48px;color:var(--muted);font-size:14px}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 16px}main section{padding:72px 0}.lead{font-size:17px}header .name span{display:none}.hnav{gap:14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="name" href="/en/">Dmitry Fedotov<span>Performance Engineer / SRE</span></a>
+    <nav class="hnav" aria-label="Language">
+      <a class="lang" href="/keys-optimizaciya-pod-nagruzkoj/" hreflang="ru" lang="ru">Русский</a>
+      <a href="mailto:dmitry.fedotov.dev@gmail.com?subject=Website%20inquiry%3A%20Case%20study%3A%203.5x%20less%20CPU%20on%20a%20streaming%20service">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section aria-labelledby="hero-title">
+      <nav class="crumbs" aria-label="Breadcrumbs"><a href="/en/">Home</a> / <a href="/en/performance-audit/">Performance audit</a> / Case study</nav>
+      <h1 id="hero-title">Case study: 3.5x less CPU on a streaming service</h1>
+      <p class="lead">An internet radio service written in Go streams audio over WebSocket from a 2 vCPU server. A load test showed where it starts losing audio and where the CPU time goes. It is my own project, so the numbers, the method and the code are all public.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:dmitry.fedotov.dev@gmail.com?subject=Website%20inquiry%3A%20Case%20study%3A%203.5x%20less%20CPU%20on%20a%20streaming%20service">Discuss your project</a>
+        <a href="/en/performance-audit/">Performance audit</a>
+      </div>
+    </section>
+
+    <section id="result" class="article" aria-labelledby="result-title">
+      <h2 id="result-title">Result</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Metric</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><th>Service CPU, 950 listeners</th><td>1.31 cores</td><td>0.37 cores</td></tr>
+          <tr><th>Service CPU, 2,000 listeners</th><td>1.48 cores</td><td>0.64 cores</td></tr>
+          <tr><th>Audio loss, 2,000 listeners</th><td>2.4%</td><td>0%</td></tr>
+        </tbody>
+      </table></div>
+      <p>The server stayed the same: 2 vCPUs and 4 GB of memory. No new hardware was needed.</p>
+    </section>
+
+    <section id="problem" class="article" aria-labelledby="problem-title">
+      <h2 id="problem-title">The problem</h2>
+      <p>At 2,000 listeners audio started dropping out, although the server's dropped-frame counter stayed at zero. Frames were sent but arrived late: the CPU was fully loaded and the listener's buffer ran empty.</p>
+      <p>The server-side loss counter gave no warning. The problem showed up only when measured from the listener's side: the load generator checked every frame and calculated how much silence a person would have heard.</p>
+    </section>
+
+    <section id="cause" class="article" aria-labelledby="cause-title">
+      <h2 id="cause-title">What the measurements showed</h2>
+      <ul>
+        <li>At 950 listeners the Caddy reverse proxy used more CPU than the radio service itself: 0.75 cores versus 0.56.</li>
+        <li>Every audio frame was sent as a separate WebSocket message, and each one had to be forwarded and encrypted.</li>
+      </ul>
+    </section>
+
+    <section id="fix" class="article" aria-labelledby="fix-title">
+      <h2 id="fix-title">What I changed</h2>
+      <ol>
+        <li>Frames are sent in batches of five, one message per 100 ms of audio. CPU at 950 listeners fell from 1.31 to 0.79 cores.</li>
+        <li>The radio service encrypts audio connections itself, bypassing the proxy. CPU fell to 0.37 cores.</li>
+      </ol>
+      <p>I tested each change separately, with the same test on the same server, so the effect of each one is visible.</p>
+    </section>
+
+    <section id="limits" class="article" aria-labelledby="limits-title">
+      <h2 id="limits-title">Limits of the test</h2>
+      <p>The load generator ran on the same server, so service CPU was counted separately, per process. The test did not measure network throughput. The new version's limit was not reached: at 2,000 listeners the server was 57% busy, including the generator.</p>
+      <p>The full report with the method and the other measurements: <a href="https://github.com/Dmitry-Fedotov-Dev/kontakt/blob/main/LOAD_REPORT.md">LOAD_REPORT.md on GitHub</a> (in Russian). Clients get a report of the same kind: the system's limit, the cause, a plan of changes and a repeat measurement.</p>
+    </section>
+
+    <section id="brief" aria-labelledby="brief-title">
+      <h2 id="brief-title">What to send for an estimate</h2>
+      <p>A short message is enough. If you don&#x27;t know something, just say so and we&#x27;ll work it out in the consultation.</p>
+      <ul class="steps">
+        <li>What the system does and what it is built with.</li>
+        <li>What worries you: slow responses, failures at peak, expected growth or release checks.</li>
+        <li>Current load and the load you are preparing for: users, requests per second or calls.</li>
+        <li>Whether you have a test environment and monitoring.</li>
+        <li>When you need the result.</li>
+      </ul>
+      <p style="margin-top:28px"><a class="btn" href="mailto:dmitry.fedotov.dev@gmail.com?subject=Website%20inquiry%3A%20Case%20study%3A%203.5x%20less%20CPU%20on%20a%20streaming%20service">Discuss your project</a></p>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+        <details>
+          <summary>Can we expect the same result?</summary>
+          <p>I can&#x27;t promise a figure in advance: it depends on what hits its limit first. That is why measurement comes first, then a plan of changes with the expected effect, and only then a decision on what to do.</p>
+        </details>
+        <details>
+          <summary>Why is this your own project and not a client&#x27;s?</summary>
+          <p>Because it can be shown in full, with the code and the raw measurements. I don&#x27;t publish client data without permission.</p>
+        </details>
+      <p class="muted" style="margin-top:32px">Other services: <a href="/en/performance-audit/">Performance audit</a> · <a href="/en/load-testing-k6/">Load testing for websites and APIs</a> · <a href="/en/sip-voip-load-testing/">SIP/VoIP and PBX load testing</a> · <a href="/en/monitoring-prometheus-grafana/">Monitoring with Prometheus and Grafana</a> · <a href="/en/scalability-testing/">Scalability testing</a> · <a href="/en/#services">all services</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="muted">If your system is running out of CPU or dropping requests under load, email me and we&#x27;ll discuss it.</p>
+    <ul class="links">
+      <li><a href="mailto:dmitry.fedotov.dev@gmail.com">dmitry.fedotov.dev@gmail.com</a></li>
+      <li><a href="https://t.me/how_many_roads">Telegram</a></li>
+      <li><a href="https://github.com/Dmitry-Fedotov-Dev">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/dmitry-fedotov-2688371b2/">LinkedIn</a></li>
+    </ul>
+    <small>© 2026–2027 Dmitry Fedotov · <a href="/en/">Home</a></small>
+  </div>
+</footer>
+</body>
+</html>

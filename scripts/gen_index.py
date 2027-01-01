@@ -112,7 +112,7 @@ build_home(
     sys.argv[1], lang="ru", title=TITLE, desc=DESC,
     og_title="Аудит производительности, настройка мониторинга и нагрузочное тестирование",
     h1="Аудит производительности ИТ-систем, настройка мониторинга и автоматизация нагрузочного тестирования",
-    lead=LEAD, secondary=("Статьи на Хабре", HABR),
+    lead=LEAD,
     services_title="Чем я могу помочь",
     services=[(k, t, d, r) for k, (t, d, r) in zip(SERVICE_KEYS, SERVICES)],
     result_label="На выходе:",

@@ -53,7 +53,6 @@ FAQ = [
 
 build(sys.argv[1], lang="en", key="mon", crumb="Monitoring",
       title=TITLE, desc=DESC, h1=H1, lead=LEAD,
-      secondary=("Open source on GitHub", GH),
       checks_title="What I set up", checks=CHECKS, results=RESULTS,
       tool_title="Approach",
       tool_html=("      <p>Good monitoring answers “what broke and where” instead of showing a hundred "

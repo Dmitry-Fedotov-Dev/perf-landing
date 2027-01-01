@@ -9,6 +9,7 @@ FAQ и услуги в JSON-LD строятся из тех же списков,
 import html
 import json
 import os
+from urllib.parse import quote
 
 U = "__SITE_URL__"
 TG = "https://t.me/__TELEGRAM__"
@@ -38,6 +39,8 @@ PAGES = {
               "en": ("/en/sipp-vs-xk6-sip/", "SIPp vs xk6-sip")},
     "pbx":   {"ru": ("/nagruzochnoe-testirovanie-asterisk-freeswitch/", "Нагрузочное тестирование Asterisk и FreeSWITCH"),
               "en": ("/en/asterisk-freeswitch-load-testing/", "Asterisk and FreeSWITCH load testing")},
+    "case":  {"ru": ("/keys-optimizaciya-pod-nagruzkoj/", "Кейс: в 3,5 раза меньше CPU на потоковом сервисе"),
+              "en": ("/en/case-study-streaming-cpu/", "Case study: 3.5x less CPU on a streaming service")},
 }
 SERVICE_KEYS = ["audit", "k6", "sip", "mon", "scale"]
 # Статьи о телефонии: ссылки между собой и со страницы SIP/VoIP.
@@ -58,7 +61,16 @@ UI = {
         "faq": "Частые вопросы", "related": "Другие направления", "all": "все услуги",
         "contacts": "Контакты", "consult": "Первичная консультация",
         "links": [("Telegram", TG), ("GitHub", GH), ("Хабр", HABR), ("LinkedIn", LINKEDIN), (EMAIL, f"mailto:{EMAIL}")],
-        "copyright": "© 2026 Дмитрий Федотов",
+        "copyright": "© 2026–2027 Дмитрий Федотов",
+        "case_link": "Пример работы с цифрами",
+        "hello": "Здравствуйте! Пишу с сайта, страница «{}». Задача: ",
+        "brief_title": "Что прислать для оценки",
+        "brief_intro": "Хватит короткого сообщения. Если чего-то не знаете, так и напишите, разберёмся на консультации.",
+        "brief": ["Что за система и на чём она написана.",
+                  "Что беспокоит: тормозит, падает на пиках, ждёте роста или нужен контроль перед релизом.",
+                  "Нагрузка сейчас и та, к которой готовитесь: пользователи, запросы в секунду или звонки.",
+                  "Есть ли тестовый стенд и мониторинг.",
+                  "К какому сроку нужен результат."],
         "ld_comment": "Schema.org. Ответы FAQPage совпадают с видимым текстом в секции #faq.",
         "area": [{"@type": "Country", "name": n} for n in
                  ["Россия", "Кыргызстан", "Казахстан", "Беларусь", "Узбекистан", "Армения"]],
@@ -78,7 +90,16 @@ UI = {
         "faq": "FAQ", "related": "Other services", "all": "all services",
         "contacts": "Contact", "consult": "Initial consultation",
         "links": [(EMAIL, f"mailto:{EMAIL}"), ("Telegram", TG), ("GitHub", GH), ("LinkedIn", LINKEDIN)],
-        "copyright": "© 2026 Dmitry Fedotov",
+        "copyright": "© 2026–2027 Dmitry Fedotov",
+        "case_link": "See a case study with numbers",
+        "hello": "Website inquiry: {}",
+        "brief_title": "What to send for an estimate",
+        "brief_intro": "A short message is enough. If you don't know something, just say so and we'll work it out in the consultation.",
+        "brief": ["What the system does and what it is built with.",
+                  "What worries you: slow responses, failures at peak, expected growth or release checks.",
+                  "Current load and the load you are preparing for: users, requests per second or calls.",
+                  "Whether you have a test environment and monitoring.",
+                  "When you need the result."],
         "ld_comment": "Schema.org. FAQPage answers match the visible text in #faq.",
         "area": {"@type": "Place", "name": "Worldwide"},
     },
@@ -172,6 +193,26 @@ def switch_href(key, lang):
     return href + "?lang=ru" if (key == "home" and target == "ru") else href
 
 
+def cta_href(lang, key):
+    """Ссылка «написать» с готовым началом сообщения: по нему видно, с какой страницы пришёл клиент."""
+    text = quote(UI[lang]["hello"].format(PAGES[key][lang][1]))
+    return f"{TG}?text={text}" if lang == "ru" else f"mailto:{EMAIL}?subject={text}"
+
+
+def brief_html(lang, key):
+    t = UI[lang]
+    items = "\n".join(f"        <li>{e(x)}</li>" for x in t["brief"])
+    return f"""    <section id="brief" aria-labelledby="brief-title">
+      <h2 id="brief-title">{e(t['brief_title'])}</h2>
+      <p>{e(t['brief_intro'])}</p>
+      <ul class="steps">
+{items}
+      </ul>
+      <p style="margin-top:28px"><a class="btn" href="{cta_href(lang, key)}">{e(t['cta'][0])}</a></p>
+    </section>
+"""
+
+
 def faq_ld(page_url, faq):
     return {"@type": "FAQPage", "@id": f"{page_url}#faq",
             "mainEntity": [{"@type": "Question", "name": q,
@@ -236,7 +277,7 @@ def head(lang, key, title, desc, og_title, ld, extra_meta=""):
     <a class="name" href="{url('home', lang)}">{e(t['person'])}<span>Performance Engineer / SRE</span></a>
     <nav class="hnav" aria-label="{'Language' if lang == 'en' else 'Язык'}">
       <a class="lang" href="{switch_href(key, lang)}" hreflang="{t['switch'][1]}" lang="{t['switch'][1]}">{e(t['switch'][0])}</a>
-      <a href="{t['header_link'][1]}">{e(t['header_link'][0])}</a>
+      <a href="{cta_href(lang, key)}">{e(t['header_link'][0])}</a>
     </nav>
   </div>
 </header>
@@ -271,7 +312,7 @@ def write(site, key, lang, page):
     print("written", url(key, lang), len(page.encode()), "bytes")
 
 
-def build(site, *, lang, key, crumb, title, desc, h1, lead, secondary, checks_title, checks,
+def build(site, *, lang, key, crumb, title, desc, h1, lead, checks_title, checks,
           results, tool_title, tool_html, articles, faq, service_name, service_type, footer_note):
     """Страница услуги."""
     t = UI[lang]
@@ -301,8 +342,7 @@ def build(site, *, lang, key, crumb, title, desc, h1, lead, secondary, checks_ti
     articles_html = "\n".join(f'          <li><a href="{h}">{e(n)}</a></li>' for h, n in articles)
     related = " · ".join(f'<a href="{url(k, lang)}">{e(PAGES[k][lang][1])}</a>'
                          for k in SERVICE_KEYS if k != key)
-    sec_label, sec_href = secondary
-    cta_label, cta_href = t["cta"]
+    cta_label = t["cta"][0]
     articles_block = (f'      <p>{e(t["articles_intro"])}</p>\n      <ul class="articles">\n{articles_html}\n      </ul>\n'
                       if articles else "")
 
@@ -314,8 +354,8 @@ def build(site, *, lang, key, crumb, title, desc, h1, lead, secondary, checks_ti
       <h1 id="hero-title">{e(h1)}</h1>
       <p class="lead">{e(lead)}</p>
       <div class="actions">
-        <a class="btn" href="{cta_href}">{e(cta_label)}</a>
-        <a href="{sec_href}">{e(sec_label)}</a>
+        <a class="btn" href="{cta_href(lang, key)}">{e(cta_label)}</a>
+        <a href="{url('case', lang)}">{e(t['case_link'])}</a>
       </div>
     </section>
 
@@ -334,6 +374,7 @@ def build(site, *, lang, key, crumb, title, desc, h1, lead, secondary, checks_ti
       <p class="muted" style="margin-top:28px">{t['process_note']}</p>
     </section>
 
+{brief_html(lang, key)}
     <section id="tool" aria-labelledby="tool-title">
       <h2 id="tool-title">{e(tool_title)}</h2>
 {tool_html}
@@ -350,7 +391,7 @@ def build(site, *, lang, key, crumb, title, desc, h1, lead, secondary, checks_ti
     write(site, key, lang, page)
 
 
-def build_home(site, *, lang, title, desc, og_title, h1, lead, secondary, services_title, services,
+def build_home(site, *, lang, title, desc, og_title, h1, lead, services_title, services,
                result_label, telephony_html, process_title, steps, about_title, about_html, oss_html,
                articles_html_intro, articles, faq, footer_note, person_ld, service_ld, extra_meta=""):
     """Главная. services: [(key, название, описание, результат)]."""
@@ -367,8 +408,7 @@ def build_home(site, *, lang, title, desc, og_title, h1, lead, secondary, servic
         for i, (k, n, d, r) in enumerate(services, 1))
     steps_html = "\n".join(f"        <li>{e(s)}</li>" for s in steps)
     articles_html = "\n".join(f'          <li><a href="{h}">{e(n)}</a></li>' for h, n in articles)
-    sec_label, sec_href = secondary
-    cta_label, cta_href = t["cta"]
+    cta_label = t["cta"][0]
 
     page = head(lang, "home", title, desc, og_title, ld, extra_meta) + f"""
 <main id="main">
@@ -377,8 +417,8 @@ def build_home(site, *, lang, title, desc, og_title, h1, lead, secondary, servic
       <h1 id="hero-title">{e(h1)}</h1>
       <p class="lead">{e(lead)}</p>
       <div class="actions">
-        <a class="btn" href="{cta_href}">{e(cta_label)}</a>
-        <a href="{sec_href}">{e(sec_label)}</a>
+        <a class="btn" href="{cta_href(lang, 'home')}">{e(cta_label)}</a>
+        <a href="{url('case', lang)}">{e(t['case_link'])}</a>
       </div>
     </section>
 
@@ -397,6 +437,7 @@ def build_home(site, *, lang, title, desc, og_title, h1, lead, secondary, servic
       </ol>
     </section>
 
+{brief_html(lang, 'home')}
     <section id="about" aria-labelledby="about-title">
       <h2 id="about-title">{e(about_title)}</h2>
       <p>{about_html}</p>
@@ -420,7 +461,7 @@ def build_home(site, *, lang, title, desc, og_title, h1, lead, secondary, servic
 
 
 def build_article(site, *, lang, key, crumb, title, desc, h1, lead, sections, faq, published, modified,
-                  footer_note, about):
+                  footer_note, about, parent="sip", parent_crumb="SIP/VoIP"):
     """Статья: вводный блок, секции [(id, заголовок, html)], FAQ. about: тема для schema.org (строки)."""
     t = UI[lang]
     home = f"{U}{url('home', lang)}"
@@ -434,7 +475,7 @@ def build_article(site, *, lang, key, crumb, title, desc, h1, lead, sections, fa
              "mainEntity": {"@id": f"{page_url}#article"}},
             {"@type": "BreadcrumbList", "@id": f"{page_url}#breadcrumbs", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": PAGES["home"][lang][1], "item": home},
-                {"@type": "ListItem", "position": 2, "name": PAGES["sip"][lang][1], "item": f"{U}{url('sip', lang)}"},
+                {"@type": "ListItem", "position": 2, "name": PAGES[parent][lang][1], "item": f"{U}{url(parent, lang)}"},
                 {"@type": "ListItem", "position": 3, "name": h1, "item": page_url}]},
             {"@type": "TechArticle", "@id": f"{page_url}#article", "headline": h1, "description": desc,
              "inLanguage": lang, "url": page_url, "image": f"{U}{t['og_image']}",
@@ -449,25 +490,26 @@ def build_article(site, *, lang, key, crumb, title, desc, h1, lead, sections, fa
         f'      <h2 id="{sid}-title">{e(h)}</h2>\n{html_}\n    </section>'
         for sid, h, html_ in sections)
     related = " · ".join(f'<a href="{url(k, lang)}">{e(PAGES[k][lang][1])}</a>'
-                         for k in ["sip"] + SIP_ARTICLE_KEYS if k != key)
-    cta_label, cta_href = t["cta"]
-    sip_label = PAGES["sip"][lang][1]
+                         for k in (["sip"] + SIP_ARTICLE_KEYS if parent == "sip" else SERVICE_KEYS) if k != key)
+    cta_label = t["cta"][0]
+    parent_label = PAGES[parent][lang][1]
     page = head(lang, key, title, desc, h1, ld).replace('<meta property="og:type" content="website">',
                                                           '<meta property="og:type" content="article">') + f"""
 <main id="main">
   <div class="wrap">
     <section aria-labelledby="hero-title">
-      <nav class="crumbs" aria-label="{e(t['nav'])}"><a href="{url('home', lang)}">{e(PAGES['home'][lang][1])}</a> / <a href="{url('sip', lang)}">SIP/VoIP</a> / {e(crumb)}</nav>
+      <nav class="crumbs" aria-label="{e(t['nav'])}"><a href="{url('home', lang)}">{e(PAGES['home'][lang][1])}</a> / <a href="{url(parent, lang)}">{e(parent_crumb)}</a> / {e(crumb)}</nav>
       <h1 id="hero-title">{e(h1)}</h1>
       <p class="lead">{e(lead)}</p>
       <div class="actions">
-        <a class="btn" href="{cta_href}">{e(cta_label)}</a>
-        <a href="{url('sip', lang)}">{e(sip_label)}</a>
+        <a class="btn" href="{cta_href(lang, key)}">{e(cta_label)}</a>
+        <a href="{url(parent, lang)}">{e(parent_label)}</a>
       </div>
     </section>
 
 {body}
 
+{brief_html(lang, key)}
     <section id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">{e(t['faq'])}</h2>
 {faq_html(faq)}

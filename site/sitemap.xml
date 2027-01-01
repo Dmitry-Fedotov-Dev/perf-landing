@@ -16,100 +16,114 @@
   </url>
   <url>
     <loc>https://fedotov.openline.one/audit-proizvoditelnosti/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/audit-proizvoditelnosti/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/performance-audit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/performance-audit/"/>
   </url>
   <url>
     <loc>https://fedotov.openline.one/en/performance-audit/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/audit-proizvoditelnosti/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/performance-audit/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/performance-audit/"/>
   </url>
   <url>
     <loc>https://fedotov.openline.one/nagruzochnoe-testirovanie-k6/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/nagruzochnoe-testirovanie-k6/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/load-testing-k6/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/load-testing-k6/"/>
   </url>
   <url>
     <loc>https://fedotov.openline.one/en/load-testing-k6/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/nagruzochnoe-testirovanie-k6/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/load-testing-k6/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/load-testing-k6/"/>
   </url>
   <url>
     <loc>https://fedotov.openline.one/sip-voip/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/sip-voip/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/sip-voip-load-testing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/sip-voip-load-testing/"/>
   </url>
   <url>
     <loc>https://fedotov.openline.one/en/sip-voip-load-testing/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/sip-voip/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/sip-voip-load-testing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/sip-voip-load-testing/"/>
   </url>
   <url>
     <loc>https://fedotov.openline.one/monitoring-prometheus-grafana/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/monitoring-prometheus-grafana/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/monitoring-prometheus-grafana/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/monitoring-prometheus-grafana/"/>
   </url>
   <url>
     <loc>https://fedotov.openline.one/en/monitoring-prometheus-grafana/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/monitoring-prometheus-grafana/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/monitoring-prometheus-grafana/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/monitoring-prometheus-grafana/"/>
   </url>
   <url>
     <loc>https://fedotov.openline.one/podgotovka-k-masshtabirovaniyu/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/podgotovka-k-masshtabirovaniyu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/scalability-testing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/scalability-testing/"/>
   </url>
   <url>
     <loc>https://fedotov.openline.one/en/scalability-testing/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/podgotovka-k-masshtabirovaniyu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/scalability-testing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/scalability-testing/"/>
   </url>
   <url>
     <loc>https://fedotov.openline.one/sipp-vs-xk6-sip/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/sipp-vs-xk6-sip/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/sipp-vs-xk6-sip/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/sipp-vs-xk6-sip/"/>
   </url>
   <url>
     <loc>https://fedotov.openline.one/en/sipp-vs-xk6-sip/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/sipp-vs-xk6-sip/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/sipp-vs-xk6-sip/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/sipp-vs-xk6-sip/"/>
   </url>
   <url>
     <loc>https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/"/>
   </url>
   <url>
     <loc>https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/nagruzochnoe-testirovanie-asterisk-freeswitch/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/asterisk-freeswitch-load-testing/"/>
+  </url>
+  <url>
+    <loc>https://fedotov.openline.one/keys-optimizaciya-pod-nagruzkoj/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/keys-optimizaciya-pod-nagruzkoj/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/case-study-streaming-cpu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/case-study-streaming-cpu/"/>
+  </url>
+  <url>
+    <loc>https://fedotov.openline.one/en/case-study-streaming-cpu/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fedotov.openline.one/keys-optimizaciya-pod-nagruzkoj/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fedotov.openline.one/en/case-study-streaming-cpu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fedotov.openline.one/en/case-study-streaming-cpu/"/>
   </url>
 </urlset>

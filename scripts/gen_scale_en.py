@@ -45,7 +45,6 @@ FAQ = [
 
 build(sys.argv[1], lang="en", key="scale", crumb="Scalability testing",
       title=TITLE, desc=DESC, h1=H1, lead=LEAD,
-      secondary=("Open source on GitHub", GH),
       checks_title="What I do", checks=CHECKS, results=RESULTS,
       tool_title="Approach",
       tool_html=("      <p>Scalability is proven by measurement: we add resources, repeat the test and check "

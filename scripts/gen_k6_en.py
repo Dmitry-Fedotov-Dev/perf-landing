@@ -59,7 +59,6 @@ FAQ = [
 
 build(sys.argv[1], lang="en", key="k6", crumb="Load testing with k6",
       title=TITLE, desc=DESC, h1=H1, lead=LEAD,
-      secondary=("k6 documentation", "https://grafana.com/docs/k6/latest/"),
       checks_title="What I do", checks=CHECKS, results=RESULTS,
       tool_title="Why k6",
       tool_html=("      <p>k6 tests are written as code, go through code review and are reused like any other "
