@@ -109,7 +109,10 @@ build_home(
     services_title="How I can help",
     services=SERVICES,
     result_label="Deliverable:",
-    telephony_html='Telephony: <a href="/en/sip-voip-load-testing/">SIP/VoIP and PBX load testing</a>.',
+    telephony_html=('Before you grow: <a href="/en/scalability-testing/">scalability testing and capacity planning</a>.<br>\n'
+                    '      Telephony: <a href="/en/sip-voip-load-testing/">SIP/VoIP and PBX load testing</a>, '
+                    '<a href="/en/asterisk-freeswitch-load-testing/">Asterisk and FreeSWITCH under load</a>, '
+                    '<a href="/en/sipp-vs-xk6-sip/">SIPp vs xk6-sip</a>.'),
     process_title="How I work", steps=STEPS,
     about_title="Background and open source",
     about_html=("I work on high-load systems in telecom (SIP/VoIP), banking and MLOps platforms.\n"

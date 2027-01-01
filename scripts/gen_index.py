@@ -116,7 +116,10 @@ build_home(
     services_title="Чем я могу помочь",
     services=[(k, t, d, r) for k, (t, d, r) in zip(SERVICE_KEYS, SERVICES)],
     result_label="На выходе:",
-    telephony_html='Отдельно о телефонии: <a href="/sip-voip/">нагрузочное тестирование SIP/VoIP и АТС</a>.',
+    telephony_html=('Перед ростом нагрузки: <a href="/podgotovka-k-masshtabirovaniyu/">подготовка к масштабированию</a>.<br>\n'
+                    '      Отдельно о телефонии: <a href="/sip-voip/">нагрузочное тестирование SIP/VoIP и АТС</a>, '
+                    '<a href="/nagruzochnoe-testirovanie-asterisk-freeswitch/">Asterisk и FreeSWITCH под нагрузкой</a>, '
+                    '<a href="/sipp-vs-xk6-sip/">SIPp или xk6-sip</a>.'),
     process_title="Как строится работа", steps=STEPS,
     about_title="Бэкграунд и открытый код",
     about_html=("Работаю с высоконагруженными системами: телеком (SIP/VoIP), банковский сектор, MLOps-платформы.\n"
